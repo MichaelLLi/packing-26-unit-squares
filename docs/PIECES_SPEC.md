@@ -108,3 +108,13 @@ I read `Sq26Lean/Class/SideGE.lean` (`SideGE.of_pieces`), `Sq26Lean/Class/Trees.
 - No control certificate was built that is accepted but placed in a wrong cover; the cover checkers were tested only with the negative cases of control 2.
 - RHALF is specified here but not implemented in the Part 2 checker.
 - The role key assignment of Section 1 and the three **Not sure** rows of Section 4.
+
+## 6. Addendum by the coordinator (26 Nov, 17:00): correction after the outside review
+
+An outside reviewer of another model family examined this file on 26 November (report `REVIEW_ASTRA.md` in the repository). It found the rule sound and found one ambiguity.
+
+**"Restriction lines are exactly those of R" (Section 2) must be read as equality of sets of poses, not of text.** The same line means different sets on different grids: on the 522-bin banded grid, `RBINS i 0 2` keeps only the first bin of the base grid, while on the base grid the same line keeps its first three bins. A comparison of the text of the lines is therefore valid only between certificates on the same grid. For certificates on different grids, the restrictions are compared after translation to the base grid (Section 1). In the counted classes, every piece of a class (pA, pB2, pX) is on the base grid, and banded grids occur only in pieces of a statement inside an unrestricted class, where the cover rule already translates. The reviewer tested the covers of all 51 cases with exact breakpoints of each tree's own grid and found none that fails.
+
+**Pattern per piece, not per statement.** The reviewer notes that the inference needs all eight statements of one signature to hold for one common pattern. Section 2 requires this ("each of the eight statements of its pattern"); it is stated here once more because a rule that let the pattern depend on the statement would be unsound.
+
+Answers to three of the points marked "Not sure" in Section 4 were given by the author of the Lean tree checker and are recorded in `REVIEW_GUIDE.md`.

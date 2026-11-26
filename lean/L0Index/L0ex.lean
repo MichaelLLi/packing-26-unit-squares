@@ -27,15 +27,19 @@ import L0Index.L0ex_25
 import L0Index.L0ex_26
 import L0Index.L0ex_27
 import L0Index.L0ex_28
+import L0Index.L0ex_29
+import L0Index.L0ex_30
+import L0Index.L0ex_31
+import L0Index.L0ex_32
 
-/-! Index of the 2900 L0 facts in 29 chunks (written by build_index.py). -/
+/-! Index of the 3300 L0 facts in 33 chunks (written by build_index.py). -/
 
 namespace Sq26.Facts.L0ex
 
 open SqCheck
 
 def all : List Quad :=
-  chunk0 ++ (chunk1 ++ (chunk2 ++ (chunk3 ++ (chunk4 ++ (chunk5 ++ (chunk6 ++ (chunk7 ++ (chunk8 ++ (chunk9 ++ (chunk10 ++ (chunk11 ++ (chunk12 ++ (chunk13 ++ (chunk14 ++ (chunk15 ++ (chunk16 ++ (chunk17 ++ (chunk18 ++ (chunk19 ++ (chunk20 ++ (chunk21 ++ (chunk22 ++ (chunk23 ++ (chunk24 ++ (chunk25 ++ (chunk26 ++ (chunk27 ++ (chunk28))))))))))))))))))))))))))))
+  chunk0 ++ (chunk1 ++ (chunk2 ++ (chunk3 ++ (chunk4 ++ (chunk5 ++ (chunk6 ++ (chunk7 ++ (chunk8 ++ (chunk9 ++ (chunk10 ++ (chunk11 ++ (chunk12 ++ (chunk13 ++ (chunk14 ++ (chunk15 ++ (chunk16 ++ (chunk17 ++ (chunk18 ++ (chunk19 ++ (chunk20 ++ (chunk21 ++ (chunk22 ++ (chunk23 ++ (chunk24 ++ (chunk25 ++ (chunk26 ++ (chunk27 ++ (chunk28 ++ (chunk29 ++ (chunk30 ++ (chunk31 ++ (chunk32))))))))))))))))))))))))))))))))
 
 /-- The hypothesis `hrun` of `packs_26_iff_of_runs` for `ex := all`. -/
 theorem run : ExternalRun masterBoard all :=
@@ -67,7 +71,11 @@ theorem run : ExternalRun masterBoard all :=
   List.forall_mem_append.2 ⟨chunk25_run,
   List.forall_mem_append.2 ⟨chunk26_run,
   List.forall_mem_append.2 ⟨chunk27_run,
-  chunk28_run⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
+  List.forall_mem_append.2 ⟨chunk28_run,
+  List.forall_mem_append.2 ⟨chunk29_run,
+  List.forall_mem_append.2 ⟨chunk30_run,
+  List.forall_mem_append.2 ⟨chunk31_run,
+  chunk32_run⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
 
 theorem excluded : ∀ q ∈ all, ClassExcluded (28107 / 5000) masterMarks (99999 / 200000) (quadSet q)ᶜ :=
   master_excluded_of_facts run

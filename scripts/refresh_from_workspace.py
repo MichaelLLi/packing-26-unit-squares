@@ -134,6 +134,10 @@ RECORDS = [
                                        'c5_competitors/records/*/*.jsonl']),
     ('records/independent_checker_L0.zip', 'e2_recheck/grid', ['e1/out/*.jsonl', 'e2/L0/out/*.jsonl', 'e2/L0/lists/*']),
     ('records/trees_L0.zip', 'e2_recheck/grid', ['e2/f2/*', 'e2/f2/*/*', 'e2/h1/*', 'e2/h1/*/*', 'f2/*', 'f2/*/*', 'h1/*', 'h1/*/*']),
+    # Four tree certificates exist only on the PC of the project, not on the cluster; the independent re-check
+    # ran on them locally. Their records were missing from the release reviewed on 26 November (three of them
+    # are necessary for the cover of case (7,15,16,19)).
+    ('records/trees_L0_local.zip', 'e2_recheck/local', ['h1/*', 'h1/*/*']),
     ('records/split_certificates_lean.zip', 'e2_recheck/t2_sqcheck', ['records/*', 'records/*/*']),
 ]
 
@@ -288,6 +292,7 @@ def copy_testset():
 def pack_records():
     os.makedirs(os.path.join(REPO, 'records'), exist_ok=True)
     out = []
+    chk_rows = []
     for zname, src, pats in RECORDS:
         files = []
         for pat in pats:
@@ -299,9 +304,20 @@ def pack_records():
                 arc = os.path.relpath(f, os.path.join(WS, src)).replace('\\', '/')
                 arc = scrub_text(arc)
                 zi = zipfile.ZipInfo(arc, date_time=(2026, 11, 26, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED
-                z.writestr(zi, scrub_text(open(f, 'rb').read().decode('utf-8', errors='surrogateescape')).encode('utf-8', errors='surrogateescape'))
+                raw = open(f, 'rb').read()
+                data = scrub_text(raw.decode('utf-8', errors='surrogateescape')).encode('utf-8', errors='surrogateescape')
+                z.writestr(zi, data)
+                if arc.endswith('.chk'):
+                    chk_rows.append((zname, arc, sha256_bytes(data), sha256_bytes(raw), 'yes' if data == raw else 'no'))
         print('%s: %d record files, %d bytes' % (zname, len(files), os.path.getsize(zp)))
         out.append((zname, len(files)))
+    # The leaf-domain files (.chk) end with a line that names the path of the certificate. That path is made
+    # anonymous in the released copy, so the digest of a released file differs from the digest of the original
+    # that recheck/chk_e2_manifest.json lists. This table gives both.
+    with open(os.path.join(REPO, 'records', 'chk_released_digests.csv'), 'w', newline='') as g:
+        w = csv.writer(g, lineterminator='\n')
+        w.writerow(['zip', 'file', 'sha256_released_copy', 'sha256_original', 'identical'])
+        w.writerows(chk_rows)
     return out
 
 
@@ -345,16 +361,32 @@ def build_data():
         for r in jsonl(indep):
             if 'U' in r and r.get('verdict', r.get('e1check')) in ('ACCEPT',) and r.get('sha_ok', True):
                 indeprec[tuple(r['U'])] = r.get('sha256', '')
+        # Expected hashes that the independent re-check compared against, from its job lists. They fill the
+        # cases whose producer record is not among the files read above and whose re-check record states only
+        # that the hash was equal. Without them 570 cases of the board of side 28107/5000 had no digest.
+        expected = {}
+        if name == '28107_5000':
+            for lf in ('mL0_full.json', 'c4_full.json', 'c5_full.json'):
+                p = os.path.join(WS, 'e2_recheck', 'grid', 'e1', 'lists', lf)
+                if os.path.exists(p):
+                    for r in json.load(open(p)):
+                        if r.get('sha256') and 'U' in r:
+                            expected.setdefault(tuple(r['U']), (r['sha256'], lf))
         with open(os.path.join(ddir, 'cases_%s.csv' % name), 'w', newline='') as g:
             w = csv.writer(g, lineterminator='\n')
             w.writerow(['u1', 'u2', 'u3', 'u4', 'first_record_idx', 'orbit_size', 'level', 'certificate_sha256',
-                        'first_checker_verdict', 'splits', 'independent_check_accepted'])
+                        'first_checker_verdict', 'splits', 'independent_check_accepted', 'certificate_sha256_source'])
             keys = sorted(set(firstrec) | set(indeprec))
             for k in keys:
                 fr = list(firstrec.get(k, ('', '', '', '', '', '')))
+                src = 'producer record' if fr[3] else ''
                 if not fr[3] and indeprec.get(k):
                     fr[3] = indeprec[k]     # hash from the independent re-check record
-                w.writerow(list(k) + fr + ['yes' if k in indeprec else ''])
+                    src = 'independent re-check record'
+                if not fr[3] and k in expected:
+                    fr[3] = expected[k][0]
+                    src = 'job list of the independent re-check (expected hash), ' + expected[k][1]
+                w.writerow(list(k) + fr + ['yes' if k in indeprec else '', src])
         boards[name]['cases_file'] = 'data/cases_%s.csv' % name
         boards[name]['cases_with_first_record'] = len(firstrec)
         boards[name]['cases_with_independent_accept'] = len(indeprec)
@@ -486,6 +518,21 @@ def write_state(recs):
     p = os.path.join(LEANDIR, 'L0Index')
     if os.path.isdir(p):
         st['lean_final_L0Index_chunks'] = len(glob.glob(os.path.join(p, '*.lean')))
+    # The status file is rewritten by a running production and can show zeros for a moment. A zero next to a
+    # non-empty index is reported as such instead of being published as the count.
+    lf = st.get('lean_exclusion_facts')
+    if lf and lf.get('submitted') == 0 and st.get('lean_final_L0Index_chunks'):
+        lf['warning'] = ('the status file showed zero at the time of the refresh while the index of the final file '
+                         'imports chunks of 100 facts; the status file was being rewritten, and this entry is not a count')
+    p = os.path.join(TOP, 'l5_facts', 'TreeClass')
+    if os.path.isdir(p):
+        st['lean_tree_facts_on_this_pc'] = len(glob.glob(os.path.join(p, '*.olean')))
+    p = os.path.join(LEANDIR, 'Final', 'S26.lean')
+    if os.path.exists(p):
+        s = open(p, encoding='utf-8').read()
+        m = re.search(r'def treeDone : List Quad :=(.*?)theorem treeDone_run', s, re.S)
+        if m:
+            st['lean_final_file_tree_cases_done'] = len(re.findall(r'\(\d+, \d+, \d+, \d+\)', m.group(1)))
     st['record_zips'] = {z: n for z, n in recs}
     digests = {}
     for z, n in recs:

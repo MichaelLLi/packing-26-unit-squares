@@ -225,3 +225,14 @@ The certificate file `region_certificate.json` is produced by `find_region.py`, 
 - Proved by hand, every step written out: Lemma A, Lemma B, Theorem 1 and its remarks, Proposition 3, Proposition 4.
 - Computer-verified exactly (outward-rounded integer interval arithmetic and exact arithmetic over Q(√2)): Theorem 2 for the eleven instances of Table 2, and the equality case at the catalogue position. Also verified exactly, in rational arithmetic: two configurations of the core outside the region that satisfy (W) and (D) and have side below U.
 - Numerical only: everything in the stress test (RESULTS.md), in particular the location of the first failure of the 15-square statement outside the region and the statement that no configuration with L < U was found inside it. The numerical checks of the individual steps of the proof (`explore_numeric.py`, `test_chords.py`, `stress_sample.py`) are consistency checks of the derivation and are not part of the proof.
+
+## Addendum by the coordinator (26 Nov, 17:00): remarks of the outside review
+
+An outside reviewer of another model family re-derived Theorem 1 on 26 November (report `REVIEW_ASTRA.md` in the repository) and confirmed the bound L >= U. It made four remarks, which I record without having re-derived them. None concerns a premise of the lower bound for 26 squares.
+
+1. Section 1, angle convention: for an axis-parallel centre square, a deviation represented by +pi/4 reflects to the same endpoint of the interval (-pi/4, pi/4], while the text gives -pi/4. Hypothesis (H1a) excludes this endpoint.
+2. The statement speaks of twelve lines. In the written hypotheses ten lines require a traversal, because a west corner has no hypothesis (H3).
+3. Proposition 3 uses a strict gain condition for nonzero beta that its opening summary does not state.
+4. Proposition 4 passes from admissible parameters at zero rotation to nearby rotations without a boundary argument; at an east corner with t_A - t_C >= 1 and beta > 0 the traversal conditions and the gain condition cannot both hold.
+
+The reviewer did not verify the eleven numerical regions of Theorem 2. The proof for 26 squares does not use them: the hypotheses of Theorem 1 are verified directly on every containment leaf.

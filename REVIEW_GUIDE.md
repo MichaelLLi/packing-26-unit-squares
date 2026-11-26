@@ -7,6 +7,16 @@ Written by the coordinating agent on 26 November 2026, 15:20, and brought to the
 
 This guide is for a reviewer who did not take part in the project and who should assume that any part of it may be wrong. It states what is claimed, what each claim rests on, where I would attack first, and what each kind of check costs. Every program and proof in the project was written by Claude models working as agents. No human and no other model family has reviewed any of it, so a review by a different model family is the first independent look.
 
+## Outside review of 26 November
+
+A model of another family, GPT Astra 6.2, reviewed the release at commit `26d8782` on 26 November. Its report is `REVIEW_ASTRA.md`, its programs and outputs are in `review_astra/`, and the response to each of its findings is `docs/REVIEW_ASTRA_RESPONSE.md`.
+
+The review found no mathematical error and no counterexample. With programs of its own it confirmed the upper bound in exact arithmetic, the mark property on all four boards, the count and cover of the cases, the verdicts of all 18 test certificates with a checker written from the specification alone, the cover of all 51 cases of the side argument, and the lemma's inequalities on all 3,666 recorded containment leaves. It re-derived the lemma and judged the rules of the exclusion certificates and the piece rule sound.
+
+The review did not replay the production certificates, build Lean, or audit the source of the production checkers. Its stated remaining doubt is whether every production proof tree derives its exclusions and its leaf domains correctly from the initial board. That is exactly what the complete set of Lean facts settles, and they are not yet complete.
+
+The review found defects of the release, all since corrected: three tree records needed for the cover of case (7,15,16,19) and 570 expected certificate hashes were missing from the archive, the copied count of Lean facts was wrong, and several sentences of the specifications claimed more than the argument needs.
+
 ## What is claimed
 
 Let s(26) be the smallest side of a square that contains 26 unit squares with pairwise disjoint interiors, and let U = (7 + 3√2)/2 = 5.62132..., the side of Friedman's packing of 1997.
@@ -48,7 +58,7 @@ The list is ordered by how much damage an error would do relative to how little 
 
 1. **The definitions.** If `lean/Sq26Lean/Defs.lean` does not state the intended problem, everything after it is beside the point. Check closedness of the squares, the meaning of disjoint interiors (`openSquare_eq_interior` is proved in `lean/Sq26Lean/Framework/Basic.lean`), the free angle, and that `sInf` is attained.
 2. **The hypotheses of the final theorem.** `lean/Final/S26.lean` carries three hypotheses that shrink as facts compile. Check that the lists `exRemaining`, `treeRemaining` and `openClasses` together with the compiled facts cover all 13,755 cases, and that no hypothesis is stronger than a checker run.
-3. **The pieces of the side argument.** A statement of a case is often proved in pieces, each restricted to a range of angle intervals by header lines, sometimes on two different angle grids. The rule is specified in `docs/PIECES_SPEC.md`, written by its author on 26 November after the last case closed; that file lists its own doubts, marked "Not sure". Six of the 51 cases rest on this rule: (10,13,14,16), (10,13,16,19), (13,14,15,16), (7,10,16,19), (5,13,14,22) and (7,15,16,19). The rule and its proofs have been read by no second party. Two programs by different authors computed every cover (the author's enumeration of signatures and the independent re-check's exact comparison of angle intervals), and the Lean theorems `SideGE.of_pieces` and `classTreesOK2_sound` formalise it; the Lean facts for these six cases were not yet compiled at 16:00. The hardest instances are the last two cases, which mix a uniform grid of 270 intervals with banded grids of 522 and 526.
+3. **The pieces of the side argument.** A statement of a case is often proved in pieces, each restricted to a range of angle intervals by header lines, sometimes on two different angle grids. The rule is specified in `docs/PIECES_SPEC.md`, written by its author on 26 November after the last case closed; that file lists its own doubts, marked "Not sure". Six of the 51 cases rest on this rule: (10,13,14,16), (10,13,16,19), (13,14,15,16), (7,10,16,19), (5,13,14,22) and (7,15,16,19). The rule and its proofs have been read by no second party. Two programs by different authors computed every cover (the author's enumeration of signatures and the independent re-check's exact comparison of angle intervals), and the Lean theorems `SideGE.of_pieces` and `classTreesOK2_sound` formalise it; the Lean facts for these six cases were not yet compiled at 16:00. The hardest instances are the last two cases, which mix the base grid of 270 intervals with banded grids of 522 and 526. The base grid is not exactly uniform in angle: its breakpoints are fractions of t with denominator 2^20, and its intervals are between 0.3329 and 0.3343 degrees wide, so any check must use the recorded breakpoints.
 4. **Rule 4 of the exclusion certificates.** The overlap rule removes a piece of one square's polygon when the square would overlap another square in every remaining pose. Its soundness needs the invariant in the union form of `docs/SPEC.md`, Section 9; the earlier wording was wrong at interval endpoints and was repaired after the independent audit.
 5. **The patterns.** In the side argument a pattern maps the 15 roles of the lemma to marks, after a board symmetry. Check that the eight statements of a pattern give the hypotheses of the lemma (`EightStatements.patternClosed`) and that several patterns for one case cover the case.
 6. **The lemma.** `docs/LEMMA.md` is a hand proof; `core_lemma` is its Lean proof. The lemma is false for 15 squares alone at distance 0.098 from the known family, so its hypotheses matter; check that the Lean hypotheses `CoreInBoard`, `CoreDisjoint` and `CoreHyp` are what the leaves verify.
@@ -63,6 +73,15 @@ The list is ordered by how much damage an error would do relative to how little 
 - The body of `docs/SPEC.md` (Sections 3 and 5) still names `checker_fast` as the checker of every case, and `docs/LEAF_SPEC.md` says that no program checks the cover of pieces. Both statements are superseded; each file now ends with an addendum by the coordinator that says so.
 - The reports of the independent checker say that `e1check2` differs from `e1check` in seven places, while the script that derives it, `mk_e1check2.py`, has eleven replacement calls. I have not resolved this difference; a reviewer should compare the two sources directly.
 - The certificates are not stored, because one board takes about 50 GB. Each is regenerated by the engine and compared by SHA-256 with the recorded hash before it is checked. Soundness does not depend on this: any accepted certificate proves its case. Reproducibility does.
+
+## Answers received on the doubts of `docs/PIECES_SPEC.md`
+
+The author of `docs/PIECES_SPEC.md` marked three points about the Lean side as "Not sure". The agent that wrote the Lean leaf and tree checker answered them at 16:43 on 26 November. I have not verified the answers myself.
+
+- `InBin` is the closed cone: `Sq26Lean\Checker\Defs.lean`, lines 37 to 40.
+- `LeafStmt1`, `LeafStmt2W` and `LeafStmt2E` (`LeafInterface.lean`, lines 91, 98 and 107) agree with `docs/LEAF_SPEC.md`, Section 3. This was established by reading them line by line; no machine check of the agreement exists. The Lean chain does not need the agreement, because the Lean theorems are stated in terms of the Lean definitions; the chain of exact checkers outside Lean does.
+- The marks of every certificate header are compared with `masterBoard` inside each shape fact (`SqCheck\Boards.lean`, lines 38 and 60).
+- The margin `mu` of the group-2 trees is 1/10000 for every tree and enters only the leaf test.
 
 ## What a reviewer can check, and at what cost
 

@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-11-26 16:19 Eastern Standard Time",
+ "refreshed_at": "2026-11-26 16:54 Eastern Standard Time",
  "note": "counts read from the workspace at the time of the refresh; they are still moving",
  "independent_recheck_board_28107_5000": {
   "classes": 13755,
@@ -36,12 +36,14 @@
   "neither_and_not_held_by_any_exclusion_producer": 0
  },
  "lean_exclusion_facts": {
-  "compiled": 0,
-  "submitted": 0,
+  "compiled": 3380,
+  "submitted": 13704,
   "failed": 0,
   "source": "FACTS_STATUS.md"
  },
- "lean_final_L0Index_chunks": 30,
+ "lean_final_L0Index_chunks": 34,
+ "lean_tree_facts_on_this_pc": 33,
+ "lean_final_file_tree_cases_done": 30,
  "record_zips": {
   "records/first_checker_s565.zip": 40,
   "records/first_checker_s558.zip": 30,
@@ -52,6 +54,7 @@
   "records/producers_L0.zip": 135,
   "records/independent_checker_L0.zip": 445,
   "records/trees_L0.zip": 1093,
+  "records/trees_L0_local.zip": 11,
   "records/split_certificates_lean.zip": 83
  },
  "sha256": {
@@ -64,13 +67,14 @@
   "records/producers_L0.zip": "aa0eb31d3d0093329aff32cbc30358d802cb60b4ebae6406e009c15a0a2c205f",
   "records/independent_checker_L0.zip": "a6ec02a4d9213b9f584d4ceead72765776828627e24c358c4442233a2e29d1b3",
   "records/trees_L0.zip": "8e6f7125753df961010eb4502815dbd3987525b4de96049324d5d91e6d699e88",
+  "records/trees_L0_local.zip": "def39f45c6845838a4f3f6593173409432001781fbd9ce82165e30d80efc2ec1",
   "records/split_certificates_lean.zip": "b04fefb781f7e605dc03797463eb2363ddf00ffea81d3bfaa042ae47403a0608",
   "data/boards.json": "b44e95881a3111c5bad38ee1a8162a6b26337f474dec9ebcd3a3716776045ab0",
-  "data/cases_1113_200.csv": "1586c37c869777c4e969620387dfd0eb5c94d8aaf88f4d7db7f1ebed5c76c90f",
-  "data/cases_279_50.csv": "0647e5825e6ff20702ae1068b97a3e0dc98aebc28e8a10bdb267155127eaeb8d",
-  "data/cases_28107_5000.csv": "b19248a5d70a7231c745a76456329c17ab5ad760bc1d2b589f1433cb62f31be3",
+  "data/cases_1113_200.csv": "46e0ae878251ff9775faa176e75a97d3d7006956372e393b1d16a596551f23b7",
+  "data/cases_279_50.csv": "105d113ffddab62a2d3b7742879a2595a0cd150b62bee2c8da0eff9b99ba4481",
+  "data/cases_28107_5000.csv": "b3fd72d606f413d6c37eec0c1004683f6e6a9d616489ae57ce7c78e618f66989",
   "data/cases_28107_5000_status.csv": "34beec67b414b1a5c8d26f5c417a35d8f4fa8c209c5f8395ecedfaa61fcb0267",
-  "data/cases_28_5.csv": "471ead0eb3e0b84bfa545b9a0e11fc081ccee00d65a086a7043cefc08b15ed95",
+  "data/cases_28_5.csv": "96bc71c0d148fde1b6e2bf4aca1b7d0c2ea6bfc55e9f8227fb4f0599b9dafb00",
   "data/recount.py": "a053f0eb8f6a81db707ab447f29b2b3d83cf3f2cdd4b8879248a73bb4d0356dc"
  }
 }

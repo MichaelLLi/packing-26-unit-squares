@@ -8,7 +8,7 @@ This work was carried out by AI agents under my direction. I chose the problem, 
 
 The agents were Claude models from Anthropic, running in Claude Code: Claude Fable 5.2 as coordinator and for most tasks, and Claude Opus 5.5 for some production tasks. They devised the proof strategy, wrote the search engine, the checkers, the specifications, the proofs and the Lean formalisation, ran the computations, and reviewed one another's work. The second checker was written by a separate agent from the written specification alone, without reading the first checker's source.
 
-[An independent review by a model of another family, GPT Astra 6.2 from OpenAI, was carried out before this filing. Its scope and findings are in `REVIEW_ASTRA.md`.]
+[A model of another family, GPT Astra 6.2 from OpenAI, reviewed the work on 26 November 2026 at my request, before this filing. With programs of its own it confirmed the upper bound, the mark property, the count and cover of the cases, the verdicts of the test certificates, and the lemma's inequalities on all recorded leaves; it re-derived the lemma and found no mathematical error. It did not replay the production certificates or build Lean, and it found defects in the release, which were then corrected. Its report is `REVIEW_ASTRA.md`, and the response to each finding is `docs/REVIEW_ASTRA_RESPONSE.md`.]
 
 I have not checked the proofs by hand, and no human expert has reviewed them. [The Lean formalisation covers every mathematical step; at the time of filing, N of 13,704 exclusion facts and M of 51 tree facts were compiled, and the rest were in production.]
 

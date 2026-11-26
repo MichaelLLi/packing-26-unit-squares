@@ -1,0 +1,128 @@
+[
+  [
+    "base_class_6_8_16_22.cert.gz",
+    "ACCEPT",
+    "ACCEPT steps=75723",
+    true,
+    17.32
+  ],
+  [
+    "ctl_other_tile_accept.cert.gz",
+    "ACCEPT",
+    "ACCEPT steps=151502",
+    true,
+    30.75
+  ],
+  [
+    "ctl_other_tile_reject.cert",
+    "REJECT",
+    "REJECT step=113 nonempty leaf",
+    true,
+    0.05
+  ],
+  [
+    "ctl_valid_split_kind0.cert.gz",
+    "ACCEPT",
+    "ACCEPT steps=151447",
+    true,
+    31.35
+  ],
+  [
+    "ctl_valid_split_kind2.cert.gz",
+    "ACCEPT",
+    "ACCEPT steps=151447",
+    true,
+    30.92
+  ],
+  [
+    "k0_false.cert",
+    "REJECT",
+    "REJECT step=58 core",
+    true,
+    0.06
+  ],
+  [
+    "k0_vacuous_false.cert",
+    "REJECT",
+    "REJECT step=58 core",
+    true,
+    0.05
+  ],
+  [
+    "k1_false.cert",
+    "REJECT",
+    "REJECT step=58 core",
+    true,
+    0.06
+  ],
+  [
+    "k1_vacuous_false.cert",
+    "REJECT",
+    "REJECT step=58 core",
+    true,
+    0.05
+  ],
+  [
+    "memo_split.cert",
+    "REJECT",
+    "REJECT step=58 core",
+    true,
+    0.05
+  ],
+  [
+    "nested_false.cert",
+    "REJECT",
+    "REJECT step=115 core",
+    true,
+    0.05
+  ],
+  [
+    "d01_core_C_minus1024.cert.gz",
+    "REJECT",
+    "REJECT step=445 core",
+    true,
+    0.14
+  ],
+  [
+    "d04_pair_C_minus1.cert.gz",
+    "ACCEPT",
+    "ACCEPT steps=75723",
+    true,
+    16.78
+  ],
+  [
+    "d05_near_C_minus1.cert.gz",
+    "ACCEPT",
+    "ACCEPT steps=75723",
+    true,
+    16.53
+  ],
+  [
+    "d10_leaf_deleted.cert.gz",
+    "REJECT",
+    "REJECT step=75722 unexpected end",
+    true,
+    16.3
+  ],
+  [
+    "d13_pair_partner_changed.cert.gz",
+    "REJECT",
+    "REJECT step=60026 overlap facet",
+    true,
+    14.75
+  ],
+  [
+    "d17_rho_half.cert.gz",
+    "REJECT",
+    "REJECT step=0 board/core",
+    true,
+    0.01
+  ],
+  [
+    "d23_empty_piece_valid.cert.gz",
+    "ACCEPT",
+    "ACCEPT steps=75724",
+    true,
+    16.37
+  ]
+]
