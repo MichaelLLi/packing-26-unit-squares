@@ -1,0 +1,39 @@
+START 17:30:39
+MODULE TreeTest/C_6_8_16_22_g0_d rc=0 seconds=1 17:30:40 output_bytes=0
+MODULE TreeTest/C_6_8_16_22_g0_q0 rc=0 seconds=172 17:33:32 output_bytes=0
+MODULE TreeTest/C_6_8_16_22_g0_q2 rc=0 seconds=176 17:33:36 output_bytes=0
+MODULE TreeTest/C_6_8_16_22_g0_q1 rc=0 seconds=178 17:33:38 output_bytes=0
+MODULE TreeTest/C_6_8_16_22_g0_q3 rc=0 seconds=151 17:36:10 output_bytes=0
+MODULE TreeTest/C_6_8_16_22_g0_q4 rc=0 seconds=160 17:36:19 output_bytes=0
+MODULE TreeFacts/C_6_8_16_22_g0 rc=0 seconds=743 17:43:02 output_bytes=0
+MODULE TreeTest/C_6_8_16_22_g0 rc=0 seconds=0 17:43:02 output_bytes=0
+COMPARE rc=0 17:44:54
+"steps plain 366619, pieces 366619"
+"same steps: true"
+"same header: true, same restriction lines: true"
+"same statement: true"
+TreeFacts.C_6_8_16_22_g0.t0 : treeCheckFast
+    { cert := TreeFacts.C_6_8_16_22_g0.tc0.cert, rhalf := TreeFacts.C_6_8_16_22_g0.tc0.rhalf,
+      rbins := TreeFacts.C_6_8_16_22_g0.tc0.rbins,
+      steps := TreeFacts.C_6_8_16_22_g0.tc0.steps ++ TreeFacts.C_6_8_16_22_g0.r0 }
+    TreeFacts.C_6_8_16_22_g0.s0 =
+  true
+TreeTest.C_6_8_16_22_g0.t0 : treeCheckFast
+    { cert := TreeTest.C_6_8_16_22_g0.tc0.cert, rhalf := TreeTest.C_6_8_16_22_g0.tc0.rhalf,
+      rbins := TreeTest.C_6_8_16_22_g0.tc0.rbins,
+      steps := TreeTest.C_6_8_16_22_g0.tc0.steps ++ TreeTest.C_6_8_16_22_g0.r0 }
+    TreeTest.C_6_8_16_22_g0.s0 =
+  true
+'TreeFacts.C_6_8_16_22_g0.t0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ TreeFacts.C_6_8_16_22_g0.shared._native.native_decide.ax_1_1]
+'TreeTest.C_6_8_16_22_g0.t0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ TreeTest.C_6_8_16_22_g0_q0.ok._native.native_decide.ax_1_1,
+ TreeTest.C_6_8_16_22_g0_q1.ok._native.native_decide.ax_1_1,
+ TreeTest.C_6_8_16_22_g0_q2.ok._native.native_decide.ax_1_1,
+ TreeTest.C_6_8_16_22_g0_q3.ok._native.native_decide.ax_1_1,
+ TreeTest.C_6_8_16_22_g0_q4.ok._native.native_decide.ax_1_1]
+END 17:44:54

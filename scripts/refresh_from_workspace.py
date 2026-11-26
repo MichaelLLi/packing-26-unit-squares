@@ -18,6 +18,8 @@ LICENSE-docs, docs/ISSUE_DRAFT.md, docs/INDEPENDENCE.md, docs/PREMISES.md, scrip
   - the per-case records of the four boards and the tree records are packed into records/*.zip;
   - REVIEW_GUIDE.md is copied to the top level with every workspace path replaced by the repository path;
   - data/ is rebuilt: mark coordinates of the four boards and one table of cases per board (CSV);
+  - lean_facts/ receives the record tables of the Lean fact productions, the interface file with the hashes
+    of the frozen Lean sources, and the generators and job scripts that produce a fact (copy_lean_facts);
   - records/STATE_AT_REFRESH.json holds the counts read from the workspace at the time of the refresh;
   - the time of the copy is written to records/COPIED_AT.txt.
 After a refresh, run tests/private_strings.py and tests/negative_control.py, then commit.
@@ -243,6 +245,63 @@ def copy_lean(skipped):
     return n
 
 
+# ---------------------------------------------------------------- lean_facts/: how a Lean fact is produced
+# The compiled fact modules (about 84 GB) are not released. Released instead: the record tables of the two fact
+# productions, the agreed interface with the hashes of the frozen sources, and the generators and job scripts
+# that write and compile a fact. Job scripts (job_*.sh) are named here one by one although NEVER excludes them
+# elsewhere: they hold the exact commands that produce a fact. They pass through SCRUB_CODE like other code.
+# Scripts that only copy from the cluster (sync_*), submit or balance jobs, read status over the network
+# (l0_status.py, refresh_c45.py) or name hosts are not copied.
+L5FACTS = os.environ.get('SQ26_TREE_FACTS', os.path.join(TOP, 'l5_facts'))
+LEAN_L3 = os.environ.get('SQ26_LEAN_L3', os.path.join(TOP, 'lean_L3'))
+LEAN_L5D = os.environ.get('SQ26_LEAN_L5D', os.path.join(TOP, 'lean_L5d'))
+LEAN_SHARED = os.environ.get('SQ26_LEAN_SHARED', os.path.join(TOP, 'lean_shared'))
+LEAN_FACTS = [
+    # (destination folder in the repository, source folder, file names or glob patterns)
+    ('lean_facts', LEAN_SHARED, ['FinalInterface.md']),
+    ('lean_facts/records/exclusion_L3', FACTS, ['STATUS.md', 'facts_master.tsv', 'not_in_ex.txt']),
+    ('lean_facts/records/trees_L5', L5FACTS, ['STATUS.md', 'fact_records.tsv', 'tree_facts.tsv', 'trees_used.tsv',
+                                              'C_10_12_13_19_trees_of_e2.tsv']),
+    ('lean_facts/records/trees_L5/manifest', os.path.join(L5FACTS, 'manifest'), ['*.txt']),
+    ('lean_facts/tools/exclusion_L3', LEAN_L3, ['gen_fact.py', 'gen_agg.py', 'build_index.py', 'mk2.sh']),
+    ('lean_facts/tools/exclusion_L3', os.path.join(LEAN_L3, 'grid', 'l3_pilot'),
+     ['job_prod_v4.sh', 'job_prod_v3.sh', 'regen.py', 'regen_manifest.py', 'mk_l0_list.py', 'mk_l0_tasks.py']),
+    ('lean_facts/tools/trees_L5', os.path.join(LEAN_L5D, 'prod'),
+     ['job_class.sh', 'job_regen.sh', 'job_gen.sh', 'job_mod.sh', 'job_classmod.sh', 'job_gen_s.sh', 'job_mod_s.sh',
+      'job_classmod_s.sh', 'job_gen_t.sh', 'job_mod_t.sh', 'job_classmod_t.sh', 'gen_class_facts.py',
+      'gen_class_facts_split.py', 'split_tree.py', 'mk_desc.py', 'mk_stage.py', 'mk_used.py', 'check_hashes.py',
+      'check_hashes2.py', 'test_split_gen.py', 'refresh_final.sh']),
+    ('lean_facts/tools/trees_L5/split_test', os.path.join(LEAN_L5D, 'prod', 'split_test'), ['RESULT.txt']),
+]
+LEAN_FACTS_GZ = 50 * 1024 * 1024     # a table above this size is released as a gzip copy
+
+
+def copy_lean_facts(skipped):
+    """Copy the record tables, the interface and the fact generators into lean_facts/ (scrubbed)."""
+    n = 0
+    for dst, src, pats in LEAN_FACTS:
+        if not os.path.isdir(src):
+            skipped.append((src, 'folder not found')); continue
+        for pat in pats:
+            files = sorted(glob.glob(os.path.join(src, pat)))
+            if not files:
+                skipped.append((os.path.join(src, pat), 'not found'))
+            for f in files:
+                name = os.path.basename(f)
+                if not os.path.isfile(f) or re.search(r'\.(exe|olean|ilean|pyc|log)$', name, re.I):
+                    continue
+                os.makedirs(os.path.join(REPO, dst), exist_ok=True)
+                out = os.path.join(REPO, dst, name)
+                if os.path.getsize(f) > LEAN_FACTS_GZ:
+                    data = open(f, 'rb').read().decode('utf-8', errors='surrogateescape').replace('\r\n', '\n')
+                    rules = SCRUB_CODE if os.path.splitext(name)[1].lower() in CODE_EXT else SCRUB
+                    write_gz_if_changed(out + '.gz', scrub_text(data, rules).encode('utf-8', errors='surrogateescape'))
+                else:
+                    write_text(f, out)
+                n += 1
+    return n
+
+
 def sha256_bytes(b):
     return hashlib.sha256(b).hexdigest()
 
@@ -342,6 +401,60 @@ def jsonl(pats):
                         pass
 
 
+def producer_fill_28107(first):
+    """Producer fields of the board of side 28107/5000 from the records that build_data does not read.
+
+    Returns (firstsrc, alt). firstsrc maps a case to the file of its record among the files `first` that
+    build_data reads. alt maps a case to a list of (fields, source, setting), where fields are the six values
+    first_record_idx, orbit_size, level, certificate_sha256, first_checker_verdict, splits ('' when the record
+    does not give the value). The sources are, in this order:
+      - the closed records of agent c5 (c5_competitors/records/closed_c5.jsonl): index, verdict of the checker
+        named in the record (field sound_by) and splits; no orbit size; the level of agent c5 is a setting of its
+        own engine and grid, written in the column producer_setting from c5_competitors/recheck_manifest.csv and
+        not in the column level, which counts the levels of cfg_n26master_56214_10000.json;
+      - the job lists of the independent re-check (e2_recheck/grid/e1/lists/mL0_full.json and c4_full.json),
+        which copy from the producer records of the c1 sweep and of agent c4 the index, the level, the digest and
+        the verdict of the first checker (field c1check); they give no orbit size and no number of splits.
+    A row is filled from a source only when the source's digest equals the digest written in the row, so that
+    every value of a row describes the same certificate."""
+    firstsrc = {}
+    for pat in first:
+        for f in sorted(glob.glob(os.path.join(WS, pat))):
+            rel = os.path.relpath(f, WS).replace('\\', '/')
+            for ln in open(f, encoding='utf-8', errors='replace'):
+                ln = ln.strip()
+                if ln.startswith('{'):
+                    try:
+                        r = json.loads(ln)
+                    except ValueError:
+                        continue
+                    if 'U' in r and r.get('closed') and r.get('tries'):
+                        firstsrc[tuple(r['U'])] = rel
+    alt = {}
+    setting = {}
+    p = os.path.join(WS, 'c5_competitors', 'recheck_manifest.csv')
+    if os.path.exists(p):
+        for r in csv.DictReader(open(p, newline='')):
+            setting[int(r['class_id'])] = '%s, %s' % (r['engine'], r['level'])
+    p = os.path.join(WS, 'c5_competitors', 'records', 'closed_c5.jsonl')
+    if os.path.exists(p):
+        for r in jsonl(['c5_competitors/records/closed_c5.jsonl']):
+            if 'U' in r and r.get('closed') and r.get('tries'):
+                t = r['tries'][-1]
+                m = re.search(r'splits=(\d+)', t.get('checker', '') or '')
+                src = 'c5 record, c5_competitors/records/closed_c5.jsonl (verdict of %s)' % r.get('sound_by', 'the checker named in the record')
+                alt.setdefault(tuple(r['U']), []).append(((r.get('idx'), '', '', t.get('sha256'), t.get('check'), m.group(1) if m else ''),
+                                                          src, setting.get(r.get('idx'), '')))
+    for lf, who in (('mL0_full.json', 'c1 sweep'), ('c4_full.json', 'c4')):
+        p = os.path.join(WS, 'e2_recheck', 'grid', 'e1', 'lists', lf)
+        if os.path.exists(p):
+            for r in json.load(open(p)):
+                if 'U' in r and r.get('sha256'):
+                    src = 'job list of the independent re-check, e2_recheck/grid/e1/lists/%s (copied from the %s records)' % (lf, who)
+                    alt.setdefault(tuple(r['U']), []).append(((r.get('idx'), '', r.get('level', ''), r['sha256'], r.get('c1check', ''), ''), src, ''))
+    return firstsrc, alt
+
+
 def build_data():
     ddir = os.path.join(REPO, 'data'); os.makedirs(ddir, exist_ok=True)
     boards = {}
@@ -372,10 +485,16 @@ def build_data():
                     for r in json.load(open(p)):
                         if r.get('sha256') and 'U' in r:
                             expected.setdefault(tuple(r['U']), (r['sha256'], lf))
+        # On the board of side 28107/5000 the records of agents c4 and c5 that build_data reads above do not
+        # cover 1,014 cases; producer_fill_28107 fills from the other records what they give, with the source.
+        fill = name == '28107_5000'
+        if fill:
+            firstsrc, alt = producer_fill_28107(first)
         with open(os.path.join(ddir, 'cases_%s.csv' % name), 'w', newline='') as g:
             w = csv.writer(g, lineterminator='\n')
             w.writerow(['u1', 'u2', 'u3', 'u4', 'first_record_idx', 'orbit_size', 'level', 'certificate_sha256',
-                        'first_checker_verdict', 'splits', 'independent_check_accepted', 'certificate_sha256_source'])
+                        'first_checker_verdict', 'splits', 'independent_check_accepted', 'certificate_sha256_source']
+                       + (['first_record_source', 'producer_setting'] if fill else []))
             keys = sorted(set(firstrec) | set(indeprec))
             for k in keys:
                 fr = list(firstrec.get(k, ('', '', '', '', '', '')))
@@ -386,7 +505,16 @@ def build_data():
                 if not fr[3] and k in expected:
                     fr[3] = expected[k][0]
                     src = 'job list of the independent re-check (expected hash), ' + expected[k][1]
-                w.writerow(list(k) + fr + ['yes' if k in indeprec else '', src])
+                extra = []
+                if fill:
+                    extra = ['producer record, ' + firstsrc[k] if k in firstrec and k in firstsrc else '', '']
+                    if k not in firstrec:
+                        for vals, asrc, aset in alt.get(k, []):
+                            if vals[3] == fr[3]:
+                                fr = ['' if v is None else v for v in vals]
+                                extra = [asrc, aset]
+                                break
+                w.writerow(list(k) + fr + ['yes' if k in indeprec else '', src] + extra)
         boards[name]['cases_file'] = 'data/cases_%s.csv' % name
         boards[name]['cases_with_first_record'] = len(firstrec)
         boards[name]['cases_with_independent_accept'] = len(indeprec)
@@ -559,6 +687,7 @@ def main():
     skipped = []
     copied = copy_manifest(skipped)
     copied += copy_lean(skipped)
+    copied += copy_lean_facts(skipped)
     rows = copy_testset()
     base_certificate(rows)
     write_testtable(rows)
