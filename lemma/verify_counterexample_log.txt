@@ -1,0 +1,15 @@
+item catalogue_box_0.1
+   unit direction vectors, 15 squares: True
+   eight wall conditions, smallest slack 4.000e-09: True
+   14 pairs have disjoint interiors, smallest separation 2.000e-05: True
+   L = 2810107/500000 = 5.6202140000 < U: True ; U - L > 1.106344e-03
+   all centre coordinates within 501/5000 of the catalogue position (largest deviation < 0.100084), all angles within 501/5000 rad: True
+   RESULT: VERIFIED: a core configuration with (W), (D) and side below U
+item arm_slide_-0.15_box_0.01
+   unit direction vectors, 15 squares: True
+   eight wall conditions, smallest slack 7.000e-09: True
+   14 pairs have disjoint interiors, smallest separation 2.000e-05: True
+   L = 280830613/50000000 = 5.6166122600 < U: True ; U - L > 4.708084e-03
+   all centre coordinates within 51/5000 of the family point with arm 12 slid by -3/20 (largest deviation < 0.010030), all angles within 51/5000 rad: True
+   RESULT: VERIFIED: a core configuration with (W), (D) and side below U
+overall: ALL VERIFIED

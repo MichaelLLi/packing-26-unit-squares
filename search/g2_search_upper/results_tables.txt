@@ -1,0 +1,239 @@
+=== calibration table (Thu Nov 26 09:34:51 EST 2026) ===
+strategy | n | known side | chains | hits | rate | 95% interval | unconverged within 1e-4 | chains below known - 1e-7 | at regular side | rate
+plain chains | 11 | 3.87708359 | 500 | 496 | 99.200% | 97.961% to 99.688% | 0 | 0 | 3.8856181: 2 | 0.40%
+plain chains | 17 | 4.67553009 | 1000 | 378 | 37.800% | 34.847% to 40.847% | 0 | 0 | 4.7071068: 475 | 47.50%
+plain chains | 18 | 4.82287566 | 500 | 483 | 96.600% | 94.623% to 97.867% | 1 | 0 | 4.8284271: 14 | 2.80%
+plain chains | 19 | 4.88561808 | 500 | 269 | 53.800% | 49.418% to 58.124% | 0 | 0 | (record is regular) | 
+plain chains | 27 | 5.70710678 | 100 | 36 | 36.000% | 27.271% to 45.765% | 9 | 0 | (record is regular) | 
+plain chains, earlier Grid run | 28 | 5.82444462 | 9500 | 14 | 0.147% | 0.088% to 0.247% | 65 | 0 | 5.8284271: 1013 | 10.66%
+plain chains, earlier Grid run | 29 | 5.93383346 | 8500 | 18 | 0.212% | 0.134% to 0.335% | 0 | 0 | n/a | 
+plain chains | 37 | 6.59861961 | 250 | 21 | 8.400% | 5.560% to 12.500% | 0 | 0 | 6.6213203: 0 | 0.00%
+plain chains | 39 | 6.81072208 | 250 | 1 | 0.400% | 0.071% to 2.231% | 0 | 0 | n/a | 
+central symmetry, random starts | 28 | 5.82444462 | 1000 | 561 | 56.100% | 53.007% to 59.147% | 6 | 0 | 5.8284271: 118 | 11.80%
+central symmetry, random starts | 50 | 7.57142857 | 240 | 148 | 61.667% | 55.377% to 67.588% | 0 | 0 | n/a | 
+mirror in the diagonal, random starts | 10 | 3.70710678 | 100 | 25 | 25.000% | 17.545% to 34.305% | 0 | 0 | (record is regular) | 
+mirror in the diagonal, random starts | 27 | 5.70710678 | 100 | 7 | 7.000% | 3.432% to 13.750% | 0 | 0 | (record is regular) | 
+mirror in the diagonal, 7 squares on the axis, 3 of them at 45 | 37 | 6.59861961 | 120 | 4 | 3.333% | 1.304% to 8.258% | 0 | 0 | 6.6213203: 0 | 0.00%
+symmetric cluster of 6 squares (free centre) | 17 | 4.67553009 | 150 | 0 | 0.000% | 0.000% to 2.497% | 0 | 0 | 4.7071068: 118 | 78.67%
+new moves | 17 | 4.67553009 | 300 | 86 | 28.667% | 23.845% to 34.028% | 0 | 0 | 4.7071068: 197 | 65.67%
+new moves | 28 | 5.82444462 | 200 | 0 | 0.000% | 0.000% to 1.885% | 0 | 0 | 5.8284271: 21 | 10.50%
+new moves | 29 | 5.93383346 | 200 | 0 | 0.000% | 0.000% to 1.885% | 0 | 0 | n/a | 
+angle band 45+-3 excluded | 17 | 4.67553009 | 200 | 20 | 10.000% | 6.567% to 14.941% | 0 | 0 | 4.7071068: 0 | 0.00%
+layouts: ring and tilted core, 30 rounds | 28 | 5.82444462 | 1000 | 0 | 0.000% | 0.000% to 0.383% | 0 | 0 | 5.8284271: 20 | 2.00%
+layouts: ring and tilted core, 30 rounds | 29 | 5.93383346 | 1000 | 2 | 0.200% | 0.055% to 0.726% | 0 | 0 | n/a | 
+layouts: ring and tilted core, 100 rounds | 29 | 5.93383346 | 500 | 2 | 0.400% | 0.110% to 1.447% | 0 | 0 | n/a | 
+layouts: ring and tilted core, central symmetry, 40 rounds | 28 | 5.82444462 | 800 | 138 | 17.250% | 14.790% to 20.023% | 0 | 0 | 5.8284271: 78 | 9.75%
+layouts: ring and pinwheel core, central symmetry, 40 rounds | 28 | 5.82444462 | 800 | 161 | 20.125% | 17.492% to 23.043% | 1 | 0 | 5.8284271: 114 | 14.25%
+layouts: two blocks at two free angles, 30 rounds | 17 | 4.67553009 | 1000 | 27 | 2.700% | 1.862% to 3.900% | 0 | 0 | 4.7071068: 864 | 86.40%
+transplant: record 18 minus 1, 30 rounds | 17 | 4.67553009 | 180 | 7 | 3.889% | 1.896% to 7.809% | 0 | 0 | 4.7071068: 157 | 87.22%
+transplant: record 19 minus 2, 30 rounds | 17 | 4.67553009 | 513 | 33 | 6.433% | 4.617% to 8.896% | 0 | 0 | 4.7071068: 380 | 74.07%
+transplant: record 29 minus 1, 30 rounds | 28 | 5.82444462 | 290 | 0 | 0.000% | 0.000% to 1.307% | 0 | 0 | 5.8284271: 2 | 0.69%
+transplant: record 28 minus 1, 30 rounds | 27 | 5.70710678 | 140 | 0 | 0.000% | 0.000% to 2.671% | 0 | 0 | (record is regular) | 
+angle classes (10 at 0, 1 at beta, 6 at alpha) | 17 | 4.67553009 | 200 | 0 | 0.000% | 0.000% to 1.885% | 0 | 0 | 4.7071068: 91 | 45.50%
+angle classes (16 at 0, 12 at alpha) | 28 | 5.82444462 | 120 | 0 | 0.000% | 0.000% to 3.102% | 0 | 0 | 5.8284271: 0 | 0.00%
+angle classes (14 at 0, 4 at alpha) | 18 | 4.82287566 | 100 | 1 | 1.000% | 0.177% to 5.449% | 0 | 0 | 4.8284271: 0 | 0.00%
+angle classes (6 at 0, 5 at alpha) | 11 | 3.87708359 | 100 | 5 | 5.000% | 2.154% to 11.175% | 0 | 0 | 3.8856181: 0 | 0.00%
+prescribed axis-parallel squares (9) | 17 | 4.67553009 | 200 | 0 | 0.000% | 0.000% to 1.885% | 0 | 0 | 4.7071068: 199 | 99.50%
+prescribed axis-parallel squares (15) | 29 | 5.93383346 | 100 | 0 | 0.000% | 0.000% to 3.699% | 0 | 0 | n/a | 
+prescribed axis-parallel squares (16) | 28 | 5.82444462 | 100 | 0 | 0.000% | 0.000% to 3.699% | 0 | 0 | 5.8284271: 0 | 0.00%
+
+=== squeeze calibration, n = 17, fixed side = 4.7071068 - eps ===
+eps=0.001   all | 108 | 46 | 0.0000e+00 | 2.3988e-07
+eps=0.003   all | 108 | 50 | 0.0000e+00 | 2.0400e-06
+eps=0.01   all | 108 | 65 | 0.0000e+00 | 0.0000e+00
+eps=0.03   all | 108 | 40 | 0.0000e+00 | 1.7188e-07
+
+=== n = 26 strategies ===
+strategy                                                          chains    conv    at U  frac U  below   best conv - U     min any - U
+central symmetry, random starts                                     1229     876       0   0.000      0        2.93e-02        2.93e-02 (viol 2.1e-10) unconv+6v<U: 0
+mirror in the diagonal, random starts                                500       0       0   0.000      0             n/a        6.06e-02 (viol 2.8e-05) unconv+6v<U: 0
+mirror in the midline, random starts                                 500      35      35   0.070      0       -3.66e-11       -3.66e-11 (viol 2.1e-11) unconv+6v<U: 0
+new moves, random starts                                            1000     524     422   0.422      0       -7.86e-11       -4.77e-08 (viol 1.2e-07) unconv+6v<U: 0
+angle band 45+-3 excluded, 600 rounds                                 80      56       0   0.000      0        2.91e-02        2.91e-02 (viol 5.7e-07) unconv+6v<U: 0
+angle band 45+-8 excluded, 600 rounds                                 80       0       0   0.000      0             n/a        8.63e-02 (viol 8.8e-05) unconv+6v<U: 0
+transplant: record 27 minus 1                                        243       8       2   0.008      0       -1.64e-12       -1.64e-12 (viol 1.0e-11) unconv+6v<U: 0
+transplant: record 28 minus 2                                       1134     652     529   0.466      0       -1.49e-10       -8.35e-08 (viol 2.4e-07) unconv+6v<U: 0
+transplant: record 28 minus a symmetric pair (central symmetry)      420     200       0   0.000      0        2.93e-02        2.93e-02 (viol 1.7e-10) unconv+6v<U: 0
+transplant: record 29 minus 3                                       1870     582     450   0.241      0       -1.06e-10       -9.30e-08 (viol 2.2e-07) unconv+6v<U: 0
+transplant: record 18 plus strip minus 1                             648     133     103   0.159      0       -7.56e-11       -4.26e-08 (viol 1.5e-07) unconv+6v<U: 0
+transplant: record 19 plus strip minus 2                             339     113      86   0.254      0       -5.46e-11       -2.32e-08 (viol 8.9e-08) unconv+6v<U: 0
+layouts: ring and tilted core                                        169      55      24   0.142      0       -2.26e-11       -3.60e-08 (viol 1.4e-07) unconv+6v<U: 0
+layouts: ring and tilted core, central symmetry                     4000    1383       0   0.000      0        2.93e-02        2.93e-02 (viol 1.3e-10) unconv+6v<U: 0
+layouts: ring and pinwheel core, central symmetry                   4000    1094       0   0.000      0        2.93e-02        2.93e-02 (viol 1.2e-10) unconv+6v<U: 0
+layouts: two blocks at two free angles                              2001     411     317   0.158      0       -1.70e-10       -6.95e-08 (viol 1.9e-07) unconv+6v<U: 0
+midline mirror, 0 squares on the axis, 0 of them at 45               150       0       0   0.000      0             n/a        3.31e-01 (viol 3.5e-05) unconv+6v<U: 0
+midline mirror, 2 squares on the axis, 0 of them at 45               150       0       0   0.000      0             n/a        2.07e-01 (viol 9.6e-05) unconv+6v<U: 0
+diagonal mirror, 0 squares on the axis, 0 of them at 45              150       0       0   0.000      0             n/a        2.07e-01 (viol 4.9e-05) unconv+6v<U: 0
+diagonal mirror, 2 squares on the axis, 0 of them at 45              150       0       0   0.000      0             n/a        1.83e-01 (viol 4.4e-05) unconv+6v<U: 0
+
+distinct converged local optima below 5.64: 5
+  5.6213203  U+0.00000  found  2045  tilted 10  held angles 45.00x6  [tr_del29_b.cfg id 76]
+  5.6326762  U+0.01136  found    13  tilted  8  held angles 36.44x2 43.76x2  [mv26_c_1.cfg id 127]
+  5.6327006  U+0.01138  found     1  tilted  9  held angles 35.42x1 36.41x1 36.43x2 43.75x5  [tb_twoblock_a.cfg id 600]
+  5.6352307  U+0.01391  found     7  tilted 11  held angles 34.80x2 43.49x3  [tb_twoblock_a.cfg id 795]
+  5.6398151  U+0.01849  found     1  tilted 10  held angles 37.24x6 43.03x3  [tr_del28.cfg id 1087]
+
+no suspects
+
+=== n = 26 squeeze by start family ===
+sq26_e4: k tilted | chains | zero-energy | smallest E | median E | within 5% of reference 4.1700e-07
+   0 |  10 |   0 | 4.1786e-07 | 5.8423e-04 | 4
+   1 |  10 |   0 | 4.1790e-07 | 4.4338e-07 | 4
+   2 |  10 |   0 | 4.1891e-07 | 4.2258e-07 | 7
+   3 |  10 |   0 | 4.1838e-07 | 5.8423e-04 | 4
+   4 |  10 |   0 | 4.1876e-07 | 4.2281e-07 | 7
+   5 |  10 |   0 | 4.2060e-07 | 1.3058e-03 | 5
+   6 |  10 |   0 | 4.1821e-07 | 1.2849e-03 | 4
+   7 |  10 |   0 | 4.1893e-07 | 1.4017e-03 | 3
+   8 |  10 |   0 | 4.1918e-07 | 4.4044e-07 | 5
+   9 |  10 |   0 | 4.1928e-07 | 2.7883e-03 | 3
+  10 |  10 |   0 | 4.1782e-07 | 4.4473e-07 | 5
+  11 |  10 |   0 | 4.1739e-07 | 1.4012e-03 | 5
+  12 |  10 |   0 | 4.1754e-07 | 4.2122e-07 | 8
+  13 |  10 |   0 | 4.1924e-07 | 4.4177e-07 | 5
+  14 |  10 |   0 | 4.1739e-07 | 4.2589e-07 | 6
+  15 |  10 |   0 | 4.1884e-07 | 4.2374e-07 | 6
+  16 |  10 |   0 | 4.1774e-07 | 4.2598e-07 | 6
+  17 |  10 |   0 | 4.1822e-07 | 1.4012e-03 | 4
+  18 |  10 |   0 | 4.1980e-07 | 4.2558e-07 | 7
+  19 |  10 |   0 | 4.1844e-07 | 4.3322e-07 | 6
+  20 |  10 |   0 | 4.1762e-07 | 4.2211e-07 | 7
+  21 |  10 |   0 | 4.1973e-07 | 4.4437e-07 | 5
+  22 |  10 |   0 | 4.2045e-07 | 1.4012e-03 | 3
+  23 |  10 |   0 | 4.2368e-07 | 1.4012e-03 | 4
+  24 |  10 |   0 | 4.1991e-07 | 1.4012e-03 | 3
+  25 |  10 |   0 | 4.1773e-07 | 4.2688e-07 | 6
+  26 |  10 |   0 | 4.1865e-07 | 4.2397e-07 | 7
+  all | 270 | 0 | 4.1739e-07 | 4.3322e-07 | 139
+sq26_e3: k tilted | chains | zero-energy | smallest E | median E | within 5% of reference 3.7595e-06
+   0 |  10 |   0 | 3.7599e-06 | 1.4686e-03 | 5
+   1 |  10 |   0 | 3.7629e-06 | 2.6684e-03 | 3
+   2 |  10 |   0 | 3.7612e-06 | 3.8691e-06 | 6
+   3 |  10 |   0 | 3.7621e-06 | 3.8073e-06 | 6
+   4 |  10 |   0 | 3.7673e-06 | 1.4686e-03 | 5
+   5 |  10 |   0 | 3.7597e-06 | 1.1413e-03 | 5
+   6 |  10 |   0 | 3.7594e-06 | 5.1108e-06 | 5
+   7 |  10 |   0 | 3.7603e-06 | 3.7729e-06 | 7
+   8 |  10 |   0 | 3.7636e-06 | 1.4689e-03 | 4
+   9 |  10 |   0 | 3.7610e-06 | 3.9163e-06 | 6
+  10 |  10 |   0 | 3.7636e-06 | 3.7781e-06 | 6
+  11 |  10 |   0 | 3.7615e-06 | 1.4686e-03 | 4
+  12 |  10 |   0 | 3.7597e-06 | 1.4686e-03 | 5
+  13 |  10 |   0 | 3.7647e-06 | 1.1409e-03 | 4
+  14 |  10 |   0 | 3.7704e-06 | 2.4171e-03 | 4
+  15 |  10 |   0 | 3.7638e-06 | 3.7835e-06 | 6
+  16 |  10 |   0 | 3.7624e-06 | 3.7898e-06 | 6
+  17 |  10 |   0 | 3.7619e-06 | 2.6797e-03 | 5
+  18 |  10 |   0 | 3.7595e-06 | 1.4687e-03 | 3
+  19 |  10 |   0 | 3.7603e-06 | 1.4686e-03 | 5
+  20 |  10 |   0 | 3.7598e-06 | 1.4686e-03 | 5
+  21 |  10 |   0 | 3.7595e-06 | 1.4303e-03 | 4
+  22 |  10 |   0 | 3.7635e-06 | 2.9365e-03 | 4
+  23 |  10 |   0 | 3.7683e-06 | 3.7787e-06 | 8
+  24 |  10 |   0 | 3.7600e-06 | 3.7948e-06 | 7
+  25 |  10 |   0 | 3.7649e-06 | 3.8105e-06 | 6
+  26 |  10 |   0 | 3.7604e-06 | 2.9216e-03 | 4
+  all | 270 | 0 | 3.7594e-06 | 3.9335e-06 | 138
+sq26_e2: k tilted | chains | zero-energy | smallest E | median E | within 5% of reference 4.2109e-05
+   0 |  10 |   0 | 4.2110e-05 | 1.7396e-03 | 3
+   1 |  10 |   0 | 4.2110e-05 | 1.7383e-03 | 5
+   2 |  10 |   0 | 4.2110e-05 | 4.2244e-05 | 6
+   3 |  10 |   0 | 4.2111e-05 | 1.7383e-03 | 4
+   4 |  10 |   0 | 4.2110e-05 | 4.2111e-05 | 6
+   5 |  10 |   0 | 4.2111e-05 | 1.7385e-03 | 4
+   6 |  10 |   0 | 4.2110e-05 | 1.7382e-03 | 5
+   7 |  10 |   0 | 4.2111e-05 | 1.5407e-03 | 4
+   8 |  10 |   0 | 4.2111e-05 | 3.4127e-03 | 4
+   9 |  10 |   0 | 4.2111e-05 | 1.8689e-03 | 4
+  10 |  10 |   0 | 4.2110e-05 | 1.7387e-03 | 4
+  11 |  10 |   0 | 4.2110e-05 | 4.3204e-05 | 6
+  12 |  10 |   0 | 4.2111e-05 | 1.8772e-03 | 2
+  13 |  10 |   0 | 4.2110e-05 | 1.7385e-03 | 3
+  14 |  10 |   0 | 4.2111e-05 | 1.7383e-03 | 5
+  15 |  10 |   0 | 4.2110e-05 | 4.4792e-05 | 5
+  16 |  10 |   0 | 4.2110e-05 | 3.4128e-03 | 3
+  17 |  10 |   0 | 4.2110e-05 | 4.2111e-05 | 8
+  18 |  10 |   0 | 4.2111e-05 | 3.2504e-03 | 3
+  19 |  10 |   0 | 4.2110e-05 | 2.9998e-03 | 5
+  20 |  10 |   0 | 4.2111e-05 | 4.4883e-05 | 5
+  21 |  10 |   0 | 4.2110e-05 | 1.7382e-03 | 5
+  22 |  10 |   0 | 4.2110e-05 | 4.2111e-05 | 8
+  23 |  10 |   0 | 4.2110e-05 | 4.2111e-05 | 6
+  24 |  10 |   0 | 4.2111e-05 | 3.4136e-03 | 3
+  25 |  10 |   0 | 4.2110e-05 | 4.5179e-05 | 4
+  26 |  10 |   0 | 4.2110e-05 | 1.7384e-03 | 5
+  all | 270 | 0 | 4.2110e-05 | 1.5492e-03 | 125
+sq26_e1: k tilted | chains | zero-energy | smallest E | median E
+   0 |  10 |   0 | 3.8742e-04 | 5.0409e-03
+   1 |  10 |   0 | 3.8742e-04 | 5.0410e-03
+   2 |  10 |   0 | 3.8742e-04 | 2.8335e-03
+   3 |  10 |   0 | 3.8742e-04 | 2.8340e-03
+   4 |  10 |   0 | 3.8742e-04 | 2.8335e-03
+   5 |  10 |   0 | 3.8742e-04 | 3.8743e-04
+   6 |  10 |   0 | 3.8743e-04 | 2.8335e-03
+   7 |  10 |   0 | 3.8742e-04 | 2.8352e-03
+   8 |  10 |   0 | 3.8742e-04 | 2.8343e-03
+   9 |  10 |   0 | 3.8742e-04 | 5.0410e-03
+  10 |  10 |   0 | 3.8742e-04 | 2.8341e-03
+  11 |  10 |   0 | 3.8742e-04 | 2.8339e-03
+  12 |  10 |   0 | 3.8743e-04 | 2.8351e-03
+  13 |  10 |   0 | 3.8742e-04 | 3.8744e-04
+  14 |  10 |   0 | 3.8742e-04 | 2.8337e-03
+  15 |  10 |   0 | 3.8742e-04 | 2.8336e-03
+  16 |  10 |   0 | 3.8742e-04 | 2.8347e-03
+  17 |  10 |   0 | 3.8742e-04 | 3.9017e-04
+  18 |  10 |   0 | 3.8742e-04 | 2.8349e-03
+  19 |  10 |   0 | 3.8742e-04 | 3.8743e-04
+  20 |  10 |   0 | 3.8742e-04 | 2.8339e-03
+  21 |  10 |   0 | 3.8742e-04 | 2.8347e-03
+  22 |  10 |   0 | 3.8742e-04 | 3.8750e-04
+  23 |  10 |   0 | 3.8742e-04 | 3.8744e-04
+  24 |  10 |   0 | 3.8742e-04 | 3.8743e-04
+  25 |  10 |   0 | 3.8742e-04 | 3.8744e-04
+  26 |  10 |   0 | 3.8742e-04 | 2.9419e-03
+  all | 270 | 0 | 3.8742e-04 | 2.0321e-03
+
+=== fixed side inside the symmetry classes ===
+class | chains | zero-energy chains | smallest energy | median energy
+central symmetry, side U - 0.03 | 300 | 0 | 1.5862e-03 | 1.9342e-03
+central symmetry, side U - 0.003 | 300 | 0 | 4.4719e-04 | 5.2515e-04
+diagonal mirror, 0 on the axis, 0 at 45, side U - 0.003 | 100 | 0 | 1.8551e-02 | 1.8551e-02
+diagonal mirror, 2 on the axis, 0 at 45, side U - 0.003 | 100 | 0 | 1.3909e-02 | 2.6232e-02
+diagonal mirror, 2 on the axis, 1 at 45, side U - 0.003 | 100 | 0 | 1.1319e-02 | 3.1632e-02
+diagonal mirror, 2 on the axis, 2 at 45, side U - 0.003 | 100 | 0 | 2.0423e-02 | 3.0505e-02
+diagonal mirror, 4 on the axis, 0 at 45, side U - 0.003 | 100 | 0 | 3.4472e-03 | 6.0539e-03
+diagonal mirror, 4 on the axis, 1 at 45, side U - 0.003 | 100 | 0 | 1.5003e-03 | 1.5671e-02
+diagonal mirror, 4 on the axis, 2 at 45, side U - 0.003 | 100 | 0 | 2.0389e-03 | 1.8641e-02
+diagonal mirror, 4 on the axis, 3 at 45, side U - 0.003 | 100 | 0 | 2.5869e-03 | 1.4805e-02
+diagonal mirror, 4 on the axis, 4 at 45, side U - 0.003 | 100 | 0 | 3.9032e-03 | 1.3144e-02
+diagonal mirror, 6 on the axis, 2 at 45, side U - 0.003 | 100 | 0 | 2.9227e-03 | 5.2139e-03
+diagonal mirror, 6 on the axis, 3 at 45, side U - 0.003 | 100 | 0 | 2.5261e-03 | 3.3481e-03
+diagonal mirror, 6 on the axis, 4 at 45, side U - 0.003 | 100 | 0 | 2.5462e-03 | 3.3481e-03
+diagonal mirror, 6 on the axis, 5 at 45, side U - 0.003 | 100 | 0 | 3.1915e-03 | 3.3548e-03
+diagonal mirror, 6 on the axis, 6 at 45, side U - 0.003 | 100 | 0 | 3.4825e-03 | 3.4825e-03
+midline mirror, 0 on the axis, 0 at 45, side U - 0.003 | 100 | 0 | 4.1604e-02 | 4.1605e-02
+midline mirror, 2 on the axis, 0 at 45, side U - 0.003 | 100 | 0 | 2.0792e-02 | 2.0796e-02
+midline mirror, 2 on the axis, 1 at 45, side U - 0.003 | 100 | 0 | 2.0792e-02 | 2.0797e-02
+midline mirror, 2 on the axis, 2 at 45, side U - 0.003 | 100 | 0 | 2.0817e-02 | 2.0818e-02
+midline mirror, 4 on the axis, 0 at 45, side U - 0.003 | 100 | 0 | 1.5181e-02 | 1.5183e-02
+midline mirror, 4 on the axis, 1 at 45, side U - 0.003 | 100 | 0 | 6.7924e-06 | 1.5184e-02
+midline mirror, 4 on the axis, 2 at 45, side U - 0.003 | 100 | 0 | 6.7924e-06 | 9.4548e-03
+midline mirror, 4 on the axis, 3 at 45, side U - 0.003 | 100 | 0 | 6.7924e-06 | 6.7924e-06
+total chains 2800, zero-energy chains 0
+
+=== earlier Grid run of the plain engine (finished batches) ===
+chains N = 35000; converged inside the window: 22681; at U: 19083 (54.5%); converged below U - 1e-9: 0; polished but not converged: 483
+distinct sides inside the window: 53; seen once: 24; seen twice: 8
+Good-Turing estimate of the chance that one more chain ends at an unseen side inside the window: 6.86e-04
+smallest reported side - U over all chains: -1.380e-07
+sides below 5.64 (side, count): 5.621320 x19083, 5.632676 x18, 5.635231 x16, 5.639815 x1
+chains N = 14250; converged inside the window: 12388; at U: 11763 (82.5%); converged below U - 1e-9: 0; polished but not converged: 241
+distinct sides inside the window: 31; seen once: 12; seen twice: 3
+Good-Turing estimate of the chance that one more chain ends at an unseen side inside the window: 8.42e-04
+smallest reported side - U over all chains: -1.323e-07
+sides below 5.64 (side, count): 5.621320 x11763, 5.632676 x3, 5.634190 x1, 5.635231 x2
+chains N = 2040; converged inside the window: 1961; at U: 1934 (94.8%); converged below U - 1e-9: 0; polished but not converged: 30
+distinct sides inside the window: 5; seen once: 1; seen twice: 0
+Good-Turing estimate of the chance that one more chain ends at an unseen side inside the window: 4.90e-04
+smallest reported side - U over all chains: -1.006e-07
+sides below 5.64 (side, count): 5.621320 x1934

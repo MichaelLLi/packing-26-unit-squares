@@ -1,0 +1,10 @@
+{
+ "classes": 39,
+ "patterns": 39,
+ "role_maps_injective_and_assigned": 39,
+ "symmetries": {
+  "(1, 0, 0)": 11,
+  "(0, 0, 0)": 10,
+  "(0, 1, 0)": 18
+ }
+}

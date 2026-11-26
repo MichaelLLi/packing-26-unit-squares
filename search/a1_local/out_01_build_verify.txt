@@ -1,0 +1,24 @@
+U = (7+3*sqrt2)/2 = 5.62132034355964257320253308631
+
+== nine_tilt_sym: 26 squares, 9 tilted, 17 aligned
+   wall conditions checked: 104, violated: 0, smallest slack: 0
+   pairs checked: 325, overlapping: 0, smallest separation: 0, pairs with zero gap: 50
+   exact verdict: VALID packing in [0,U]^2
+   cross-check against catalogue file square-26b.svg (26 centres and orientations): identical
+
+== nine_tilt_split: 26 squares, 9 tilted, 17 aligned
+   wall conditions checked: 104, violated: 0, smallest slack: 0
+   pairs checked: 325, overlapping: 0, smallest separation: 0, pairs with zero gap: 52
+   exact verdict: VALID packing in [0,U]^2
+   cross-check against catalogue file square-26.svg (26 centres and orientations): identical
+
+== nine_tilt_stack: 26 squares, 9 tilted, 17 aligned
+   wall conditions checked: 104, violated: 0, smallest slack: 0
+   pairs checked: 325, overlapping: 0, smallest separation: 0, pairs with zero gap: 52
+   exact verdict: VALID packing in [0,U]^2
+
+== seven_tilt: 26 squares, 7 tilted, 19 aligned
+   wall conditions checked: 104, violated: 0, smallest slack: 0
+   pairs checked: 325, overlapping: 0, smallest separation: 0, pairs with zero gap: 45
+   exact verdict: VALID packing in [0,U]^2
+   cross-check against catalogue file square-26c.svg (26 centres and orientations): identical

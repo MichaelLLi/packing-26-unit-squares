@@ -1,0 +1,84 @@
+instance control_reference_0.037: REFUTED (explicit failing pose) in classes ['H1a_up', 'H1b', 'H2a+', 'H2a-', 'H3a+', 'H3a-']
+   G+         min LB=+6.259916e-01  min UB=+6.259916e-01  corner=SE gap=7/10 need=0.074008
+   G-         min LB=+6.259916e-01  min UB=+6.259916e-01  corner=SE gap=7/10 need=0.074008
+   Gdirect+   min LB=+6.258844e-01  min UB=+7.000000e-01  corner=SE one ball for beta/2
+   Gdirect-   min LB=+6.258844e-01  min UB=+7.000000e-01  corner=SE one ball for beta/2
+   H1a_lo     min LB=+2.227427e-01  min UB=+2.227446e-01  corner=NE 
+   H1a_up     min LB=-3.442150e-03  min UB=-3.200166e-03  corner=SW 
+      failing pose (offsets x*, y*, angle deviations d*, slides t*): {"d1": "37/1000", "d12": "0", "d15": "-37/1000", "t12": "0", "x1": "-37/1000", "x12": "0", "x15": "37/1000", "y1": "37/1000", "y12": "0", "y15": "-37/1000"}
+   H1b        min LB=-3.442150e-03  min UB=-3.200166e-03  corner=SW 
+      failing pose (offsets x*, y*, angle deviations d*, slides t*): {"d1": "37/1000", "d12": "-37/1000", "d15": "0", "t12": "0", "x1": "-37/1000", "x12": "37/1000", "x15": "0", "y1": "37/1000", "y12": "-37/1000", "y15": "0"}
+   H1c_lo     min LB=+3.738482e-01  min UB=+3.817765e-01  corner=SW 
+   H1c_ord    min LB=+8.134671e-01  min UB=+8.633629e-01  corner=NE 
+   H2a+       min LB=-2.063553e-03  min UB=-2.012902e-03  corner=SW piece=[0,0] s=17/20
+      failing pose (offsets x*, y*, angle deviations d*, slides t*): {"d0": "37/1000", "d1": "-37/1000", "t0": "0", "x0": "37/1000", "x1": "-37/1000", "y0": "-37/1000", "y1": "37/1000"}
+   H2a-       min LB=-2.063553e-03  min UB=-2.012902e-03  corner=SW piece=[0,0] s=3/20
+      failing pose (offsets x*, y*, angle deviations d*, slides t*): {"d0": "-37/1000", "d1": "37/1000", "t0": "0", "x0": "-37/1000", "x1": "37/1000", "y0": "-37/1000", "y1": "37/1000"}
+   H2b+       min LB=+8.967018e-01  min UB=+8.967525e-01  corner=NE piece=[0,0] s=17/20
+   H2b-       min LB=+8.967018e-01  min UB=+8.967525e-01  corner=NE piece=[0,0] s=3/20
+   H3a+       min LB=-2.063553e-03  min UB=-2.012902e-03  corner=SE piece=[0,0] s'=3/20
+      failing pose (offsets x*, y*, angle deviations d*, slides t*): {"d22": "-37/1000", "d4": "37/1000", "t22": "0", "x22": "37/1000", "x4": "-37/1000", "y22": "-37/1000", "y4": "37/1000"}
+   H3a-       min LB=-2.063553e-03  min UB=-2.012902e-03  corner=SE piece=[0,0] s'=17/20
+      failing pose (offsets x*, y*, angle deviations d*, slides t*): {"d22": "37/1000", "d4": "-37/1000", "t22": "0", "x22": "37/1000", "x4": "-37/1000", "y22": "37/1000", "y4": "-37/1000"}
+   H3b+       min LB=+8.967018e-01  min UB=+8.967525e-01  corner=NE piece=[0,0] s'=3/20
+   H3b-       min LB=+8.967018e-01  min UB=+8.967525e-01  corner=NE piece=[0,0] s'=17/20
+instance control_family_0.037: REFUTED (explicit failing pose) in classes ['H1a_up', 'H1b', 'H2a+', 'H2a-', 'H3a+', 'H3a-']
+   G+         min LB=+3.359916e-01  min UB=+3.359916e-01  corner=SE gap=41/100 need=0.074008
+   G-         min LB=+5.991557e-03  min UB=+5.991557e-03  corner=SE gap=2/25 need=0.074008
+   Gdirect+   min LB=+3.359341e-01  min UB=+4.100000e-01  corner=SE one ball for beta/2
+   Gdirect-   min LB=+5.990527e-03  min UB=+8.000000e-02  corner=SE one ball for beta/2
+   H1a_lo     min LB=+2.227427e-01  min UB=+2.227446e-01  corner=NE 
+   H1a_up     min LB=-3.442150e-03  min UB=-3.200166e-03  corner=SW 
+      failing pose (offsets x*, y*, angle deviations d*, slides t*): {"d1": "37/1000", "d12": "0", "d15": "-37/1000", "t12": "21/200", "x1": "-37/1000", "x12": "0", "x15": "37/1000", "y1": "37/1000", "y12": "0", "y15": "-37/1000"}
+   H1b        min LB=-3.442152e-03  min UB=-3.200166e-03  corner=SW 
+      failing pose (offsets x*, y*, angle deviations d*, slides t*): {"d1": "37/1000", "d12": "-37/1000", "d15": "0", "t12": "0", "x1": "-37/1000", "x12": "37/1000", "x15": "0", "y1": "37/1000", "y12": "-37/1000", "y15": "0"}
+   H1c_lo     min LB=+3.717955e-01  min UB=+3.817765e-01  corner=SW 
+   H1c_ord    min LB=+7.867944e-01  min UB=+8.633629e-01  corner=SW 
+   H2a+       min LB=-7.063554e-03  min UB=-7.000070e-03  corner=SW piece=[0,3/160] s=669/800
+      failing pose (offsets x*, y*, angle deviations d*, slides t*): {"d0": "37/1000", "d1": "-37/1000", "t0": "3/160", "x0": "37/1000", "x1": "-37/1000", "y0": "-37/1000", "y1": "37/1000"}
+   H2a-       min LB=-7.069970e-03  min UB=-7.012902e-03  corner=SW piece=[0,3/160] s=29/200
+      failing pose (offsets x*, y*, angle deviations d*, slides t*): {"d0": "-37/1000", "d1": "37/1000", "t0": "0", "x0": "-37/1000", "x1": "37/1000", "y0": "-37/1000", "y1": "37/1000"}
+   H2b+       min LB=+8.970248e-01  min UB=+8.970755e-01  corner=NW piece=[0,3/160] s=669/800
+   H2b-       min LB=+8.956386e-01  min UB=+8.963828e-01  corner=NW piece=[0,3/160] s=29/200
+   H3a+       min LB=-7.070291e-03  min UB=-7.012902e-03  corner=SE piece=[0,63/3200] s'=29/200
+      failing pose (offsets x*, y*, angle deviations d*, slides t*): {"d22": "-37/1000", "d4": "37/1000", "t22": "0", "x22": "37/1000", "x4": "-37/1000", "y22": "-37/1000", "y4": "37/1000"}
+   H3a-       min LB=-7.063554e-03  min UB=-6.999428e-03  corner=SE piece=[0,63/3200] s'=2673/3200
+      failing pose (offsets x*, y*, angle deviations d*, slides t*): {"d22": "37/1000", "d4": "-37/1000", "t22": "63/3200", "x22": "37/1000", "x4": "-37/1000", "y22": "37/1000", "y4": "-37/1000"}
+   H3b+       min LB=+8.956039e-01  min UB=+8.963828e-01  corner=SE piece=[0,63/3200] s'=29/200
+   H3b-       min LB=+8.970594e-01  min UB=+8.971101e-01  corner=SE piece=[0,63/3200] s'=2673/3200
+instance family_ext: VERIFIED
+   G+         min LB=+3.099929e-01  min UB=+3.099929e-01  corner=SE gap=19/50 need=0.070007
+   G-         min LB=+9.992853e-03  min UB=+9.992853e-03  corner=SE gap=2/25 need=0.070007
+   Gdirect+   min LB=+3.099454e-01  min UB=+3.800000e-01  corner=SE one ball for beta/2
+   Gdirect-   min LB=+9.991319e-03  min UB=+8.000000e-02  corner=SE one ball for beta/2
+   H1a_lo     min LB=+2.298131e-01  min UB=+2.298148e-01  corner=NE 
+   H1a_up     min LB=+4.903637e-03  min UB=+4.905329e-03  corner=NE 
+   H1b        min LB=+4.903635e-03  min UB=+4.905329e-03  corner=SW 
+   H1c_lo     min LB=+3.782026e-01  min UB=+3.881923e-01  corner=NW 
+   H1c_ord    min LB=+7.958164e-01  min UB=+8.710472e-01  corner=SE 
+   H2a+       min LB=+1.415500e-03  min UB=+1.417224e-03  corner=NE piece=[0,33/1600] s=267/320
+   H2a-       min LB=+1.403260e-03  min UB=+1.404593e-03  corner=NE piece=[0,33/1600] s=29/200
+   H2b+       min LB=+9.028292e-01  min UB=+9.028721e-01  corner=NW piece=[0,33/1600] s=267/320
+   H2b-       min LB=+9.013866e-01  min UB=+9.021512e-01  corner=NW piece=[0,33/1600] s=29/200
+   H3a+       min LB=+1.403260e-03  min UB=+1.404593e-03  corner=NE piece=[0,63/3200] s'=29/200
+   H3a-       min LB=+1.414943e-03  min UB=+1.416650e-03  corner=NE piece=[0,63/3200] s'=2673/3200
+   H3b+       min LB=+9.014194e-01  min UB=+9.021512e-01  corner=SE piece=[0,63/3200] s'=29/200
+   H3b-       min LB=+9.027964e-01  min UB=+9.028393e-01  corner=SE piece=[0,63/3200] s'=2673/3200
+instance wide_ext: VERIFIED
+   G+         min LB=+7.999867e-02  min UB=+7.999867e-02  corner=SE gap=3/25 need=0.040001
+   G-         min LB=+9.998667e-03  min UB=+9.998667e-03  corner=SE gap=1/20 need=0.040001
+   Gdirect+   min LB=+7.999466e-02  min UB=+1.200000e-01  corner=SE one ball for beta/2
+   Gdirect-   min LB=+9.998163e-03  min UB=+5.000000e-02  corner=SE one ball for beta/2
+   H1a_lo     min LB=+2.828426e-01  min UB=+2.828437e-01  corner=NE 
+   H1a_up     min LB=+6.563644e-02  min UB=+6.563754e-02  corner=NE 
+   H1b        min LB=+1.563643e-02  min UB=+1.563754e-02  corner=SE 
+   H1c_lo     min LB=+4.252366e-01  min UB=+4.352179e-01  corner=NE 
+   H1c_ord    min LB=+8.680447e-01  min UB=+9.265901e-01  corner=SW 
+   H2a+       min LB=+1.881175e-02  min UB=+1.881327e-02  corner=NE piece=[-1/20,-3/400] s=363/400
+   H2a-       min LB=+1.881512e-02  min UB=+1.881627e-02  corner=NE piece=[-3/400,7/200] s=43/400
+   H2b+       min LB=+9.422794e-01  min UB=+9.428624e-01  corner=NW piece=[-1/20,-3/400] s=363/400
+   H2b-       min LB=+9.426043e-01  min UB=+9.431623e-01  corner=NW piece=[-3/400,7/200] s=43/400
+   H3a+       min LB=+1.881435e-02  min UB=+1.881540e-02  corner=NE piece=[-1/320,13/640] s'=33/320
+   H3a-       min LB=+1.880828e-02  min UB=+1.880946e-02  corner=NE piece=[-1/20,-17/640] s'=593/640
+   H3b+       min LB=+9.427231e-01  min UB=+9.430748e-01  corner=NE piece=[-1/320,13/640] s'=33/320
+   H3b-       min LB=+9.417077e-01  min UB=+9.424813e-01  corner=SE piece=[-1/20,-17/640] s'=593/640

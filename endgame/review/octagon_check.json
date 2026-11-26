@@ -1,0 +1,12 @@
+{
+ "tile_domains": 24128,
+ "octagons_whose_eight_bounds_are_all_attained_and_respected": 24128,
+ "failures": 0,
+ "vertex_counts": {
+  "7": 7487,
+  "8": 10764,
+  "6": 3941,
+  "5": 1540,
+  "4": 396
+ }
+}

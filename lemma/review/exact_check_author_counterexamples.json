@@ -1,0 +1,32 @@
+[
+ {
+  "name": "author:catalogue_box_0.1",
+  "unit": true,
+  "wall_min_slack": "1/250000000",
+  "walls_ok": true,
+  "pair_min_gap": "58615023082981856419/2930905316711081000000000",
+  "pairs_ok": true,
+  "L_below_U": true,
+  "L": "2810107/500000",
+  "U_minus_L_lower": 0.0011063435596425733,
+  "max_centre_dev_upper": 0.10008442644035742,
+  "max_angle_dev_upper": 0.09999999925079855,
+  "ok": true,
+  "claimed_half_width": "501/5000"
+ },
+ {
+  "name": "author:arm_slide_-0.15_box_0.01",
+  "unit": true,
+  "wall_min_slack": "7/1000000000",
+  "walls_ok": true,
+  "pair_min_gap": "735220650057374431743/36761998216419420500000000",
+  "pairs_ok": true,
+  "L_below_U": true,
+  "L": "280830613/50000000",
+  "U_minus_L_lower": 0.004708083559642573,
+  "max_centre_dev_upper": 0.0100302,
+  "max_angle_dev_upper": 0.01000000066581668,
+  "ok": true,
+  "claimed_half_width": "51/5000"
+ }
+]

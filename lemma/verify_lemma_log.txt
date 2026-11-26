@@ -1,0 +1,221 @@
+verify_lemma.py: exact verifier for the Core Lemma, precision 2^-100
+self-test of the interval arithmetic: passed
+exact checks over Q(sqrt 2) at the catalogue position (equality case of Theorem 1): passed
+  corner NE: apex at (2, 2) in the corner frame: True; (z - p).w0 = 3/2: True; a = (p - z).w0perp = +sqrt2/4 for Z and for the arm, (p - c_T).n = 1/2: True; 0 < a and 1/2 - a = (2 - sqrt2)/4 > 0: True
+  corner NW: apex at (1, 2) in the corner frame: True; (z - p).w0 = 3/2: True; a = (p - z).w0perp = +sqrt2/4 for Z and for the arm, (p - c_T).n = 1/2: True; 0 < a and 1/2 - a = (2 - sqrt2)/4 > 0: True
+  corner SE: apex at (2, 2) in the corner frame: True; (z - p).w0 = 3/2: True; a = (p - z).w0perp = +sqrt2/4 for Z and for the arm, (p - c_T).n = 1/2: True; 0 < a and 1/2 - a = (2 - sqrt2)/4 > 0: True
+  corner SW: apex at (1, 2) in the corner frame: True; (z - p).w0 = 3/2: True; a = (p - z).w0perp = +sqrt2/4 for Z and for the arm, (p - c_T).n = 1/2: True; 0 < a and 1/2 - a = (2 - sqrt2)/4 > 0: True
+  (z-p).w0 summed over SW, NE and over SE, NW equals 3: True;  U sqrt2 = 3 + (7/2) sqrt2: True
+  six aligned flush pairs have gap 0: True; four arms are flush with Z, centred on its edges: True; eight wall contacts have gap 0: True
+certificate file: region_certificate.json, 11 instances
+----------------------------------------------------------------------------------------------------
+instance reference_isotropic: rho = {A: 9/250, B: 9/250, C: 9/250, T: 9/250, Z: 9/250}, delta = {A: 9/250, B: 9/250, C: 9/250, T: 9/250, Z: 9/250}, slides A in [0, 0], C in [0, 0], T in [0, 0]
+  subdivision: nA = 16, nC = 32, nT = 16, mu = 3/20; 66 inequalities checked in 0.0 s
+  G+: (s+ - s'+) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.627992
+  G-: (s'- - s-) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.627992
+  H0: 3/8 - max delta (so that |beta|, |gamma|, |alpha| < pi/4)                  certified lower bound +0.339000
+  H0: mu > 0 (all rho, delta >= 0 is asserted)                                   certified lower bound +0.150000
+  H1a: (cos phi - |sin phi|)/2 - a  (line traverses Z)                           certified lower bound +0.000624
+  H1a: a = (p - z).w0perp > 0  (line passes on the positive side of z)           certified lower bound +0.226051
+  H1b: (cos psi - |sin psi|)/2 - dist(c_T, line)  (line traverses T)             certified lower bound +0.000624
+  H1c: r_T cos psi  (apex before T)                                              certified lower bound +0.355170
+  H1c: r_Z cos phi cos psi - r_T cos psi cos phi  (T before Z)                   certified lower bound +0.708599
+  H2: s in (0,1)                                                                 certified lower bound +0.150000
+  H2a: (cos g - |sin g|)/2 - dist(c_A, line)  (line traverses A)                 certified lower bound +0.002152
+  H2b: order of A and B on the line                                              certified lower bound +0.899629
+  H3: s' in (0,1)                                                                certified lower bound +0.150000
+  H3a: (cos g - |sin g|)/2 - dist(c_C, line)  (line traverses C)                 certified lower bound +0.002152
+  H3b: order of C and B on the line                                              certified lower bound +0.899629
+  RESULT: all hypotheses of Theorem 1 hold on N(T, rho, delta).  VERIFIED
+----------------------------------------------------------------------------------------------------
+instance family_isotropic: rho = {A: 7/200, B: 7/200, C: 7/200, T: 7/200, Z: 7/200}, delta = {A: 7/200, B: 7/200, C: 7/200, T: 7/200, Z: 7/200}, slides A in [0, 3/10], C in [0, 63/100], T in [0, 21/100]
+  subdivision: nA = 16, nC = 32, nT = 16, mu = 29/200; 3082 inequalities checked in 0.0 s
+  G+: (s+ - s'+) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.339993
+  G-: (s'- - s-) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.009993
+  H0: 3/8 - max delta (so that |beta|, |gamma|, |alpha| < pi/4)                  certified lower bound +0.340000
+  H0: mu > 0 (all rho, delta >= 0 is asserted)                                   certified lower bound +0.145000
+  H1a: (cos phi - |sin phi|)/2 - a  (line traverses Z)                           certified lower bound +0.004689
+  H1a: a = (p - z).w0perp > 0  (line passes on the positive side of z)           certified lower bound +0.229598
+  H1b: (cos psi - |sin psi|)/2 - dist(c_T, line)  (line traverses T)             certified lower bound +0.004689
+  H1c: r_T cos psi  (apex before T)                                              certified lower bound +0.352763
+  H1c: r_Z cos phi cos psi - r_T cos psi cos phi  (T before Z)                   certified lower bound +0.710433
+  H2: s in (0,1)                                                                 certified lower bound +0.145000
+  H2a: (cos g - |sin g|)/2 - dist(c_A, line)  (line traverses A)                 certified lower bound +0.001362
+  H2b: order of A and B on the line                                              certified lower bound +0.891653
+  H3: s' in (0,1)                                                                certified lower bound +0.145000
+  H3a: (cos g - |sin g|)/2 - dist(c_C, line)  (line traverses C)                 certified lower bound +0.001362
+  H3b: order of C and B on the line                                              certified lower bound +0.880106
+  RESULT: all hypotheses of Theorem 1 hold on N(T, rho, delta).  VERIFIED
+----------------------------------------------------------------------------------------------------
+instance wide_isotropic: rho = {A: 47/2000, B: 47/2000, C: 47/2000, T: 47/2000, Z: 47/2000}, delta = {A: 47/2000, B: 47/2000, C: 47/2000, T: 47/2000, Z: 47/2000}, slides A in [-1/20, 1/2], C in [-1/20, 7/10], T in [-1/20, 3/5]
+  subdivision: nA = 16, nC = 32, nT = 16, mu = 1/10; 3082 inequalities checked in 0.0 s
+  G+: (s+ - s'+) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.202998
+  G-: (s'- - s-) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.002998
+  H0: 3/8 - max delta (so that |beta|, |gamma|, |alpha| < pi/4)                  certified lower bound +0.351500
+  H0: mu > 0 (all rho, delta >= 0 is asserted)                                   certified lower bound +0.100000
+  H1a: (cos phi - |sin phi|)/2 - a  (line traverses Z)                           certified lower bound +0.051378
+  H1a: a = (p - z).w0perp > 0  (line passes on the positive side of z)           certified lower bound +0.270372
+  H1b: (cos psi - |sin psi|)/2 - dist(c_T, line)  (line traverses T)             certified lower bound +0.001378
+  H1c: r_T cos psi  (apex before T)                                              certified lower bound +0.385057
+  H1c: r_Z cos phi cos psi - r_T cos psi cos phi  (T before Z)                   certified lower bound +0.790846
+  H2: s in (0,1)                                                                 certified lower bound +0.084375
+  H2a: (cos g - |sin g|)/2 - dist(c_A, line)  (line traverses A)                 certified lower bound +0.004354
+  H2b: order of A and B on the line                                              certified lower bound +0.921090
+  H3: s' in (0,1)                                                                certified lower bound +0.073438
+  H3a: (cos g - |sin g|)/2 - dist(c_C, line)  (line traverses C)                 certified lower bound +0.004354
+  H3b: order of C and B on the line                                              certified lower bound +0.916391
+  RESULT: all hypotheses of Theorem 1 hold on N(T, rho, delta).  VERIFIED
+----------------------------------------------------------------------------------------------------
+instance family_rho_0.040: rho = {A: 1/25, B: 1/25, C: 1/25, T: 1/25, Z: 1/25}, delta = {A: 27/1000, B: 27/1000, C: 27/1000, T: 27/1000, Z: 27/1000}, slides A in [0, 3/10], C in [0, 63/100], T in [0, 21/100]
+  subdivision: nA = 16, nC = 32, nT = 16, mu = 7/50; 3082 inequalities checked in 0.0 s
+  G+: (s+ - s'+) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.365997
+  G-: (s'- - s-) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.035997
+  H0: 3/8 - max delta (so that |beta|, |gamma|, |alpha| < pi/4)                  certified lower bound +0.348000
+  H0: mu > 0 (all rho, delta >= 0 is asserted)                                   certified lower bound +0.140000
+  H1a: (cos phi - |sin phi|)/2 - a  (line traverses Z)                           certified lower bound +0.000410
+  H1a: a = (p - z).w0perp > 0  (line passes on the positive side of z)           certified lower bound +0.221198
+  H1b: (cos psi - |sin psi|)/2 - dist(c_T, line)  (line traverses T)             certified lower bound +0.000410
+  H1c: r_T cos psi  (apex before T)                                              certified lower bound +0.347961
+  H1c: r_Z cos phi cos psi - r_T cos psi cos phi  (T before Z)                   certified lower bound +0.701499
+  H2: s in (0,1)                                                                 certified lower bound +0.140000
+  H2a: (cos g - |sin g|)/2 - dist(c_A, line)  (line traverses A)                 certified lower bound +0.003128
+  H2b: order of A and B on the line                                              certified lower bound +0.889975
+  H3: s' in (0,1)                                                                certified lower bound +0.140000
+  H3a: (cos g - |sin g|)/2 - dist(c_C, line)  (line traverses C)                 certified lower bound +0.003128
+  H3b: order of C and B on the line                                              certified lower bound +0.881066
+  RESULT: all hypotheses of Theorem 1 hold on N(T, rho, delta).  VERIFIED
+----------------------------------------------------------------------------------------------------
+instance family_rho_0.010: rho = {A: 1/100, B: 1/100, C: 1/100, T: 1/100, Z: 1/100}, delta = {A: 53/1000, B: 53/1000, C: 53/1000, T: 53/1000, Z: 53/1000}, slides A in [0, 3/10], C in [0, 63/100], T in [0, 21/100]
+  subdivision: nA = 16, nC = 32, nT = 16, mu = 13/100; 3082 inequalities checked in 0.0 s
+  G+: (s+ - s'+) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.333975
+  G-: (s'- - s-) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.003975
+  H0: 3/8 - max delta (so that |beta|, |gamma|, |alpha| < pi/4)                  certified lower bound +0.322000
+  H0: mu > 0 (all rho, delta >= 0 is asserted)                                   certified lower bound +0.130000
+  H1a: (cos phi - |sin phi|)/2 - a  (line traverses Z)                           certified lower bound +0.053017
+  H1a: a = (p - z).w0perp > 0  (line passes on the positive side of z)           certified lower bound +0.287314
+  H1b: (cos psi - |sin psi|)/2 - dist(c_T, line)  (line traverses T)             certified lower bound +0.053017
+  H1c: r_T cos psi  (apex before T)                                              certified lower bound +0.404855
+  H1c: r_Z cos phi cos psi - r_T cos psi cos phi  (T before Z)                   certified lower bound +0.812487
+  H2: s in (0,1)                                                                 certified lower bound +0.130000
+  H2a: (cos g - |sin g|)/2 - dist(c_A, line)  (line traverses A)                 certified lower bound +0.000258
+  H2b: order of A and B on the line                                              certified lower bound +0.922525
+  H3: s' in (0,1)                                                                certified lower bound +0.130000
+  H3a: (cos g - |sin g|)/2 - dist(c_C, line)  (line traverses C)                 certified lower bound +0.000258
+  H3b: order of C and B on the line                                              certified lower bound +0.905043
+  RESULT: all hypotheses of Theorem 1 hold on N(T, rho, delta).  VERIFIED
+----------------------------------------------------------------------------------------------------
+instance family_rho_0.001: rho = {A: 1/1000, B: 1/1000, C: 1/1000, T: 1/1000, Z: 1/1000}, delta = {A: 119/2000, B: 119/2000, C: 119/2000, T: 119/2000, Z: 119/2000}, slides A in [0, 3/10], C in [0, 63/100], T in [0, 21/100]
+  subdivision: nA = 16, nC = 32, nT = 16, mu = 1/8; 3082 inequalities checked in 0.0 s
+  G+: (s+ - s'+) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.330965
+  G-: (s'- - s-) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.000965
+  H0: 3/8 - max delta (so that |beta|, |gamma|, |alpha| < pi/4)                  certified lower bound +0.315500
+  H0: mu > 0 (all rho, delta >= 0 is asserted)                                   certified lower bound +0.125000
+  H1a: (cos phi - |sin phi|)/2 - a  (line traverses Z)                           certified lower bound +0.070327
+  H1a: a = (p - z).w0perp > 0  (line passes on the positive side of z)           certified lower bound +0.308051
+  H1b: (cos psi - |sin psi|)/2 - dist(c_T, line)  (line traverses T)             certified lower bound +0.070327
+  H1c: r_T cos psi  (apex before T)                                              certified lower bound +0.424037
+  H1c: r_Z cos phi cos psi - r_T cos psi cos phi  (T before Z)                   certified lower bound +0.849870
+  H2: s in (0,1)                                                                 certified lower bound +0.125000
+  H2a: (cos g - |sin g|)/2 - dist(c_A, line)  (line traverses A)                 certified lower bound +0.000520
+  H2b: order of A and B on the line                                              certified lower bound +0.933756
+  H3: s' in (0,1)                                                                certified lower bound +0.125000
+  H3a: (cos g - |sin g|)/2 - dist(c_C, line)  (line traverses C)                 certified lower bound +0.000520
+  H3b: order of C and B on the line                                              certified lower bound +0.914132
+  RESULT: all hypotheses of Theorem 1 hold on N(T, rho, delta).  VERIFIED
+----------------------------------------------------------------------------------------------------
+instance family_delta_0.010: rho = {A: 47/1000, B: 47/1000, C: 47/1000, T: 47/1000, Z: 47/1000}, delta = {A: 1/100, B: 1/100, C: 1/100, T: 1/100, Z: 1/100}, slides A in [0, 3/10], C in [0, 63/100], T in [0, 21/100]
+  subdivision: nA = 16, nC = 32, nT = 16, mu = 3/25; 3082 inequalities checked in 0.0 s
+  G+: (s+ - s'+) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.440000
+  G-: (s'- - s-) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.110000
+  H0: 3/8 - max delta (so that |beta|, |gamma|, |alpha| < pi/4)                  certified lower bound +0.365000
+  H0: mu > 0 (all rho, delta >= 0 is asserted)                                   certified lower bound +0.120000
+  H1a: (cos phi - |sin phi|)/2 - a  (line traverses Z)                           certified lower bound +0.001397
+  H1a: a = (p - z).w0perp > 0  (line passes on the positive side of z)           certified lower bound +0.213529
+  H1b: (cos psi - |sin psi|)/2 - dist(c_T, line)  (line traverses T)             certified lower bound +0.001397
+  H1c: r_T cos psi  (apex before T)                                              certified lower bound +0.348477
+  H1c: r_Z cos phi cos psi - r_T cos psi cos phi  (T before Z)                   certified lower bound +0.703381
+  H2: s in (0,1)                                                                 certified lower bound +0.120000
+  H2a: (cos g - |sin g|)/2 - dist(c_A, line)  (line traverses A)                 certified lower bound +0.004961
+  H2b: order of A and B on the line                                              certified lower bound +0.894415
+  H3: s' in (0,1)                                                                certified lower bound +0.120000
+  H3a: (cos g - |sin g|)/2 - dist(c_C, line)  (line traverses C)                 certified lower bound +0.004961
+  H3b: order of C and B on the line                                              certified lower bound +0.891115
+  RESULT: all hypotheses of Theorem 1 hold on N(T, rho, delta).  VERIFIED
+----------------------------------------------------------------------------------------------------
+instance family_delta_0.001: rho = {A: 51/1000, B: 51/1000, C: 51/1000, T: 51/1000, Z: 51/1000}, delta = {A: 1/1000, B: 1/1000, C: 1/1000, T: 1/1000, Z: 1/1000}, slides A in [0, 3/10], C in [0, 63/100], T in [0, 21/100]
+  subdivision: nA = 16, nC = 32, nT = 16, mu = 11/100; 3082 inequalities checked in 0.0 s
+  G+: (s+ - s'+) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.478000
+  G-: (s'- - s-) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.148000
+  H0: 3/8 - max delta (so that |beta|, |gamma|, |alpha| < pi/4)                  certified lower bound +0.374000
+  H0: mu > 0 (all rho, delta >= 0 is asserted)                                   certified lower bound +0.110000
+  H1a: (cos phi - |sin phi|)/2 - a  (line traverses Z)                           certified lower bound +0.000989
+  H1a: a = (p - z).w0perp > 0  (line passes on the positive side of z)           certified lower bound +0.208596
+  H1b: (cos psi - |sin psi|)/2 - dist(c_T, line)  (line traverses T)             certified lower bound +0.000989
+  H1c: r_T cos psi  (apex before T)                                              certified lower bound +0.347982
+  H1c: r_Z cos phi cos psi - r_T cos psi cos phi  (T before Z)                   certified lower bound +0.702525
+  H2: s in (0,1)                                                                 certified lower bound +0.110000
+  H2a: (cos g - |sin g|)/2 - dist(c_A, line)  (line traverses A)                 certified lower bound +0.005897
+  H2b: order of A and B on the line                                              certified lower bound +0.896818
+  H3: s' in (0,1)                                                                certified lower bound +0.110000
+  H3a: (cos g - |sin g|)/2 - dist(c_C, line)  (line traverses C)                 certified lower bound +0.005897
+  H3b: order of C and B on the line                                              certified lower bound +0.896488
+  RESULT: all hypotheses of Theorem 1 hold on N(T, rho, delta).  VERIFIED
+----------------------------------------------------------------------------------------------------
+instance family_rigid_0.010: rho = {A: 129/2000, B: 1/100, C: 129/2000, T: 129/2000, Z: 1/100}, delta = {A: 129/2000, B: 1/100, C: 129/2000, T: 129/2000, Z: 1/100}, slides A in [0, 3/10], C in [0, 63/100], T in [0, 21/100]
+  subdivision: nA = 16, nC = 32, nT = 16, mu = 1/8; 3082 inequalities checked in 0.0 s
+  G+: (s+ - s'+) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.430000
+  G-: (s'- - s-) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.100000
+  H0: 3/8 - max delta (so that |beta|, |gamma|, |alpha| < pi/4)                  certified lower bound +0.310500
+  H0: mu > 0 (all rho, delta >= 0 is asserted)                                   certified lower bound +0.125000
+  H1a: (cos phi - |sin phi|)/2 - a  (line traverses Z)                           certified lower bound +0.106049
+  H1a: a = (p - z).w0perp > 0  (line passes on the positive side of z)           certified lower bound +0.318180
+  H1b: (cos psi - |sin psi|)/2 - dist(c_T, line)  (line traverses T)             certified lower bound +0.000732
+  H1c: r_T cos psi  (apex before T)                                              certified lower bound +0.350179
+  H1c: r_Z cos phi cos psi - r_T cos psi cos phi  (T before Z)                   certified lower bound +0.808581
+  H2: s in (0,1)                                                                 certified lower bound +0.125000
+  H2a: (cos g - |sin g|)/2 - dist(c_A, line)  (line traverses A)                 certified lower bound +0.001153
+  H2b: order of A and B on the line                                              certified lower bound +0.871525
+  H3: s' in (0,1)                                                                certified lower bound +0.125000
+  H3a: (cos g - |sin g|)/2 - dist(c_C, line)  (line traverses C)                 certified lower bound +0.001153
+  H3b: order of C and B on the line                                              certified lower bound +0.850255
+  RESULT: all hypotheses of Theorem 1 hold on N(T, rho, delta).  VERIFIED
+----------------------------------------------------------------------------------------------------
+instance family_rigid_0.005: rho = {A: 7/100, B: 1/200, C: 7/100, T: 7/100, Z: 1/200}, delta = {A: 7/100, B: 1/200, C: 7/100, T: 7/100, Z: 1/200}, slides A in [0, 3/10], C in [0, 63/100], T in [0, 21/100]
+  subdivision: nA = 16, nC = 32, nT = 16, mu = 3/25; 3082 inequalities checked in 0.0 s
+  G+: (s+ - s'+) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.450000
+  G-: (s'- - s-) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.120000
+  H0: 3/8 - max delta (so that |beta|, |gamma|, |alpha| < pi/4)                  certified lower bound +0.305000
+  H0: mu > 0 (all rho, delta >= 0 is asserted)                                   certified lower bound +0.120000
+  H1a: (cos phi - |sin phi|)/2 - a  (line traverses Z)                           certified lower bound +0.126258
+  H1a: a = (p - z).w0perp > 0  (line passes on the positive side of z)           certified lower bound +0.335871
+  H1b: (cos psi - |sin psi|)/2 - dist(c_T, line)  (line traverses T)             certified lower bound +0.000645
+  H1c: r_T cos psi  (apex before T)                                              certified lower bound +0.350501
+  H1c: r_Z cos phi cos psi - r_T cos psi cos phi  (T before Z)                   certified lower bound +0.828254
+  H2: s in (0,1)                                                                 certified lower bound +0.120000
+  H2a: (cos g - |sin g|)/2 - dist(c_A, line)  (line traverses A)                 certified lower bound +0.000755
+  H2b: order of A and B on the line                                              certified lower bound +0.868033
+  H3: s' in (0,1)                                                                certified lower bound +0.120000
+  H3a: (cos g - |sin g|)/2 - dist(c_C, line)  (line traverses C)                 certified lower bound +0.000755
+  H3b: order of C and B on the line                                              certified lower bound +0.844952
+  RESULT: all hypotheses of Theorem 1 hold on N(T, rho, delta).  VERIFIED
+----------------------------------------------------------------------------------------------------
+instance family_rigid_0.001: rho = {A: 149/2000, B: 1/1000, C: 149/2000, T: 149/2000, Z: 1/1000}, delta = {A: 149/2000, B: 1/1000, C: 149/2000, T: 149/2000, Z: 1/1000}, slides A in [0, 3/10], C in [0, 63/100], T in [0, 21/100]
+  subdivision: nA = 16, nC = 32, nT = 16, mu = 3/25; 3082 inequalities checked in 0.0 s
+  G+: (s+ - s'+) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.458000
+  G-: (s'- - s-) - (m + 2) tan(delta_B/2)                                        certified lower bound +0.128000
+  H0: 3/8 - max delta (so that |beta|, |gamma|, |alpha| < pi/4)                  certified lower bound +0.300500
+  H0: mu > 0 (all rho, delta >= 0 is asserted)                                   certified lower bound +0.120000
+  H1a: (cos phi - |sin phi|)/2 - a  (line traverses Z)                           certified lower bound +0.142411
+  H1a: a = (p - z).w0perp > 0  (line passes on the positive side of z)           certified lower bound +0.350018
+  H1b: (cos psi - |sin psi|)/2 - dist(c_T, line)  (line traverses T)             certified lower bound +0.000364
+  H1c: r_T cos psi  (apex before T)                                              certified lower bound +0.350571
+  H1c: r_Z cos phi cos psi - r_T cos psi cos phi  (T before Z)                   certified lower bound +0.843598
+  H2: s in (0,1)                                                                 certified lower bound +0.120000
+  H2a: (cos g - |sin g|)/2 - dist(c_A, line)  (line traverses A)                 certified lower bound +0.004286
+  H2b: order of A and B on the line                                              certified lower bound +0.865324
+  H3: s' in (0,1)                                                                certified lower bound +0.120000
+  H3a: (cos g - |sin g|)/2 - dist(c_C, line)  (line traverses C)                 certified lower bound +0.004286
+  H3b: order of C and B on the line                                              certified lower bound +0.840762
+  RESULT: all hypotheses of Theorem 1 hold on N(T, rho, delta).  VERIFIED
+====================================================================================================
+overall: ALL VERIFIED   (0.3 s)

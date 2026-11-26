@@ -1,0 +1,61 @@
+COVERAGE (number of configurations inside N(T, rho, delta), best of 8 symmetries and all assignments)
+instance                    a1_exact    a1_samples       a2_best       a2_runs           all
+configurations                     4           330             7         11710         12051
+reference_isotropic                3             4             0           592           599
+family_isotropic                   4           330             7         11710         12051
+wide_isotropic                     4           330             7         11710         12051
+family_rho_0.040                   4           330             7         11710         12051
+family_rho_0.010                   4           330             7         11708         12049
+family_rho_0.001                   4           330             7         11693         12034
+family_delta_0.010                 4           330             7         11710         12051
+family_delta_0.001                 4           330             7         11710         12051
+family_rigid_0.010                 4           330             7         11710         12051
+family_rigid_0.005                 4           330             7         11710         12051
+family_rigid_0.001                 4           330             7         11710         12051
+
+SMALLEST UNIFORM TOLERANCE
+a1_exact     n=    4  r_free (Prop. 4 slides): max 0.000e+00   r_fam (T_fam): max 0.0000, 0 above 1e-4   r_wide (T_wide): max 0.000e+00
+a1_samples   n=  330  r_free (Prop. 4 slides): max 1.278e-14   r_fam (T_fam): max 0.0000, 0 above 1e-4   r_wide (T_wide): max 1.278e-14
+a2_best      n=    7  r_free (Prop. 4 slides): max 2.305e-10   r_fam (T_fam): max 0.0000, 0 above 1e-4   r_wide (T_wide): max 2.305e-10
+a2_runs      n=11710  r_free (Prop. 4 slides): max 1.611e-09   r_fam (T_fam): max 0.0187, 19 above 1e-4   r_wide (T_wide): max 1.611e-09
+
+SLIDES (assignment of the T_wide matching; four corner squares, two column squares, four arms per configuration)
+  all sources corner  n= 48204  min -6.28e-10  median 0.0000  90% 0.0126  99% 0.1312  99.9% 0.2489  max 0.318735   share below 1e-6: 0.557   above T_fam end 0.30: 1
+  all sources column  n= 24102  min +0.00e+00  median 0.1511  90% 0.5139  99% 0.6137  99.9% 0.6213  max 0.621320   share below 1e-6: 0.005   above T_fam end 0.63: 0
+  all sources arm     n= 48204  min -8.58e-10  median 0.0000  90% 0.1066  99% 0.1882  99.9% 0.2071  max 0.225811   share below 1e-6: 0.500   above T_fam end 0.21: 19
+  a1 samples  corner  n=  1320  min -0.00e+00  median 0.0000  90% 0.0520  99% 0.2928  99.9% 0.2928  max 0.292838   share below 1e-6: 0.573   above T_fam end 0.30: 0
+  a1 samples  column  n=   660  min -0.00e+00  median 0.1810  90% 0.6213  99% 0.6213  99.9% 0.6213  max 0.621317   share below 1e-6: 0.145   above T_fam end 0.63: 0
+  a1 samples  arm     n=  1320  min +0.00e+00  median 0.0000  90% 0.1464  99% 0.2071  99.9% 0.2071  max 0.207099   share below 1e-6: 0.506   above T_fam end 0.21: 0
+  search      corner  n= 46840  min -6.28e-10  median 0.0000  90% 0.0110  99% 0.1224  99.9% 0.1968  max 0.318735   share below 1e-6: 0.556   above T_fam end 0.30: 1
+  search      column  n= 23420  min +3.43e-07  median 0.1486  90% 0.5126  99% 0.6066  99.9% 0.6212  max 0.621319   share below 1e-6: 0.000   above T_fam end 0.63: 0
+  search      arm     n= 46840  min -8.58e-10  median 0.0000  90% 0.1040  99% 0.1847  99.9% 0.2069  max 0.225811   share below 1e-6: 0.500   above T_fam end 0.21: 19
+
+POINTWISE HYPOTHESES OF THEOREM 1 (float evaluation at each configuration)
+  hypotheses hold at 12051 of 12051 configurations
+  smallest margins over all configurations: G 0.0000, H1a_lo 0.3536, H1a_up 0.1464, H1b 0.1464, H1c_lo 0.5000, H1c_ord 1.0000, H2_width 0.6813, H3_width 0.3787
+  side minus right-hand side of Theorem 1, over both pairs of corners: min -9.63e-10, max 4.28e-10
+
+CONFIGURATIONS WITH A SLIDE OUTSIDE T_fam: 19
+  fix_plain_1#4867           side-U +5.6e-12  slides beyond T_fam {'0': 0.3187, '16': 0.2258}  tolerance needed with T_fam 0.0187; as a packing of 26 squares (40 digits): smallest gap -2.0e-11, largest wall violation +1.6e-11
+  fix_plain_0#29304          side-U +9.8e-12  slides beyond T_fam {'18': 0.2258}  tolerance needed with T_fam 0.0111; as a packing of 26 squares (40 digits): smallest gap -6.2e-11, largest wall violation +6.5e-11
+  fix_seed_land#1187         side-U -1.3e-12  slides beyond T_fam {'18': 0.2213}  tolerance needed with T_fam 0.0080; as a packing of 26 squares (40 digits): smallest gap -1.4e-11, largest wall violation +1.4e-11
+  fix_seed_land#1033         side-U -2.7e-13  slides beyond T_fam {'18': 0.221}  tolerance needed with T_fam 0.0077; as a packing of 26 squares (40 digits): smallest gap -7.8e-12, largest wall violation +1.1e-11
+  seed_land#1038             side-U +1.2e-11  slides beyond T_fam {'18': 0.2203}  tolerance needed with T_fam 0.0072; as a packing of 26 squares (40 digits): smallest gap -2.0e-11, largest wall violation +3.5e-11
+  seed_land#1060             side-U -1.6e-11  slides beyond T_fam {'16': 0.2201}  tolerance needed with T_fam 0.0071; as a packing of 26 squares (40 digits): smallest gap -8.9e-12, largest wall violation +9.0e-12
+  fix_seed_land#1004         side-U -2.5e-12  slides beyond T_fam {'18': 0.2196}  tolerance needed with T_fam 0.0068; as a packing of 26 squares (40 digits): smallest gap -7.0e-12, largest wall violation +1.8e-11
+  fix_seed_land#1031         side-U +1.3e-11  slides beyond T_fam {'18': 0.2196}  tolerance needed with T_fam 0.0068; as a packing of 26 squares (40 digits): smallest gap -1.0e-11, largest wall violation +4.2e-12
+  seed_land#1043             side-U +1.9e-11  slides beyond T_fam {'16': 0.2195}  tolerance needed with T_fam 0.0067; as a packing of 26 squares (40 digits): smallest gap -1.6e-11, largest wall violation +1.7e-11
+  fix_seed_bidcut#1451       side-U +1.0e-11  slides beyond T_fam {'18': 0.2163}  tolerance needed with T_fam 0.0045; as a packing of 26 squares (40 digits): smallest gap -3.6e-12, largest wall violation +6.2e-12
+  fix_seed_cantcut#1263      side-U -1.4e-12  slides beyond T_fam {'16': 0.2158}  tolerance needed with T_fam 0.0041; as a packing of 26 squares (40 digits): smallest gap -3.5e-12, largest wall violation +9.7e-12
+  seed_land#774              side-U +1.5e-10  slides beyond T_fam {'18': 0.2152}  tolerance needed with T_fam 0.0037; as a packing of 26 squares (40 digits): smallest gap -1.5e-11, largest wall violation +3.3e-11
+  fix_seed_land#1095         side-U +1.1e-11  slides beyond T_fam {'18': 0.2152}  tolerance needed with T_fam 0.0037; as a packing of 26 squares (40 digits): smallest gap -3.3e-11, largest wall violation +2.7e-11
+  seed_seven_b#16            side-U -6.3e-12  slides beyond T_fam {'18': 0.2145}  tolerance needed with T_fam 0.0032; as a packing of 26 squares (40 digits): smallest gap -3.9e-11, largest wall violation +3.3e-11
+  fix_seed_land#1046         side-U -7.9e-12  slides beyond T_fam {'16': 0.2135}  tolerance needed with T_fam 0.0025; as a packing of 26 squares (40 digits): smallest gap -4.4e-12, largest wall violation +3.0e-12
+  fix_seed_bidL_c#549        side-U -9.3e-12  slides beyond T_fam {'16': 0.213}  tolerance needed with T_fam 0.0021; as a packing of 26 squares (40 digits): smallest gap -1.5e-11, largest wall violation +1.1e-11
+  fix_seed_land#1106         side-U +1.9e-11  slides beyond T_fam {'18': 0.2124}  tolerance needed with T_fam 0.0017; as a packing of 26 squares (40 digits): smallest gap -1.9e-11, largest wall violation +2.0e-11
+  fix_seed_land#2018         side-U +5.0e-12  slides beyond T_fam {'16': 0.2111}  tolerance needed with T_fam 0.0008; as a packing of 26 squares (40 digits): smallest gap -1.8e-11, largest wall violation +9.2e-12
+  fix_seed_land#1053         side-U -3.2e-12  slides beyond T_fam {'16': 0.2104}  tolerance needed with T_fam 0.0003; as a packing of 26 squares (40 digits): smallest gap -3.9e-12, largest wall violation +6.8e-12
+picture census_max_arm_slide.svg: fix_plain_1#4867, slide 0.225811
+picture census_max_corner_slide.svg: fix_plain_1#4867, slide 0.318735
+picture census_max_column_slide.svg: nine_tilt_stack, slide 0.621320
+VALIDITY SAMPLE: 300 random configurations as packings of 26 squares: smallest pair gap -7.50e-10, largest wall violation 5.82e-10

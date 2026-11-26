@@ -1,0 +1,192 @@
+[
+ {
+  "file": "c10_12_13_19_family_ext_n6_sel0_2_a0_b0.chk",
+  "class_": [
+   10,
+   12,
+   13,
+   19
+  ],
+  "K": 270,
+  "corner": "SW",
+  "group": 2,
+  "piece": "a0_b0",
+  "leaves": 1,
+  "packings": 634,
+  "in_no_leaf": 0,
+  "in_one_leaf": 634,
+  "in_several_leaves": 0,
+  "largest_number_of_leaves": 1
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n4_sel1_2.chk",
+  "class_": [
+   7,
+   10,
+   13,
+   17
+  ],
+  "K": 180,
+  "corner": "SE",
+  "group": 2,
+  "piece": "",
+  "leaves": 486,
+  "packings": 28902,
+  "in_no_leaf": 0,
+  "in_one_leaf": 28902,
+  "in_several_leaves": 0,
+  "largest_number_of_leaves": 1
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n4_sel3_2.chk",
+  "class_": [
+   7,
+   10,
+   13,
+   17
+  ],
+  "K": 180,
+  "corner": "NE",
+  "group": 2,
+  "piece": "",
+  "leaves": 335,
+  "packings": 28902,
+  "in_no_leaf": 0,
+  "in_one_leaf": 28902,
+  "in_several_leaves": 0,
+  "largest_number_of_leaves": 1
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel0_1.chk",
+  "class_": [
+   7,
+   10,
+   13,
+   17
+  ],
+  "K": 270,
+  "corner": "SW",
+  "group": 1,
+  "piece": "",
+  "leaves": 6,
+  "packings": 28902,
+  "in_no_leaf": 0,
+  "in_one_leaf": 28902,
+  "in_several_leaves": 0,
+  "largest_number_of_leaves": 1
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_1.chk",
+  "class_": [
+   7,
+   10,
+   13,
+   17
+  ],
+  "K": 270,
+  "corner": "SE",
+  "group": 1,
+  "piece": "",
+  "leaves": 4,
+  "packings": 28902,
+  "in_no_leaf": 0,
+  "in_one_leaf": 28902,
+  "in_several_leaves": 0,
+  "largest_number_of_leaves": 1
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_2.chk",
+  "class_": [
+   7,
+   10,
+   13,
+   17
+  ],
+  "K": 270,
+  "corner": "SE",
+  "group": 2,
+  "piece": "",
+  "leaves": 46,
+  "packings": 28902,
+  "in_no_leaf": 0,
+  "in_one_leaf": 28902,
+  "in_several_leaves": 0,
+  "largest_number_of_leaves": 1
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_1.chk",
+  "class_": [
+   7,
+   10,
+   13,
+   17
+  ],
+  "K": 270,
+  "corner": "NW",
+  "group": 1,
+  "piece": "",
+  "leaves": 2,
+  "packings": 28902,
+  "in_no_leaf": 0,
+  "in_one_leaf": 28902,
+  "in_several_leaves": 0,
+  "largest_number_of_leaves": 1
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_2.chk",
+  "class_": [
+   7,
+   10,
+   13,
+   17
+  ],
+  "K": 270,
+  "corner": "NW",
+  "group": 2,
+  "piece": "",
+  "leaves": 1,
+  "packings": 28902,
+  "in_no_leaf": 0,
+  "in_one_leaf": 28902,
+  "in_several_leaves": 0,
+  "largest_number_of_leaves": 1
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_1.chk",
+  "class_": [
+   7,
+   10,
+   13,
+   17
+  ],
+  "K": 270,
+  "corner": "NE",
+  "group": 1,
+  "piece": "",
+  "leaves": 3,
+  "packings": 28902,
+  "in_no_leaf": 0,
+  "in_one_leaf": 28902,
+  "in_several_leaves": 0,
+  "largest_number_of_leaves": 1
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_2.chk",
+  "class_": [
+   7,
+   10,
+   13,
+   17
+  ],
+  "K": 270,
+  "corner": "NE",
+  "group": 2,
+  "piece": "",
+  "leaves": 44,
+  "packings": 28902,
+  "in_no_leaf": 0,
+  "in_one_leaf": 28902,
+  "in_several_leaves": 0,
+  "largest_number_of_leaves": 1
+ }
+]

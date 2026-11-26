@@ -1,0 +1,134 @@
+{
+ "0.036": [
+  {
+   "corner": "SW",
+   "group": 1,
+   "ok": true,
+   "margin": 0.0008457076085306019,
+   "binding": "H1a:cap-a",
+   "reason": ""
+  },
+  {
+   "corner": "SW",
+   "group": 2,
+   "ok": true,
+   "margin": 0.37014810191768294,
+   "binding": "H2a(w+x)",
+   "reason": ""
+  },
+  {
+   "corner": "SE",
+   "group": 1,
+   "ok": true,
+   "margin": 0.0008457076085306019,
+   "binding": "H1a:cap-a",
+   "reason": ""
+  },
+  {
+   "corner": "SE",
+   "group": 2,
+   "ok": true,
+   "margin": 0.23476021558728186,
+   "binding": "G",
+   "reason": ""
+  },
+  {
+   "corner": "NW",
+   "group": 1,
+   "ok": true,
+   "margin": 0.0008457076076211072,
+   "binding": "H1a:cap-a",
+   "reason": ""
+  },
+  {
+   "corner": "NW",
+   "group": 2,
+   "ok": true,
+   "margin": 0.3701481018594753,
+   "binding": "H2a(w+x)",
+   "reason": ""
+  },
+  {
+   "corner": "NE",
+   "group": 1,
+   "ok": true,
+   "margin": 0.0008457076076211072,
+   "binding": "H1a:cap-a",
+   "reason": ""
+  },
+  {
+   "corner": "NE",
+   "group": 2,
+   "ok": true,
+   "margin": 0.23476021558728186,
+   "binding": "G",
+   "reason": ""
+  }
+ ],
+ "0.037": [
+  {
+   "corner": "SW",
+   "group": 1,
+   "ok": false,
+   "margin": null,
+   "binding": null,
+   "reason": "not verified on a sub-box: ('H1a:cap-a', -0.0032001670962409777)"
+  },
+  {
+   "corner": "SW",
+   "group": 2,
+   "ok": true,
+   "margin": 0.36643222789849433,
+   "binding": "H2a(w+x)",
+   "reason": ""
+  },
+  {
+   "corner": "SE",
+   "group": 1,
+   "ok": false,
+   "margin": null,
+   "binding": null,
+   "reason": "not verified on a sub-box: ('H1a:cap-a', -4.807922160399159e-08)"
+  },
+  {
+   "corner": "SE",
+   "group": 2,
+   "ok": true,
+   "margin": 0.23194919061000255,
+   "binding": "G",
+   "reason": ""
+  },
+  {
+   "corner": "NW",
+   "group": 1,
+   "ok": false,
+   "margin": null,
+   "binding": null,
+   "reason": "not verified on a sub-box: ('H1a:cap-a', -4.807922160399159e-08)"
+  },
+  {
+   "corner": "NW",
+   "group": 2,
+   "ok": true,
+   "margin": 0.3664322278402867,
+   "binding": "H2a(w+x)",
+   "reason": ""
+  },
+  {
+   "corner": "NE",
+   "group": 1,
+   "ok": false,
+   "margin": null,
+   "binding": null,
+   "reason": "not verified on a sub-box: ('H1a:cap-a', -0.0032001670962410332)"
+  },
+  {
+   "corner": "NE",
+   "group": 2,
+   "ok": true,
+   "margin": 0.23194918967867997,
+   "binding": "G",
+   "reason": ""
+  }
+ ]
+}

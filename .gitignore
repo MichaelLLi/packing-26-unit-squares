@@ -1,0 +1,7 @@
+scripts/scrub_terms.local.txt
+build/
+*.exe
+*.o
+__pycache__/
+*.pyc
+build_test_*.log

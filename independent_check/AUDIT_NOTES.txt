@@ -1,0 +1,63 @@
+Working notes of the mathematical audit of SPEC.md (agent e1).  These notes are merged into RESULTS.md.
+
+Section 1.
+- Angle reduction: a unit square is invariant under a quarter turn of its frame, so theta in [0, pi/2); t = tan(theta/2) in [0, 1]
+  gives cos = (1-t^2)/(1+t^2), sin = 2t/(1+t^2).  With t = p/q: U = (q^2-p^2, 2pq), R = q^2+p^2.  Correct.
+- Board condition: half-width of S along a coordinate axis is (|cos| + |sin|)/2 = h(theta) on [0, pi/2].  Correct.
+- Assignment: N <= rho < 1/2 puts m(k) in the open interior of S_k; disjoint interiors give injectivity.  Correct.
+- (A): m' in A is interior to S_m'; if also interior to S_m the interiors meet.  Correct.
+- Lemma: needs T contained in USED contained in ASSIGNED and the tiles DISTINCT.  SPEC does not state distinctness.
+  With a repeated tile mark, reason 4 between the two copies would be accepted against one square.  Repairable omission.
+- Symmetry: the linear part of a board symmetry maps the frame of S to a frame of g(S), N is invariant, so minimisers map
+  to minimisers.  With ties the statement holds for "some assignment"; the theorem only needs that.  Correct.
+- Theorem: correct.  s(n) > L uses attainment of the minimum (compactness) and monotonicity in L.
+
+Section 3.
+- h(theta) = (sqrt2/2) sin(theta + pi/4), concave on [0, pi/2]; min on a bin is at an endpoint.  Correct.
+- Inner shape rule (i): e(theta).p = |p| cos(theta - phi); on an arc shorter than a half turn the maximum is |p| if the
+  direction of p is in the arc and is attained at an endpoint otherwise.  Cone test: e_a x p >= 0 and p x e_b >= 0.  Correct.
+- Rule (ii): every edge has all vertices on its left, so the cycle runs counter-clockwise on the hull boundary; if no edge
+  is degenerate the facets are those of the hull.  A zero normal makes every strict test fail, so it cannot cause a
+  wrong acceptance.  Cosmetic.
+- K is the intersection of {u_{a+1}.p = 1/2} and {(J u_a).p = 1/2}.  Central symmetry holds for the formula but is not
+  part of the verification rule; reason 4 needs it (I_a - I_b = I_a + I_b).  Cosmetic; my checker verifies it.
+
+Section 4.
+- Invariant as written ("for every bin that contains the angle") fails after a split of kind 2 when the angle of S_i is
+  exactly the breakpoint theta_v: bin v is emptied in the first child and bin v-1 in the second.  Correct invariant: the
+  pose (theta, c) of S_i lies in the union over a of bin_a x P[i][a].  Every rule is sound for this invariant:
+  cuts remove only poses (theta in bin a, c in X) that violate a condition; splits cover the union; leaf E means the
+  union is empty; reason 4 uses one bin b of tile j with theta_j in bin b and c_j in P[j][b].  Repairable (wording only).
+- Reason 0: e(theta) = alpha e_a + beta e_b with alpha, beta >= 0, alpha + beta >= 1 (|e| = 1, triangle inequality),
+  so e(theta).(m - c) >= (alpha + beta) min > rho.  SPEC gives no argument for reason 0 (the argument given for reason 1
+  does not cover the constant rho).  The rule is sound.  Cosmetic.
+- Reason 1: e.(m - c) - g.(m' - c) = e(theta).D with D = (m - c) - J^-i (m' - c) fixed; positive at both ends of an arc
+  shorter than a half turn implies positive on the arc (cone argument).  max over the four g is N(m' - c).  Sound.
+- Reason 2: all facets strict gives m' - w in int I_a; affine in w.  Sound.
+- Reason 4: I_a + I_b has facet normals among those of I_a and I_b; int(I_a + I_b) = int I_a + int I_b;
+  with I_b = -I_b a common interior point exists.  Bins b with empty polygon are skipped correctly.  Sound.
+- Reason 3, forced points, leaf M: sound only with j different from i (not stated).  Not used in production; my checker
+  rejects these step types.  Repairable omission.
+- Cut with X empty: nothing is verified and nothing changes.  Sound.
+- Closed pieces, ties, contact: every reason is a strict inequality on the closed piece X; (C), (N), (A), (D) are
+  non-strict or concern open interiors, so ties and boundary contact never satisfy a reason.
+
+Section 6.  U is bound to the certificate because USED contains the 26 tiles and is disjoint from the 4-set U.
+Header: SPEC does not require L, RHO, MARKS to equal the configuration of the board.  My checker requires it.
+Section 7.  2 rho I is inside the square of half-side rho at every angle of the interval; four corners in one convex
+polygon cover a rectangle.  Sound.  I verified CP by a different method (cp\notes.md).
+Section 8.  Translation by (d, d) maps the board L into the board L0 and M_L onto M0; N depends on m - c and theta only.
+Items 1 and 2 and the theorem follow.  The symmetry groups correspond because the boards are concentric.  Sound.
+
+Section 9 (addendum of c1 after my audit; SPEC.md of 26 Nov 08:30, 15,595 bytes).  Read on 26 Nov at 08:35.
+- Item 1 (invariant): the wording is the invariant I derived.  Sound.
+- Item 2 (distinct tiles and distinct marks): closes Repairable 2.  Test: sample certificate 6,8,16,22 with the second
+  entry of TILES replaced by a copy of the first.  e1check: REJECT "header: repeated tile mark".  c1's checker_fast.exe
+  (binary of 01:04, run as a black box): REJECT "tiles not distinct".
+- Item 3 (j different from i in reason 3 and leaf M): closes Repairable 3.  Not used in production.
+- Item 4 (reason 0): e(theta).(m - c) >= (alpha + beta) min > rho needs min > 0, which holds because min > rho > 0.  Sound.
+- Item 5 (central symmetry): stated as a requirement on a checker.  My checker tests it.
+- Item 6 (header): states what my checker tests (L, RHO, MARKS equal to the board; USED disjoint from U).
+- Section 8, "Mark order" and "Hashes": statements about files, not about the proof.  The hash statement agrees with my
+  re-check (the regenerated files, with LF line endings, have the recorded hash on every class of 1113/200 and 279/50).
+- The heading of Section 9 gives the time 08:50; the file was written at 08:30.  Cosmetic.

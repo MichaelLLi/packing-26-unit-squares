@@ -1,0 +1,28 @@
+configuration mine:arm12_advance_0.1500_box_0.0100
+   unit direction vectors (exact): True
+   8 wall conditions (exact): True, smallest slack 9.802e-13
+   14 pairs with disjoint interiors (exact separating axis): True, smallest gap 1.926e-09
+   L = 1404127483113/250000000000 = 5.6165099325 ; L < U (exact, (2L-7)^2 < 18): True ; U - L > 4.810411e-03
+   largest deviation from the stated slide-family point: centres < 0.009999996, angles < 0.009825320 rad
+   RESULT: VALID core configuration with side below U
+configuration mine:arm12_advance_0.1470_box_0.0005
+   unit direction vectors (exact): True
+   8 wall conditions (exact): True, smallest slack 8.588e-13
+   14 pairs with disjoint interiors (exact separating axis): True, smallest gap 1.999e-09
+   L = 2810535309473/500000000000 = 5.6210706189 ; L < U (exact, (2L-7)^2 < 18): True ; U - L > 2.497246e-04
+   largest deviation from the stated slide-family point: centres < 0.000499996, angles < 0.000500000 rad
+   RESULT: VALID core configuration with side below U
+configuration mine:arm16_advance_0.1500_box_0.0100
+   unit direction vectors (exact): True
+   8 wall conditions (exact): True, smallest slack 9.802e-13
+   14 pairs with disjoint interiors (exact separating axis): True, smallest gap 1.812e-09
+   L = 1404127483083/250000000000 = 5.6165099323 ; L < U (exact, (2L-7)^2 < 18): True ; U - L > 4.810411e-03
+   largest deviation from the stated slide-family point: centres < 0.009999996, angles < 0.009825320 rad
+   RESULT: VALID core configuration with side below U
+configuration mine:arm12_advance_0.1400_box_0.0050
+   unit direction vectors (exact): True
+   8 wall conditions (exact): True, smallest slack 7.008e-13
+   14 pairs with disjoint interiors (exact separating axis): True, smallest gap 2.000e-09
+   L = 5621149623553/1000000000000 = 5.6211496236 ; L < U (exact, (2L-7)^2 < 18): True ; U - L > 1.707200e-04
+   largest deviation from the stated slide-family point: centres < 0.004999996, angles < 0.000907620 rad
+   RESULT: VALID core configuration with side below U

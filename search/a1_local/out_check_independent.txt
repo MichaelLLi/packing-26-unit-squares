@@ -1,0 +1,4 @@
+nine_tilt_sym    squares 26  vertex-wall violations 0  pairs 325  pairs with positive intersection area 0  -> VALID
+nine_tilt_split  squares 26  vertex-wall violations 0  pairs 325  pairs with positive intersection area 0  -> VALID
+nine_tilt_stack  squares 26  vertex-wall violations 0  pairs 325  pairs with positive intersection area 0  -> VALID
+seven_tilt       squares 26  vertex-wall violations 0  pairs 325  pairs with positive intersection area 0  -> VALID

@@ -1,0 +1,1122 @@
+[
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel0_1.chk",
+  "corner": "SW",
+  "group": 1,
+  "variant": "correct pattern",
+  "statement_uses_changed_roles": true,
+  "leaves": 6,
+  "verified": 6,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel0_1.chk",
+  "corner": "SW",
+  "group": 1,
+  "variant": "arms 12 and 16 exchanged",
+  "statement_uses_changed_roles": true,
+  "leaves": 6,
+  "verified": 0,
+  "rejected": 6
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel0_1.chk",
+  "corner": "SW",
+  "group": 1,
+  "variant": "arms 14 and 18 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 6,
+  "verified": 6,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel0_1.chk",
+  "corner": "SW",
+  "group": 1,
+  "variant": "corner and inner square of SW exchanged (roles 0, 1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 6,
+  "verified": 0,
+  "rejected": 6
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel0_1.chk",
+  "corner": "SW",
+  "group": 1,
+  "variant": "inner squares 4 and 10 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 6,
+  "verified": 6,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel0_1.chk",
+  "corner": "SW",
+  "group": 1,
+  "variant": "column squares 22 and 24 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 6,
+  "verified": 6,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel0_1.chk",
+  "corner": "SW",
+  "group": 1,
+  "variant": "corner squares 3 and 9 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 6,
+  "verified": 6,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel0_1.chk",
+  "corner": "SW",
+  "group": 1,
+  "variant": "centre 15 and arm 12 exchanged",
+  "statement_uses_changed_roles": true,
+  "leaves": 6,
+  "verified": 0,
+  "rejected": 6
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel0_1.chk",
+  "corner": "SW",
+  "group": 1,
+  "variant": "symmetry (0,0,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 6,
+  "verified": 0,
+  "rejected": 6
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel0_1.chk",
+  "corner": "SW",
+  "group": 1,
+  "variant": "symmetry (1,0,0) = the pattern",
+  "statement_uses_changed_roles": true,
+  "leaves": 6,
+  "verified": 6,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel0_1.chk",
+  "corner": "SW",
+  "group": 1,
+  "variant": "symmetry (0,1,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 6,
+  "verified": 0,
+  "rejected": 6
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel0_1.chk",
+  "corner": "SW",
+  "group": 1,
+  "variant": "symmetry (0,0,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 6,
+  "verified": 0,
+  "rejected": 6
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel0_1.chk",
+  "corner": "SW",
+  "group": 1,
+  "variant": "symmetry (1,1,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 6,
+  "verified": 0,
+  "rejected": 6
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel0_1.chk",
+  "corner": "SW",
+  "group": 1,
+  "variant": "symmetry (1,0,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 6,
+  "verified": 0,
+  "rejected": 6
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel0_1.chk",
+  "corner": "SW",
+  "group": 1,
+  "variant": "symmetry (0,1,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 6,
+  "verified": 0,
+  "rejected": 6
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel0_1.chk",
+  "corner": "SW",
+  "group": 1,
+  "variant": "symmetry (1,1,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 6,
+  "verified": 0,
+  "rejected": 6
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_1.chk",
+  "corner": "SE",
+  "group": 1,
+  "variant": "correct pattern",
+  "statement_uses_changed_roles": true,
+  "leaves": 4,
+  "verified": 4,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_1.chk",
+  "corner": "SE",
+  "group": 1,
+  "variant": "arms 12 and 16 exchanged",
+  "statement_uses_changed_roles": true,
+  "leaves": 4,
+  "verified": 0,
+  "rejected": 4
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_1.chk",
+  "corner": "SE",
+  "group": 1,
+  "variant": "arms 14 and 18 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 4,
+  "verified": 4,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_1.chk",
+  "corner": "SE",
+  "group": 1,
+  "variant": "corner and inner square of SW exchanged (roles 0, 1)",
+  "statement_uses_changed_roles": false,
+  "leaves": 4,
+  "verified": 4,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_1.chk",
+  "corner": "SE",
+  "group": 1,
+  "variant": "inner squares 4 and 10 exchanged",
+  "statement_uses_changed_roles": true,
+  "leaves": 4,
+  "verified": 0,
+  "rejected": 4
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_1.chk",
+  "corner": "SE",
+  "group": 1,
+  "variant": "column squares 22 and 24 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 4,
+  "verified": 4,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_1.chk",
+  "corner": "SE",
+  "group": 1,
+  "variant": "corner squares 3 and 9 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 4,
+  "verified": 4,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_1.chk",
+  "corner": "SE",
+  "group": 1,
+  "variant": "centre 15 and arm 12 exchanged",
+  "statement_uses_changed_roles": true,
+  "leaves": 4,
+  "verified": 0,
+  "rejected": 4
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_1.chk",
+  "corner": "SE",
+  "group": 1,
+  "variant": "symmetry (0,0,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 4,
+  "verified": 0,
+  "rejected": 4
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_1.chk",
+  "corner": "SE",
+  "group": 1,
+  "variant": "symmetry (1,0,0) = the pattern",
+  "statement_uses_changed_roles": true,
+  "leaves": 4,
+  "verified": 4,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_1.chk",
+  "corner": "SE",
+  "group": 1,
+  "variant": "symmetry (0,1,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 4,
+  "verified": 0,
+  "rejected": 4
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_1.chk",
+  "corner": "SE",
+  "group": 1,
+  "variant": "symmetry (0,0,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 4,
+  "verified": 0,
+  "rejected": 4
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_1.chk",
+  "corner": "SE",
+  "group": 1,
+  "variant": "symmetry (1,1,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 4,
+  "verified": 0,
+  "rejected": 4
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_1.chk",
+  "corner": "SE",
+  "group": 1,
+  "variant": "symmetry (1,0,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 4,
+  "verified": 0,
+  "rejected": 4
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_1.chk",
+  "corner": "SE",
+  "group": 1,
+  "variant": "symmetry (0,1,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 4,
+  "verified": 0,
+  "rejected": 4
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_1.chk",
+  "corner": "SE",
+  "group": 1,
+  "variant": "symmetry (1,1,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 4,
+  "verified": 0,
+  "rejected": 4
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_2.chk",
+  "corner": "SE",
+  "group": 2,
+  "variant": "correct pattern",
+  "statement_uses_changed_roles": true,
+  "leaves": 46,
+  "verified": 46,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_2.chk",
+  "corner": "SE",
+  "group": 2,
+  "variant": "arms 12 and 16 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 46,
+  "verified": 46,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_2.chk",
+  "corner": "SE",
+  "group": 2,
+  "variant": "arms 14 and 18 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 46,
+  "verified": 46,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_2.chk",
+  "corner": "SE",
+  "group": 2,
+  "variant": "corner and inner square of SW exchanged (roles 0, 1)",
+  "statement_uses_changed_roles": false,
+  "leaves": 46,
+  "verified": 46,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_2.chk",
+  "corner": "SE",
+  "group": 2,
+  "variant": "inner squares 4 and 10 exchanged",
+  "statement_uses_changed_roles": true,
+  "leaves": 46,
+  "verified": 0,
+  "rejected": 46
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_2.chk",
+  "corner": "SE",
+  "group": 2,
+  "variant": "column squares 22 and 24 exchanged",
+  "statement_uses_changed_roles": true,
+  "leaves": 46,
+  "verified": 0,
+  "rejected": 46
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_2.chk",
+  "corner": "SE",
+  "group": 2,
+  "variant": "corner squares 3 and 9 exchanged",
+  "statement_uses_changed_roles": true,
+  "leaves": 46,
+  "verified": 0,
+  "rejected": 46
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_2.chk",
+  "corner": "SE",
+  "group": 2,
+  "variant": "centre 15 and arm 12 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 46,
+  "verified": 46,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_2.chk",
+  "corner": "SE",
+  "group": 2,
+  "variant": "symmetry (0,0,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 46,
+  "verified": 0,
+  "rejected": 46
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_2.chk",
+  "corner": "SE",
+  "group": 2,
+  "variant": "symmetry (1,0,0) = the pattern",
+  "statement_uses_changed_roles": true,
+  "leaves": 46,
+  "verified": 46,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_2.chk",
+  "corner": "SE",
+  "group": 2,
+  "variant": "symmetry (0,1,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 46,
+  "verified": 0,
+  "rejected": 46
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_2.chk",
+  "corner": "SE",
+  "group": 2,
+  "variant": "symmetry (0,0,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 46,
+  "verified": 0,
+  "rejected": 46
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_2.chk",
+  "corner": "SE",
+  "group": 2,
+  "variant": "symmetry (1,1,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 46,
+  "verified": 0,
+  "rejected": 46
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_2.chk",
+  "corner": "SE",
+  "group": 2,
+  "variant": "symmetry (1,0,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 46,
+  "verified": 0,
+  "rejected": 46
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_2.chk",
+  "corner": "SE",
+  "group": 2,
+  "variant": "symmetry (0,1,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 46,
+  "verified": 0,
+  "rejected": 46
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_2.chk",
+  "corner": "SE",
+  "group": 2,
+  "variant": "symmetry (1,1,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 46,
+  "verified": 0,
+  "rejected": 46
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_1.chk",
+  "corner": "NW",
+  "group": 1,
+  "variant": "correct pattern",
+  "statement_uses_changed_roles": true,
+  "leaves": 2,
+  "verified": 2,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_1.chk",
+  "corner": "NW",
+  "group": 1,
+  "variant": "arms 12 and 16 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 2,
+  "verified": 2,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_1.chk",
+  "corner": "NW",
+  "group": 1,
+  "variant": "arms 14 and 18 exchanged",
+  "statement_uses_changed_roles": true,
+  "leaves": 2,
+  "verified": 0,
+  "rejected": 2
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_1.chk",
+  "corner": "NW",
+  "group": 1,
+  "variant": "corner and inner square of SW exchanged (roles 0, 1)",
+  "statement_uses_changed_roles": false,
+  "leaves": 2,
+  "verified": 2,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_1.chk",
+  "corner": "NW",
+  "group": 1,
+  "variant": "inner squares 4 and 10 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 2,
+  "verified": 2,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_1.chk",
+  "corner": "NW",
+  "group": 1,
+  "variant": "column squares 22 and 24 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 2,
+  "verified": 2,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_1.chk",
+  "corner": "NW",
+  "group": 1,
+  "variant": "corner squares 3 and 9 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 2,
+  "verified": 2,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_1.chk",
+  "corner": "NW",
+  "group": 1,
+  "variant": "centre 15 and arm 12 exchanged",
+  "statement_uses_changed_roles": true,
+  "leaves": 2,
+  "verified": 0,
+  "rejected": 2
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_1.chk",
+  "corner": "NW",
+  "group": 1,
+  "variant": "symmetry (0,0,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 2,
+  "verified": 0,
+  "rejected": 2
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_1.chk",
+  "corner": "NW",
+  "group": 1,
+  "variant": "symmetry (1,0,0) = the pattern",
+  "statement_uses_changed_roles": true,
+  "leaves": 2,
+  "verified": 2,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_1.chk",
+  "corner": "NW",
+  "group": 1,
+  "variant": "symmetry (0,1,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 2,
+  "verified": 0,
+  "rejected": 2
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_1.chk",
+  "corner": "NW",
+  "group": 1,
+  "variant": "symmetry (0,0,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 2,
+  "verified": 0,
+  "rejected": 2
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_1.chk",
+  "corner": "NW",
+  "group": 1,
+  "variant": "symmetry (1,1,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 2,
+  "verified": 0,
+  "rejected": 2
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_1.chk",
+  "corner": "NW",
+  "group": 1,
+  "variant": "symmetry (1,0,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 2,
+  "verified": 0,
+  "rejected": 2
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_1.chk",
+  "corner": "NW",
+  "group": 1,
+  "variant": "symmetry (0,1,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 2,
+  "verified": 0,
+  "rejected": 2
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_1.chk",
+  "corner": "NW",
+  "group": 1,
+  "variant": "symmetry (1,1,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 2,
+  "verified": 0,
+  "rejected": 2
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_2.chk",
+  "corner": "NW",
+  "group": 2,
+  "variant": "correct pattern",
+  "statement_uses_changed_roles": true,
+  "leaves": 1,
+  "verified": 1,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_2.chk",
+  "corner": "NW",
+  "group": 2,
+  "variant": "arms 12 and 16 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 1,
+  "verified": 1,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_2.chk",
+  "corner": "NW",
+  "group": 2,
+  "variant": "arms 14 and 18 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 1,
+  "verified": 1,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_2.chk",
+  "corner": "NW",
+  "group": 2,
+  "variant": "corner and inner square of SW exchanged (roles 0, 1)",
+  "statement_uses_changed_roles": false,
+  "leaves": 1,
+  "verified": 1,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_2.chk",
+  "corner": "NW",
+  "group": 2,
+  "variant": "inner squares 4 and 10 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 1,
+  "verified": 1,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_2.chk",
+  "corner": "NW",
+  "group": 2,
+  "variant": "column squares 22 and 24 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 1,
+  "verified": 1,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_2.chk",
+  "corner": "NW",
+  "group": 2,
+  "variant": "corner squares 3 and 9 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 1,
+  "verified": 1,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_2.chk",
+  "corner": "NW",
+  "group": 2,
+  "variant": "centre 15 and arm 12 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 1,
+  "verified": 1,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_2.chk",
+  "corner": "NW",
+  "group": 2,
+  "variant": "symmetry (0,0,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 1,
+  "verified": 0,
+  "rejected": 1
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_2.chk",
+  "corner": "NW",
+  "group": 2,
+  "variant": "symmetry (1,0,0) = the pattern",
+  "statement_uses_changed_roles": true,
+  "leaves": 1,
+  "verified": 1,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_2.chk",
+  "corner": "NW",
+  "group": 2,
+  "variant": "symmetry (0,1,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 1,
+  "verified": 0,
+  "rejected": 1
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_2.chk",
+  "corner": "NW",
+  "group": 2,
+  "variant": "symmetry (0,0,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 1,
+  "verified": 0,
+  "rejected": 1
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_2.chk",
+  "corner": "NW",
+  "group": 2,
+  "variant": "symmetry (1,1,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 1,
+  "verified": 1,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_2.chk",
+  "corner": "NW",
+  "group": 2,
+  "variant": "symmetry (1,0,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 1,
+  "verified": 0,
+  "rejected": 1
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_2.chk",
+  "corner": "NW",
+  "group": 2,
+  "variant": "symmetry (0,1,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 1,
+  "verified": 0,
+  "rejected": 1
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_2.chk",
+  "corner": "NW",
+  "group": 2,
+  "variant": "symmetry (1,1,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 1,
+  "verified": 0,
+  "rejected": 1
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_1.chk",
+  "corner": "NE",
+  "group": 1,
+  "variant": "correct pattern",
+  "statement_uses_changed_roles": true,
+  "leaves": 3,
+  "verified": 3,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_1.chk",
+  "corner": "NE",
+  "group": 1,
+  "variant": "arms 12 and 16 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 3,
+  "verified": 3,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_1.chk",
+  "corner": "NE",
+  "group": 1,
+  "variant": "arms 14 and 18 exchanged",
+  "statement_uses_changed_roles": true,
+  "leaves": 3,
+  "verified": 0,
+  "rejected": 3
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_1.chk",
+  "corner": "NE",
+  "group": 1,
+  "variant": "corner and inner square of SW exchanged (roles 0, 1)",
+  "statement_uses_changed_roles": false,
+  "leaves": 3,
+  "verified": 3,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_1.chk",
+  "corner": "NE",
+  "group": 1,
+  "variant": "inner squares 4 and 10 exchanged",
+  "statement_uses_changed_roles": true,
+  "leaves": 3,
+  "verified": 0,
+  "rejected": 3
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_1.chk",
+  "corner": "NE",
+  "group": 1,
+  "variant": "column squares 22 and 24 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 3,
+  "verified": 3,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_1.chk",
+  "corner": "NE",
+  "group": 1,
+  "variant": "corner squares 3 and 9 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 3,
+  "verified": 3,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_1.chk",
+  "corner": "NE",
+  "group": 1,
+  "variant": "centre 15 and arm 12 exchanged",
+  "statement_uses_changed_roles": true,
+  "leaves": 3,
+  "verified": 0,
+  "rejected": 3
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_1.chk",
+  "corner": "NE",
+  "group": 1,
+  "variant": "symmetry (0,0,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 3,
+  "verified": 0,
+  "rejected": 3
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_1.chk",
+  "corner": "NE",
+  "group": 1,
+  "variant": "symmetry (1,0,0) = the pattern",
+  "statement_uses_changed_roles": true,
+  "leaves": 3,
+  "verified": 3,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_1.chk",
+  "corner": "NE",
+  "group": 1,
+  "variant": "symmetry (0,1,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 3,
+  "verified": 0,
+  "rejected": 3
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_1.chk",
+  "corner": "NE",
+  "group": 1,
+  "variant": "symmetry (0,0,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 3,
+  "verified": 0,
+  "rejected": 3
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_1.chk",
+  "corner": "NE",
+  "group": 1,
+  "variant": "symmetry (1,1,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 3,
+  "verified": 0,
+  "rejected": 3
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_1.chk",
+  "corner": "NE",
+  "group": 1,
+  "variant": "symmetry (1,0,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 3,
+  "verified": 0,
+  "rejected": 3
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_1.chk",
+  "corner": "NE",
+  "group": 1,
+  "variant": "symmetry (0,1,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 3,
+  "verified": 0,
+  "rejected": 3
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_1.chk",
+  "corner": "NE",
+  "group": 1,
+  "variant": "symmetry (1,1,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 3,
+  "verified": 0,
+  "rejected": 3
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_2.chk",
+  "corner": "NE",
+  "group": 2,
+  "variant": "correct pattern",
+  "statement_uses_changed_roles": true,
+  "leaves": 44,
+  "verified": 44,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_2.chk",
+  "corner": "NE",
+  "group": 2,
+  "variant": "arms 12 and 16 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 44,
+  "verified": 44,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_2.chk",
+  "corner": "NE",
+  "group": 2,
+  "variant": "arms 14 and 18 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 44,
+  "verified": 44,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_2.chk",
+  "corner": "NE",
+  "group": 2,
+  "variant": "corner and inner square of SW exchanged (roles 0, 1)",
+  "statement_uses_changed_roles": false,
+  "leaves": 44,
+  "verified": 44,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_2.chk",
+  "corner": "NE",
+  "group": 2,
+  "variant": "inner squares 4 and 10 exchanged",
+  "statement_uses_changed_roles": true,
+  "leaves": 44,
+  "verified": 0,
+  "rejected": 44
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_2.chk",
+  "corner": "NE",
+  "group": 2,
+  "variant": "column squares 22 and 24 exchanged",
+  "statement_uses_changed_roles": true,
+  "leaves": 44,
+  "verified": 0,
+  "rejected": 44
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_2.chk",
+  "corner": "NE",
+  "group": 2,
+  "variant": "corner squares 3 and 9 exchanged",
+  "statement_uses_changed_roles": true,
+  "leaves": 44,
+  "verified": 0,
+  "rejected": 44
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_2.chk",
+  "corner": "NE",
+  "group": 2,
+  "variant": "centre 15 and arm 12 exchanged",
+  "statement_uses_changed_roles": false,
+  "leaves": 44,
+  "verified": 44,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_2.chk",
+  "corner": "NE",
+  "group": 2,
+  "variant": "symmetry (0,0,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 44,
+  "verified": 0,
+  "rejected": 44
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_2.chk",
+  "corner": "NE",
+  "group": 2,
+  "variant": "symmetry (1,0,0) = the pattern",
+  "statement_uses_changed_roles": true,
+  "leaves": 44,
+  "verified": 44,
+  "rejected": 0
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_2.chk",
+  "corner": "NE",
+  "group": 2,
+  "variant": "symmetry (0,1,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 44,
+  "verified": 0,
+  "rejected": 44
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_2.chk",
+  "corner": "NE",
+  "group": 2,
+  "variant": "symmetry (0,0,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 44,
+  "verified": 0,
+  "rejected": 44
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_2.chk",
+  "corner": "NE",
+  "group": 2,
+  "variant": "symmetry (1,1,0)",
+  "statement_uses_changed_roles": true,
+  "leaves": 44,
+  "verified": 0,
+  "rejected": 44
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_2.chk",
+  "corner": "NE",
+  "group": 2,
+  "variant": "symmetry (1,0,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 44,
+  "verified": 0,
+  "rejected": 44
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_2.chk",
+  "corner": "NE",
+  "group": 2,
+  "variant": "symmetry (0,1,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 44,
+  "verified": 0,
+  "rejected": 44
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_2.chk",
+  "corner": "NE",
+  "group": 2,
+  "variant": "symmetry (1,1,1)",
+  "statement_uses_changed_roles": true,
+  "leaves": 44,
+  "verified": 0,
+  "rejected": 44
+ }
+]

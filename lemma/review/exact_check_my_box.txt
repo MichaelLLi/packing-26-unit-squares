@@ -1,0 +1,14 @@
+configuration mine:box_0.098_threshold
+   unit direction vectors (exact): True
+   8 wall conditions (exact): True, smallest slack 3.999e-13
+   14 pairs with disjoint interiors (exact separating axis): True, smallest gap 1.999e-09
+   L = 5621300046177/1000000000000 = 5.6213000462 ; L < U (exact, (2L-7)^2 < 18): True ; U - L > 2.029738e-05
+   largest deviation from the stated slide-family point: centres < 0.098000008, angles < 0.098000000 rad
+   RESULT: VALID core configuration with side below U
+configuration mine:box_0.100_best
+   unit direction vectors (exact): True
+   8 wall conditions (exact): True, smallest slack 9.331e-14
+   14 pairs with disjoint interiors (exact separating axis): True, smallest gap 2.000e-09
+   L = 5619953353699/1000000000000 = 5.6199533537 ; L < U (exact, (2L-7)^2 < 18): True ; U - L > 1.366990e-03
+   largest deviation from the stated slide-family point: centres < 0.100000008, angles < 0.100000000 rad
+   RESULT: VALID core configuration with side below U

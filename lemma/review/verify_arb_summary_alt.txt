@@ -1,0 +1,199 @@
+instance reference_isotropic  mode=alt  L=U  time=9.5s  VERIFIED
+   G+         min LB=+6.279922e-01  min UB=+6.279922e-01  worst corner=SE nodes=4  gap=7/10 need=0.072008
+   G-         min LB=+6.279922e-01  min UB=+6.279922e-01  worst corner=SE nodes=4  gap=7/10 need=0.072008
+   Gdirect+   min LB=+6.278905e-01  min UB=+7.000000e-01  worst corner=SE nodes=4  one ball for beta/2
+   Gdirect-   min LB=+6.278905e-01  min UB=+7.000000e-01  worst corner=SE nodes=4  one ball for beta/2
+   H1a_lo     min LB=+2.262779e-01  min UB=+2.262797e-01  worst corner=NE nodes=116  
+   H1a_up     min LB=+8.510194e-04  min UB=+8.528096e-04  worst corner=NE nodes=116  
+   H1b        min LB=+8.510194e-04  min UB=+8.528096e-04  worst corner=NE nodes=196  
+   H1c_lo     min LB=+3.773211e-01  min UB=+3.849847e-01  worst corner=SW nodes=92  
+   H1c_ord    min LB=+8.172101e-01  min UB=+8.672093e-01  worst corner=SE nodes=2316  
+   H2a+       min LB=+2.197192e-03  min UB=+2.198642e-03  worst corner=NE nodes=72  piece=[0,0] s=17/20
+   H2a-       min LB=+2.197192e-03  min UB=+2.198642e-03  worst corner=NE nodes=72  piece=[0,0] s=3/20
+   H2b+       min LB=+8.995824e-01  min UB=+8.996290e-01  worst corner=NW nodes=4  piece=[0,0] s=17/20
+   H2b-       min LB=+8.995824e-01  min UB=+8.996290e-01  worst corner=NW nodes=4  piece=[0,0] s=3/20
+   H3a+       min LB=+2.197192e-03  min UB=+2.198642e-03  worst corner=NE nodes=34  piece=[0,0] s'=3/20
+   H3a-       min LB=+2.197192e-03  min UB=+2.198642e-03  worst corner=NE nodes=34  piece=[0,0] s'=17/20
+   H3b+       min LB=+8.995824e-01  min UB=+8.996290e-01  worst corner=SE nodes=2  piece=[0,0] s'=3/20
+   H3b-       min LB=+8.995824e-01  min UB=+8.996290e-01  worst corner=SE nodes=2  piece=[0,0] s'=17/20
+instance family_isotropic  mode=alt  L=U  time=64.9s  VERIFIED
+   G+         min LB=+3.399929e-01  min UB=+3.399929e-01  worst corner=SE nodes=4  gap=41/100 need=0.070007
+   G-         min LB=+9.992853e-03  min UB=+9.992853e-03  worst corner=SE nodes=4  gap=2/25 need=0.070007
+   Gdirect+   min LB=+3.399408e-01  min UB=+4.100000e-01  worst corner=SE nodes=4  one ball for beta/2
+   Gdirect-   min LB=+9.991319e-03  min UB=+8.000000e-02  worst corner=SE nodes=4  one ball for beta/2
+   H1a_lo     min LB=+2.298131e-01  min UB=+2.298148e-01  worst corner=NE nodes=116  
+   H1a_up     min LB=+4.903637e-03  min UB=+4.905329e-03  worst corner=NE nodes=116  
+   H1b        min LB=+4.903635e-03  min UB=+4.905329e-03  worst corner=NE nodes=196  
+   H1c_lo     min LB=+3.782037e-01  min UB=+3.881923e-01  worst corner=SW nodes=2492  
+   H1c_ord    min LB=+7.977571e-01  min UB=+8.710472e-01  worst corner=SW nodes=12004 NODE_LIMIT  
+   H2a+       min LB=+1.419445e-03  min UB=+1.421295e-03  worst corner=NE nodes=920  piece=[0,3/110] s=1821/2200
+   H2a-       min LB=+1.403260e-03  min UB=+1.404593e-03  worst corner=NE nodes=1208  piece=[0,3/110] s=29/200
+   H2b+       min LB=+9.030615e-01  min UB=+9.031044e-01  worst corner=NW nodes=44  piece=[0,3/110] s=1821/2200
+   H2b-       min LB=+9.011540e-01  min UB=+9.021512e-01  worst corner=NW nodes=404  piece=[0,3/110] s=29/200
+   H3a+       min LB=+1.403260e-03  min UB=+1.404593e-03  worst corner=NE nodes=1174  piece=[0,63/2300] s'=29/200
+   H3a-       min LB=+1.419515e-03  min UB=+1.421368e-03  worst corner=NE nodes=986  piece=[0,63/2300] s'=3807/4600
+   H3b+       min LB=+9.016291e-01  min UB=+9.021512e-01  worst corner=SE nodes=646  piece=[0,63/2300] s'=29/200
+   H3b-       min LB=+9.030657e-01  min UB=+9.031085e-01  worst corner=SE nodes=194  piece=[0,63/2300] s'=3807/4600
+instance wide_isotropic  mode=alt  L=U  time=70.2s  VERIFIED
+   G+         min LB=+2.029978e-01  min UB=+2.029978e-01  worst corner=SE nodes=4  gap=1/4 need=0.047002
+   G-         min LB=+2.997837e-03  min UB=+2.997837e-03  worst corner=SE nodes=4  gap=1/20 need=0.047002
+   Gdirect+   min LB=+2.029838e-01  min UB=+2.500000e-01  worst corner=SE nodes=4  one ball for beta/2
+   Gdirect-   min LB=+2.997626e-03  min UB=+5.000000e-02  worst corner=SE nodes=4  one ball for beta/2
+   H1a_lo     min LB=+2.704684e-01  min UB=+2.704699e-01  worst corner=SE nodes=104  
+   H1a_up     min LB=+5.147459e-02  min UB=+5.147612e-02  worst corner=NE nodes=104  
+   H1b        min LB=+1.474587e-03  min UB=+1.476117e-03  worst corner=NE nodes=176  
+   H1c_lo     min LB=+4.138704e-01  min UB=+4.238514e-01  worst corner=SW nodes=3996  
+   H1c_ord    min LB=+8.464970e-01  min UB=+9.133933e-01  worst corner=SW nodes=12004 NODE_LIMIT  
+   H2a+       min LB=+4.365645e-03  min UB=+4.367244e-03  worst corner=NE nodes=856  piece=[-1/20,0] s=9/10
+   H2a-       min LB=+4.365645e-03  min UB=+4.367244e-03  worst corner=NE nodes=956  piece=[0,1/20] s=1/10
+   H2b+       min LB=+9.322390e-01  min UB=+9.328394e-01  worst corner=NW nodes=92  piece=[-1/20,0] s=9/10
+   H2b-       min LB=+9.322390e-01  min UB=+9.328394e-01  worst corner=NW nodes=532  piece=[0,1/20] s=1/10
+   H3a+       min LB=+4.370949e-03  min UB=+4.372046e-03  worst corner=NE nodes=938  piece=[-2/115,7/460] s'=27/230
+   H3a-       min LB=+4.360524e-03  min UB=+4.362443e-03  worst corner=NE nodes=878  piece=[-1/20,-2/115] s'=211/230
+   H3b+       min LB=+9.324433e-01  min UB=+9.331970e-01  worst corner=SE nodes=598  piece=[7/460,11/230] s'=1/10
+   H3b-       min LB=+9.316262e-01  min UB=+9.324310e-01  worst corner=SE nodes=166  piece=[-1/20,-2/115] s'=211/230
+instance family_rho_0.040  mode=alt  L=U  time=62.6s  VERIFIED
+   G+         min LB=+3.659967e-01  min UB=+3.659967e-01  worst corner=SE nodes=4  gap=21/50 need=0.054003
+   G-         min LB=+3.599672e-02  min UB=+3.599672e-02  worst corner=SE nodes=4  gap=9/100 need=0.054003
+   Gdirect+   min LB=+3.659634e-01  min UB=+4.200000e-01  worst corner=SE nodes=4  one ball for beta/2
+   Gdirect-   min LB=+3.599344e-02  min UB=+9.000000e-02  worst corner=SE nodes=4  one ball for beta/2
+   H1a_lo     min LB=+2.213257e-01  min UB=+2.213267e-01  worst corner=NE nodes=116  
+   H1a_up     min LB=+5.383534e-04  min UB=+5.393622e-04  worst corner=NE nodes=116  
+   H1b        min LB=+5.383510e-04  min UB=+5.393622e-04  worst corner=NE nodes=196  
+   H1c_lo     min LB=+3.670637e-01  min UB=+3.770568e-01  worst corner=SW nodes=2068  
+   H1c_ord    min LB=+7.949913e-01  min UB=+8.636799e-01  worst corner=SW nodes=12004 NODE_LIMIT  
+   H2a+       min LB=+3.165723e-03  min UB=+3.166939e-03  worst corner=SE nodes=872  piece=[0,3/110] s=229/275
+   H2a-       min LB=+3.155201e-03  min UB=+3.156998e-03  worst corner=NE nodes=1056  piece=[0,3/110] s=7/50
+   H2b+       min LB=+8.987810e-01  min UB=+8.988101e-01  worst corner=NW nodes=44  piece=[0,3/110] s=229/275
+   H2b-       min LB=+8.973090e-01  min UB=+8.980744e-01  worst corner=NW nodes=356  piece=[0,3/110] s=7/50
+   H3a+       min LB=+3.155201e-03  min UB=+3.156998e-03  worst corner=NE nodes=1046  piece=[0,63/2300] s'=7/50
+   H3a-       min LB=+3.165765e-03  min UB=+3.166982e-03  worst corner=NE nodes=922  piece=[0,63/2300] s'=383/460
+   H3b+       min LB=+8.973058e-01  min UB=+8.980744e-01  worst corner=SE nodes=606  piece=[0,63/2300] s'=7/50
+   H3b-       min LB=+8.987842e-01  min UB=+8.988133e-01  worst corner=SE nodes=174  piece=[0,63/2300] s'=383/460
+instance family_rho_0.010  mode=alt  L=U  time=45.8s  VERIFIED
+   G+         min LB=+3.339752e-01  min UB=+3.339752e-01  worst corner=SE nodes=4  gap=11/25 need=0.106025
+   G-         min LB=+3.975180e-03  min UB=+3.975180e-03  worst corner=SE nodes=4  gap=11/100 need=0.106025
+   Gdirect+   min LB=+3.338579e-01  min UB=+4.400000e-01  worst corner=SE nodes=4  one ball for beta/2
+   Gdirect-   min LB=+3.973780e-03  min UB=+1.100000e-01  worst corner=SE nodes=4  one ball for beta/2
+   H1a_lo     min LB=+2.878081e-01  min UB=+2.878100e-01  worst corner=NE nodes=128  
+   H1a_up     min LB=+5.351160e-02  min UB=+5.351354e-02  worst corner=NE nodes=128  
+   H1b        min LB=+5.351160e-02  min UB=+5.351354e-02  worst corner=NE nodes=216  
+   H1c_lo     min LB=+4.419903e-01  min UB=+4.519655e-01  worst corner=SW nodes=3044  
+   H1c_ord    min LB=+8.787318e-01  min UB=+9.287291e-01  worst corner=SW nodes=6908  
+   H2a+       min LB=+3.234735e-04  min UB=+3.245093e-04  worst corner=NE nodes=1000  piece=[0,3/110] s=927/1100
+   H2a-       min LB=+2.844837e-04  min UB=+2.862137e-04  worst corner=NE nodes=1248  piece=[0,3/110] s=13/100
+   H2b+       min LB=+9.398304e-01  min UB=+9.398585e-01  worst corner=NW nodes=44  piece=[0,3/110] s=927/1100
+   H2b-       min LB=+9.376673e-01  min UB=+9.384178e-01  worst corner=NW nodes=468  piece=[0,3/110] s=13/100
+   H3a+       min LB=+2.844837e-04  min UB=+2.862137e-04  worst corner=NE nodes=1246  piece=[0,63/2300] s'=13/100
+   H3a-       min LB=+3.236376e-04  min UB=+3.246758e-04  worst corner=NE nodes=1074  piece=[0,63/2300] s'=969/1150
+   H3b+       min LB=+9.376642e-01  min UB=+9.384178e-01  worst corner=SE nodes=858  piece=[0,63/2300] s'=13/100
+   H3b-       min LB=+9.398367e-01  min UB=+9.398648e-01  worst corner=SE nodes=206  piece=[0,63/2300] s'=969/1150
+instance family_rho_0.001  mode=alt  L=U  time=26.8s  VERIFIED
+   G+         min LB=+3.309649e-01  min UB=+3.309649e-01  worst corner=SE nodes=4  gap=9/20 need=0.119035
+   G-         min LB=+9.648801e-04  min UB=+9.648801e-04  worst corner=SE nodes=4  gap=3/25 need=0.119035
+   Gdirect+   min LB=+3.308184e-01  min UB=+4.500000e-01  worst corner=SE nodes=4  one ball for beta/2
+   Gdirect-   min LB=+9.644487e-04  min UB=+1.200000e-01  worst corner=SE nodes=4  one ball for beta/2
+   H1a_lo     min LB=+3.086757e-01  min UB=+3.086769e-01  worst corner=SW nodes=140  
+   H1a_up     min LB=+7.095167e-02  min UB=+7.095290e-02  worst corner=SW nodes=140  
+   H1b        min LB=+7.095167e-02  min UB=+7.095290e-02  worst corner=NE nodes=236  
+   H1c_lo     min LB=+4.648713e-01  min UB=+4.748568e-01  worst corner=SW nodes=3076  
+   H1c_ord    min LB=+8.999073e-01  min UB=+9.498709e-01  worst corner=SW nodes=1404  
+   H2a+       min LB=+5.706207e-04  min UB=+5.722289e-04  worst corner=NE nodes=1000  piece=[0,3/110] s=373/440
+   H2a-       min LB=+5.224164e-04  min UB=+5.239670e-04  worst corner=NE nodes=848  piece=[0,3/110] s=1/8
+   H2b+       min LB=+9.532077e-01  min UB=+9.532113e-01  worst corner=NE nodes=44  piece=[0,3/110] s=373/440
+   H2b-       min LB=+9.507808e-01  min UB=+9.515953e-01  worst corner=SW nodes=492  piece=[0,3/110] s=1/8
+   H3a+       min LB=+5.224164e-04  min UB=+5.239670e-04  worst corner=NE nodes=994  piece=[0,63/2300] s'=1/8
+   H3a-       min LB=+5.708239e-04  min UB=+5.724387e-04  worst corner=NE nodes=1086  piece=[0,63/2300] s'=3899/4600
+   H3b+       min LB=+9.507773e-01  min UB=+9.515953e-01  worst corner=SE nodes=914  piece=[0,63/2300] s'=1/8
+   H3b-       min LB=+9.532148e-01  min UB=+9.532183e-01  worst corner=SE nodes=206  piece=[0,63/2300] s'=3899/4600
+instance family_delta_0.010  mode=alt  L=U  time=49.4s  VERIFIED
+   G+         min LB=+4.399998e-01  min UB=+4.399998e-01  worst corner=SE nodes=4  gap=23/50 need=0.020000
+   G-         min LB=+1.099998e-01  min UB=+1.099998e-01  worst corner=SE nodes=4  gap=13/100 need=0.020000
+   Gdirect+   min LB=+4.399943e-01  min UB=+4.600000e-01  worst corner=SE nodes=4  one ball for beta/2
+   Gdirect-   min LB=+1.099985e-01  min UB=+1.300000e-01  worst corner=SE nodes=4  one ball for beta/2
+   H1a_lo     min LB=+2.135453e-01  min UB=+2.135464e-01  worst corner=SE nodes=80  
+   H1a_up     min LB=+1.413576e-03  min UB=+1.414668e-03  worst corner=SE nodes=80  
+   H1b        min LB=+1.413574e-03  min UB=+1.414668e-03  worst corner=NE nodes=136  
+   H1c_lo     min LB=+3.538314e-01  min UB=+3.634929e-01  worst corner=SW nodes=508  
+   H1c_ord    min LB=+8.084464e-01  min UB=+8.585218e-01  worst corner=SW nodes=12004 NODE_LIMIT  
+   H2a+       min LB=+4.965491e-03  min UB=+4.966916e-03  worst corner=NE nodes=624  piece=[0,3/110] s=469/550
+   H2a-       min LB=+4.964447e-03  min UB=+4.965552e-03  worst corner=NE nodes=436  piece=[0,3/110] s=3/25
+   H2b+       min LB=+8.976832e-01  min UB=+8.976879e-01  worst corner=NW nodes=44  piece=[0,3/110] s=469/550
+   H2b-       min LB=+8.968651e-01  min UB=+8.974152e-01  worst corner=NW nodes=220  piece=[3/110,3/55] s=3/25
+   H3a+       min LB=+4.964447e-03  min UB=+4.965552e-03  worst corner=NE nodes=550  piece=[0,63/2300] s'=3/25
+   H3a-       min LB=+4.965496e-03  min UB=+4.966922e-03  worst corner=NE nodes=662  piece=[0,63/2300] s'=1961/2300
+   H3b+       min LB=+8.968627e-01  min UB=+8.974152e-01  worst corner=SE nodes=362  piece=[63/2300,63/1150] s'=3/25
+   H3b-       min LB=+8.976844e-01  min UB=+8.976891e-01  worst corner=SE nodes=110  piece=[0,63/2300] s'=1961/2300
+instance family_delta_0.001  mode=alt  L=U  time=8.1s  VERIFIED
+   G+         min LB=+4.780000e-01  min UB=+4.780000e-01  worst corner=SE nodes=4  gap=12/25 need=0.002000
+   G-         min LB=+1.480000e-01  min UB=+1.480000e-01  worst corner=SE nodes=4  gap=3/20 need=0.002000
+   Gdirect+   min LB=+4.779999e-01  min UB=+4.800000e-01  worst corner=SE nodes=4  one ball for beta/2
+   Gdirect-   min LB=+1.480000e-01  min UB=+1.500000e-01  worst corner=SE nodes=4  one ball for beta/2
+   H1a_lo     min LB=+2.085963e-01  min UB=+2.085965e-01  worst corner=NE nodes=4  
+   H1a_up     min LB=+9.892881e-04  min UB=+9.894695e-04  worst corner=NE nodes=4  
+   H1b        min LB=+9.892853e-04  min UB=+9.894695e-04  worst corner=NE nodes=4  
+   H1c_lo     min LB=+3.478289e-01  min UB=+3.553963e-01  worst corner=SW nodes=124  
+   H1c_ord    min LB=+8.118600e-01  min UB=+8.548974e-01  worst corner=SW nodes=2044  
+   H2a+       min LB=+5.896997e-03  min UB=+5.897065e-03  worst corner=SE nodes=44  piece=[12/55,27/110] s=709/1100
+   H2a-       min LB=+5.896990e-03  min UB=+5.897052e-03  worst corner=SE nodes=44  piece=[0,3/110] s=11/100
+   H2b+       min LB=+8.971448e-01  min UB=+8.971448e-01  worst corner=NW nodes=44  piece=[0,3/110] s=949/1100
+   H2b-       min LB=+8.968175e-01  min UB=+8.971176e-01  worst corner=NW nodes=44  piece=[3/11,3/10] s=11/100
+   H3a+       min LB=+5.896990e-03  min UB=+5.897052e-03  worst corner=NE nodes=46  piece=[0,63/2300] s'=11/100
+   H3a-       min LB=+5.896997e-03  min UB=+5.897066e-03  worst corner=NE nodes=46  piece=[693/1150,63/100] s'=13/50
+   H3b+       min LB=+8.964875e-01  min UB=+8.971176e-01  worst corner=SE nodes=46  piece=[693/1150,63/100] s'=11/100
+   H3b-       min LB=+8.967875e-01  min UB=+8.971449e-01  worst corner=SE nodes=46  piece=[693/1150,63/100] s'=13/50
+instance family_rigid_0.010  mode=alt  L=U  time=11.8s  VERIFIED
+   G+         min LB=+4.299998e-01  min UB=+4.299998e-01  worst corner=SE nodes=4  gap=9/20 need=0.020000
+   G-         min LB=+9.999983e-02  min UB=+9.999983e-02  worst corner=SE nodes=4  gap=3/25 need=0.020000
+   Gdirect+   min LB=+4.299945e-01  min UB=+4.500000e-01  worst corner=SE nodes=4  one ball for beta/2
+   Gdirect-   min LB=+9.999858e-02  min UB=+1.200000e-01  worst corner=SE nodes=4  one ball for beta/2
+   H1a_lo     min LB=+3.181971e-01  min UB=+3.181982e-01  worst corner=NE nodes=80  
+   H1a_up     min LB=+1.060654e-01  min UB=+1.060665e-01  worst corner=NE nodes=80  
+   H1b        min LB=+7.483094e-04  min UB=+7.494038e-04  worst corner=NE nodes=136  
+   H1c_lo     min LB=+3.614211e-01  min UB=+3.713839e-01  worst corner=SW nodes=596  
+   H1c_ord    min LB=+8.166935e-01  min UB=+8.666873e-01  worst corner=NE nodes=884  
+   H2a+       min LB=+1.156598e-03  min UB=+1.157795e-03  worst corner=NE nodes=608  piece=[0,3/110] s=373/440
+   H2a-       min LB=+1.154798e-03  min UB=+1.156431e-03  worst corner=NE nodes=276  piece=[0,3/110] s=1/8
+   H2b+       min LB=+8.909791e-01  min UB=+8.911340e-01  worst corner=NW nodes=44  piece=[0,3/110] s=373/440
+   H2b-       min LB=+8.907070e-01  min UB=+8.908619e-01  worst corner=NW nodes=476  piece=[0,3/110] s=1/8
+   H3a+       min LB=+1.154798e-03  min UB=+1.156431e-03  worst corner=NE nodes=446  piece=[0,63/2300] s'=1/8
+   H3a-       min LB=+1.156603e-03  min UB=+1.157801e-03  worst corner=NE nodes=654  piece=[0,63/2300] s'=3899/4600
+   H3b+       min LB=+8.907070e-01  min UB=+8.908619e-01  worst corner=NE nodes=798  piece=[0,63/2300] s'=1/8
+   H3b-       min LB=+8.909803e-01  min UB=+8.911352e-01  worst corner=SE nodes=214  piece=[0,63/2300] s'=3899/4600
+instance family_rigid_0.005  mode=alt  L=U  time=6.3s  VERIFIED
+   G+         min LB=+4.500000e-01  min UB=+4.500000e-01  worst corner=SE nodes=4  gap=23/50 need=0.010000
+   G-         min LB=+1.200000e-01  min UB=+1.200000e-01  worst corner=SE nodes=4  gap=13/100 need=0.010000
+   Gdirect+   min LB=+4.499986e-01  min UB=+4.600000e-01  worst corner=SE nodes=4  one ball for beta/2
+   Gdirect-   min LB=+1.199996e-01  min UB=+1.300000e-01  worst corner=SE nodes=4  one ball for beta/2
+   H1a_lo     min LB=+3.358738e-01  min UB=+3.358757e-01  worst corner=SW nodes=44  
+   H1a_up     min LB=+1.262608e-01  min UB=+1.262627e-01  worst corner=SE nodes=44  
+   H1b        min LB=+6.472089e-04  min UB=+6.491495e-04  worst corner=NE nodes=76  
+   H1c_lo     min LB=+3.590811e-01  min UB=+3.689057e-01  worst corner=NE nodes=380  
+   H1c_ord    min LB=+8.178676e-01  min UB=+8.665803e-01  worst corner=NE nodes=116  
+   H2a+       min LB=+7.545734e-04  min UB=+7.558562e-04  worst corner=SE nodes=324  piece=[3/55,9/110] s=439/550
+   H2a-       min LB=+7.544031e-04  min UB=+7.555153e-04  worst corner=SW nodes=44  piece=[0,3/110] s=3/25
+   H2b+       min LB=+8.889680e-01  min UB=+8.891517e-01  worst corner=NE nodes=44  piece=[0,3/110] s=469/550
+   H2b-       min LB=+8.888320e-01  min UB=+8.890157e-01  worst corner=NW nodes=500  piece=[0,3/110] s=3/25
+   H3a+       min LB=+7.544024e-04  min UB=+7.555153e-04  worst corner=SE nodes=230  piece=[0,63/2300] s'=3/25
+   H3a-       min LB=+7.545734e-04  min UB=+7.558577e-04  worst corner=NE nodes=414  piece=[63/2300,63/1150] s'=949/1150
+   H3b+       min LB=+8.888320e-01  min UB=+8.890157e-01  worst corner=SE nodes=810  piece=[0,63/2300] s'=3/25
+   H3b-       min LB=+8.888059e-01  min UB=+8.891523e-01  worst corner=NE nodes=214  piece=[1323/2300,693/1150] s'=319/1150
+instance family_rigid_0.001  mode=alt  L=U  time=3.9s  VERIFIED
+   G+         min LB=+4.580000e-01  min UB=+4.580000e-01  worst corner=SE nodes=4  gap=23/50 need=0.002000
+   G-         min LB=+1.280000e-01  min UB=+1.280000e-01  worst corner=SE nodes=4  gap=13/100 need=0.002000
+   Gdirect+   min LB=+4.579999e-01  min UB=+4.600000e-01  worst corner=SE nodes=4  one ball for beta/2
+   Gdirect-   min LB=+1.280000e-01  min UB=+1.300000e-01  worst corner=SE nodes=4  one ball for beta/2
+   H1a_lo     min LB=+3.500177e-01  min UB=+3.500179e-01  worst corner=NE nodes=4  
+   H1a_up     min LB=+1.424106e-01  min UB=+1.424108e-01  worst corner=NE nodes=4  
+   H1b        min LB=+3.637227e-04  min UB=+3.639062e-04  worst corner=NW nodes=4  
+   H1c_lo     min LB=+3.570403e-01  min UB=+3.667859e-01  worst corner=SW nodes=292  
+   H1c_ord    min LB=+8.280337e-01  min UB=+8.663243e-01  worst corner=NE nodes=60  
+   H2a+       min LB=+4.285964e-03  min UB=+4.286020e-03  worst corner=SE nodes=44  piece=[12/55,27/110] s=349/550
+   H2a-       min LB=+4.285957e-03  min UB=+4.286006e-03  worst corner=SE nodes=44  piece=[0,3/110] s=3/25
+   H2b+       min LB=+8.874711e-01  min UB=+8.876805e-01  worst corner=NW nodes=44  piece=[0,3/110] s=469/550
+   H2b-       min LB=+8.874439e-01  min UB=+8.876533e-01  worst corner=NW nodes=500  piece=[0,3/110] s=3/25
+   H3a+       min LB=+4.285957e-03  min UB=+4.286006e-03  worst corner=SE nodes=46  piece=[0,63/2300] s'=3/25
+   H3a-       min LB=+4.285964e-03  min UB=+4.286020e-03  worst corner=NE nodes=46  piece=[1323/2300,693/1150] s'=319/1150
+   H3b+       min LB=+8.874439e-01  min UB=+8.876533e-01  worst corner=SE nodes=810  piece=[0,63/2300] s'=3/25
+   H3b-       min LB=+8.869055e-01  min UB=+8.876806e-01  worst corner=SE nodes=218  piece=[63/115,1323/2300] s'=701/2300
+ALL VERIFIED

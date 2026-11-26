@@ -1,0 +1,387 @@
+[
+ {
+  "file": "c10_12_13_19_family_ext_n6_sel0_2_a0_b0.chk",
+  "problem": "c10_12_13_19_family_ext_n6",
+  "unassigned": [
+   10,
+   12,
+   13,
+   19
+  ],
+  "K": 270,
+  "corner": "SW",
+  "group": 2,
+  "piece": "a0_b0",
+  "h": [
+   0,
+   0,
+   0
+  ],
+  "leaves": 1,
+  "verified": 1,
+  "not_verified": 0,
+  "smallest_margin": 0.11175286436538072,
+  "binding": "H2a(w-x)",
+  "median_margin": 0.11175286436538072,
+  "nodes": 4,
+  "seconds": 0.0,
+  "f1_checker_line": "ACCEPT",
+  "f1_hleaves": 1,
+  "failures": [],
+  "sig": [
+   7312,
+   1795698729
+  ],
+  "verified_at": "08:53:20"
+ },
+ {
+  "file": "c10_12_13_19_family_ext_n6_sel0_2_q02_a0_r06.chk",
+  "problem": "c10_12_13_19_family_ext_n6",
+  "unassigned": [
+   10,
+   12,
+   13,
+   19
+  ],
+  "K": 270,
+  "corner": "SW",
+  "group": 2,
+  "piece": "q02_a0_r06",
+  "h": [
+   0,
+   0,
+   0
+  ],
+  "leaves": 0,
+  "verified": 0,
+  "not_verified": 0,
+  "smallest_margin": null,
+  "binding": null,
+  "median_margin": null,
+  "nodes": 0,
+  "seconds": 0.0,
+  "f1_checker_line": "ACCEPT",
+  "f1_hleaves": 0,
+  "failures": [],
+  "sig": [
+   336,
+   1795698607
+  ],
+  "verified_at": "08:53:20"
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n4_sel1_2.chk",
+  "problem": "c7_10_13_17_family_ext_n4",
+  "unassigned": [
+   7,
+   10,
+   13,
+   17
+  ],
+  "K": 180,
+  "corner": "SE",
+  "group": 2,
+  "piece": "",
+  "h": [
+   1,
+   0,
+   0
+  ],
+  "leaves": 486,
+  "verified": 486,
+  "not_verified": 0,
+  "smallest_margin": 0.0010544498751840481,
+  "binding": "G",
+  "median_margin": 0.11077717147930659,
+  "nodes": 801,
+  "seconds": 3.4,
+  "f1_checker_line": "ACCEPT",
+  "f1_hleaves": 486,
+  "failures": [],
+  "sig": [
+   3318468,
+   1795696561
+  ],
+  "verified_at": "08:53:26"
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n4_sel3_2.chk",
+  "problem": "c7_10_13_17_family_ext_n4",
+  "unassigned": [
+   7,
+   10,
+   13,
+   17
+  ],
+  "K": 180,
+  "corner": "NE",
+  "group": 2,
+  "piece": "",
+  "h": [
+   1,
+   0,
+   0
+  ],
+  "leaves": 335,
+  "verified": 335,
+  "not_verified": 0,
+  "smallest_margin": 0.0008227441735638432,
+  "binding": "G",
+  "median_margin": 0.10658433283513381,
+  "nodes": 512,
+  "seconds": 1.4,
+  "f1_checker_line": "ACCEPT",
+  "f1_hleaves": 335,
+  "failures": [],
+  "sig": [
+   2277007,
+   1795696716
+  ],
+  "verified_at": "08:53:29"
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel0_1.chk",
+  "problem": "c7_10_13_17_family_ext_n6",
+  "unassigned": [
+   7,
+   10,
+   13,
+   17
+  ],
+  "K": 270,
+  "corner": "SW",
+  "group": 1,
+  "piece": "",
+  "h": [
+   1,
+   0,
+   0
+  ],
+  "leaves": 6,
+  "verified": 6,
+  "not_verified": 0,
+  "smallest_margin": 0.02558262231246563,
+  "binding": "H1b(w-x)",
+  "median_margin": 0.049208997591929184,
+  "nodes": 4812,
+  "seconds": 4.0,
+  "f1_checker_line": "ACCEPT",
+  "f1_hleaves": 6,
+  "failures": [],
+  "sig": [
+   42188,
+   1795697216
+  ],
+  "verified_at": "08:53:33"
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_1.chk",
+  "problem": "c7_10_13_17_family_ext_n6",
+  "unassigned": [
+   7,
+   10,
+   13,
+   17
+  ],
+  "K": 270,
+  "corner": "SE",
+  "group": 1,
+  "piece": "",
+  "h": [
+   1,
+   0,
+   0
+  ],
+  "leaves": 4,
+  "verified": 4,
+  "not_verified": 0,
+  "smallest_margin": 0.0016015508044755799,
+  "binding": "H1b(w-x)",
+  "median_margin": 0.0318013572017378,
+  "nodes": 3208,
+  "seconds": 2.5,
+  "f1_checker_line": "ACCEPT",
+  "f1_hleaves": 4,
+  "failures": [],
+  "sig": [
+   28477,
+   1795697214
+  ],
+  "verified_at": "08:53:35"
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_2.chk",
+  "problem": "c7_10_13_17_family_ext_n6",
+  "unassigned": [
+   7,
+   10,
+   13,
+   17
+  ],
+  "K": 270,
+  "corner": "SE",
+  "group": 2,
+  "piece": "",
+  "h": [
+   1,
+   0,
+   0
+  ],
+  "leaves": 46,
+  "verified": 46,
+  "not_verified": 0,
+  "smallest_margin": 0.026887688590309707,
+  "binding": "G",
+  "median_margin": 0.08005919874380367,
+  "nodes": 156,
+  "seconds": 0.8,
+  "f1_checker_line": "ACCEPT",
+  "f1_hleaves": 46,
+  "failures": [],
+  "sig": [
+   316728,
+   1795697270
+  ],
+  "verified_at": "08:53:36"
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_1.chk",
+  "problem": "c7_10_13_17_family_ext_n6",
+  "unassigned": [
+   7,
+   10,
+   13,
+   17
+  ],
+  "K": 270,
+  "corner": "NW",
+  "group": 1,
+  "piece": "",
+  "h": [
+   1,
+   0,
+   0
+  ],
+  "leaves": 2,
+  "verified": 2,
+  "not_verified": 0,
+  "smallest_margin": 0.008072374119206657,
+  "binding": "H1b(w-x)",
+  "median_margin": 0.036828742713789844,
+  "nodes": 1604,
+  "seconds": 2.7,
+  "f1_checker_line": "ACCEPT",
+  "f1_hleaves": 2,
+  "failures": [],
+  "sig": [
+   14507,
+   1795697590
+  ],
+  "verified_at": "08:53:39"
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_2.chk",
+  "problem": "c7_10_13_17_family_ext_n6",
+  "unassigned": [
+   7,
+   10,
+   13,
+   17
+  ],
+  "K": 270,
+  "corner": "NW",
+  "group": 2,
+  "piece": "",
+  "h": [
+   1,
+   0,
+   0
+  ],
+  "leaves": 1,
+  "verified": 1,
+  "not_verified": 0,
+  "smallest_margin": 0.3288106242593651,
+  "binding": "H2a(w-x)",
+  "median_margin": 0.3288106242593651,
+  "nodes": 4,
+  "seconds": 0.0,
+  "f1_checker_line": "ACCEPT",
+  "f1_hleaves": 1,
+  "failures": [],
+  "sig": [
+   7435,
+   1795697588
+  ],
+  "verified_at": "08:53:39"
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_1.chk",
+  "problem": "c7_10_13_17_family_ext_n6",
+  "unassigned": [
+   7,
+   10,
+   13,
+   17
+  ],
+  "K": 270,
+  "corner": "NE",
+  "group": 1,
+  "piece": "",
+  "h": [
+   1,
+   0,
+   0
+  ],
+  "leaves": 3,
+  "verified": 3,
+  "not_verified": 0,
+  "smallest_margin": 0.007319950426173272,
+  "binding": "H1b(w-x)",
+  "median_margin": 0.03379161826637866,
+  "nodes": 2406,
+  "seconds": 2.0,
+  "f1_checker_line": "ACCEPT",
+  "f1_hleaves": 3,
+  "failures": [],
+  "sig": [
+   21466,
+   1795697636
+  ],
+  "verified_at": "08:53:41"
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_2.chk",
+  "problem": "c7_10_13_17_family_ext_n6",
+  "unassigned": [
+   7,
+   10,
+   13,
+   17
+  ],
+  "K": 270,
+  "corner": "NE",
+  "group": 2,
+  "piece": "",
+  "h": [
+   1,
+   0,
+   0
+  ],
+  "leaves": 44,
+  "verified": 44,
+  "not_verified": 0,
+  "smallest_margin": 0.0261068249589082,
+  "binding": "G",
+  "median_margin": 0.08484088906861821,
+  "nodes": 130,
+  "seconds": 0.3,
+  "f1_checker_line": "ACCEPT",
+  "f1_hleaves": 44,
+  "failures": [],
+  "sig": [
+   301758,
+   1795697260
+  ],
+  "verified_at": "08:53:41"
+ }
+]

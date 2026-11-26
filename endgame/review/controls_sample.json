@@ -1,0 +1,132 @@
+[
+ {
+  "file": "c10_12_13_19_family_ext_n6_sel0_2_a0_b0.chk",
+  "corner": "SW",
+  "group": 2,
+  "leaves": 1,
+  "points": 20,
+  "points_violating": 0,
+  "smallest_margins": {
+   "H2_width": 0.333186
+  }
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n4_sel1_2.chk",
+  "corner": "SE",
+  "group": 2,
+  "leaves": 400,
+  "points": 8000,
+  "points_violating": 0,
+  "smallest_margins": {
+   "H2_width": 0.514837,
+   "H3_width": 0.221012
+  }
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n4_sel3_2.chk",
+  "corner": "NE",
+  "group": 2,
+  "leaves": 335,
+  "points": 6700,
+  "points_violating": 0,
+  "smallest_margins": {
+   "H2_width": 0.679598,
+   "H3_width": 0.250086
+  }
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel0_1.chk",
+  "corner": "SW",
+  "group": 1,
+  "leaves": 6,
+  "points": 120,
+  "points_violating": 0,
+  "smallest_margins": {
+   "H1a_lo": 0.298249,
+   "H1a_up": 0.060572,
+   "H1b": 0.046205,
+   "H1c_lo": 0.440676,
+   "H1c_ord": 0.939196
+  }
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_1.chk",
+  "corner": "SE",
+  "group": 1,
+  "leaves": 4,
+  "points": 80,
+  "points_violating": 0,
+  "smallest_margins": {
+   "H1a_lo": 0.251355,
+   "H1a_up": 0.045092,
+   "H1b": 0.001606,
+   "H1c_lo": 0.420168,
+   "H1c_ord": 0.934724
+  }
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel1_2.chk",
+  "corner": "SE",
+  "group": 2,
+  "leaves": 46,
+  "points": 920,
+  "points_violating": 0,
+  "smallest_margins": {
+   "H2_width": 0.59203,
+   "H3_width": 0.278641
+  }
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_1.chk",
+  "corner": "NW",
+  "group": 1,
+  "leaves": 2,
+  "points": 40,
+  "points_violating": 0,
+  "smallest_margins": {
+   "H1a_lo": 0.292439,
+   "H1a_up": 0.069519,
+   "H1b": 0.036836,
+   "H1c_lo": 0.438549,
+   "H1c_ord": 0.963225
+  }
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel2_2.chk",
+  "corner": "NW",
+  "group": 2,
+  "leaves": 1,
+  "points": 20,
+  "points_violating": 0,
+  "smallest_margins": {
+   "H2_width": 0.78267
+  }
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_1.chk",
+  "corner": "NE",
+  "group": 1,
+  "leaves": 3,
+  "points": 60,
+  "points_violating": 0,
+  "smallest_margins": {
+   "H1a_lo": 0.277388,
+   "H1a_up": 0.071503,
+   "H1b": 0.034422,
+   "H1c_lo": 0.440783,
+   "H1c_ord": 0.933885
+  }
+ },
+ {
+  "file": "c7_10_13_17_family_ext_n6_sel3_2.chk",
+  "corner": "NE",
+  "group": 2,
+  "leaves": 44,
+  "points": 880,
+  "points_violating": 0,
+  "smallest_margins": {
+   "H2_width": 0.748864,
+   "H3_width": 0.286718
+  }
+ }
+]
