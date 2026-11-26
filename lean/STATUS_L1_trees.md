@@ -8,7 +8,7 @@ The question is whether the two results on 26 unit squares are stated in Lean wi
 
 ## Setup
 
-The 13,755 classes of the board of side 28107/5000 are the entries of `orbitReps`. The exclusion facts are agent L3's (`<local path>`, index `Sq26.Facts.L0ex`), the tree facts will be agent L5's (cluster, shared walk), and the two classes (5,13,14,22) and (7,15,16,19) are open. `LEAN_README.md` describes the files; `lean_shared\FinalInterface.md` (section of 15:00) holds the agreed fact format and the hashes of the sources to freeze.
+The 13,755 classes of the board of side 28107/5000 are the entries of `orbitReps`. The exclusion facts are agent L3's (`<local path>`, index `Sq26.Facts.L0ex`), the tree facts will be agent L5's (Grid, shared walk), and the two classes (5,13,14,22) and (7,15,16,19) are open. `LEAN_README.md` describes the files; `lean_shared\FinalInterface.md` (section of 15:00) holds the agreed fact format and the hashes of the sources to freeze.
 
 ## Findings
 

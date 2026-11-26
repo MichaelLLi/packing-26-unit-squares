@@ -103,7 +103,7 @@ The factor one half in U + 2.504·10⁻⁴ is measured and not derived. The 50-d
 
 The lower-bound side can treat the 42 classes at U and the 75 classes above U with a family perturbation as the domain of the lemma, and the 9 classes below 5.64 with a different arrangement, together with the 89 between 5.64 and 5.66, as the classes to exclude at fine angle grids; all of the latter are forced by ties, which suggests that their exclusion can use the tie condition directly.
 
-A stronger test of the generic classes needs about ten times the present effort: 13 chains from the marks per class bring the pooled miss probability to 0.13, at about 25 cluster CPU-hours. A cheaper polish (a Newton step on the active set) would let every chain be polished and remove the penalty results.
+A stronger test of the generic classes needs about ten times the present effort: 13 chains from the marks per class bring the pooled miss probability to 0.13, at about 25 Grid CPU-hours. A cheaper polish (a Newton step on the active set) would let every chain be polished and remove the penalty results.
 
 The final list of classes open at L0 can be sorted with `class_table.csv` as it stands; classes of that list with fewer than about 60 starts deserve the treatment that the 53 classes received.
 
@@ -112,6 +112,6 @@ The final list of classes open at L0 can be sorted with `class_table.csv` as it 
 - `class_table.csv`: one row per class. Columns: class_id, u1 to u4 (unassigned marks, engine order), starts, chains, smallest_side, converged, side_U_family, source, single_descents, chains_from_marks, chains_from_library, chain_rounds, polish_only_starts, smallest_converged_side, family_deviation, arrangement. Regenerate with `make_class_table.py`.
 - `classes_below_5.64.csv`: the 126 classes below 5.64 sorted by side, same columns. `best/`: one file per such class (line 1 the side, then 26 lines "x y theta").
 - `final_library.pkl`, `final_library_converged.pkl`: the best configuration of every class (all results, converged only).
-- `clsearch.cpp` (engine), `clsearch_sh.cpp` (variant with marks at fixed positions), `propagate.py`, `prop_worker.sh`, `finish_worker.sh`, `job_sweep.sh`, `job_seed.sh`, `job_level.sh` (cluster jobs), `mklib.py`, `mkseeds.py`, `mkfail.py`, `g1lib.py`.
+- `clsearch.cpp` (engine), `clsearch_sh.cpp` (variant with marks at fixed positions), `propagate.py`, `prop_worker.sh`, `finish_worker.sh`, `job_sweep.sh`, `job_seed.sh`, `job_level.sh` (Grid jobs), `mklib.py`, `mkseeds.py`, `mkfail.py`, `g1lib.py`.
 - `family.py` (family split), `verify_exact.py` and `exact_all.py` (exact check; output `runs/exact_all.txt`), `polish_mp.py` (50-digit polish; output `runs/atU_mp.txt`), `ctrlstat.py`, `compare_a2.py`, `inject_a2.py`.
-- `runs/` (local run files), `grid/` (run files and libraries copied from `<cluster work folder>/g1` on the cluster). No cluster job of mine is running.
+- `runs/` (local run files), `grid/` (run files and libraries copied from `<cluster work folder>/g1` on the cluster). No Grid job of mine is running.

@@ -1,4 +1,4 @@
-"""Task list for the reproduction of f1's exact tree checks (run in my cluster directory).
+"""Task list for the reproduction of f1's exact tree checks (run in my Grid directory).
 
 Usage: python3 mk_f1_tasks.py F1DIR TASKS.txt [--skip-done] [--class 7_10_13_18,...]
 Reads f1's command files F1DIR/cmds_*.txt (lines with "certify.py ... --sel"), keeps the commands whose output file

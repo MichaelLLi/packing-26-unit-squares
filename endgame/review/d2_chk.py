@@ -30,7 +30,7 @@ from fractions import Fraction as Fr
 import d1_geom as G
 import d2_leaf as V
 
-F1 = r'f1_endgame'
+F1 = r'D:\square_packing\sq26\f1_endgame'
 CORNER_BY_INDEX = ['SW', 'SE', 'NW', 'NE']
 _spec_cache = {}
 

@@ -3,7 +3,7 @@
 One line per class with an accepted certificate of agent c5 on the board L0: the sound closures of records/closed_c5.jsonl
 and the split certificates of records/pending_split_c5.json, which only checker_fast accepted (column evidence).  Everything needed to
 regenerate the certificate is in the line and in the grid file it names; recheck_manifest.md describes the engine input.
-cluster files: grids/<name>.txt, first line "K+1", then K+1 lines "p q" (breakpoints t = p/q of tan(theta/2)), exactly the
+Grid files: grids/<name>.txt, first line "K+1", then K+1 lines "p q" (breakpoints t = p/q of tan(theta/2)), exactly the
 GRID block of the certificate header.  Shared grids have one file (u128, u270, b3, ...); a grid refined on the stuck node
 of one class has the file class_<idx>_K<bins>.txt."""
 import os, json, csv, hashlib

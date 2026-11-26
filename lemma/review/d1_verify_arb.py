@@ -25,7 +25,7 @@ from fractions import Fraction as Fr
 
 import d1_geom as G
 
-CERT = r'b2_core_lemma\region_certificate.json'
+CERT = r'D:\square_packing\sq26\b2_core_lemma\region_certificate.json'
 
 
 def load_instances():

@@ -1,6 +1,6 @@
 """recheck_example.py -- regenerates one certificate from recheck_manifest.csv alone (no code of agent c5 or c1 is imported)
 and compares its SHA-256 with the expected one.  Usage: python recheck_example.py class_id [engine_binary]
-On Windows the engine binary is <engine>.exe in this folder; on the cluster the manifest names the binary."""
+On Windows the engine binary is <engine>.exe in this folder; on the Grid the manifest names the binary."""
 import sys, os, csv, json, subprocess, hashlib, tempfile
 from fractions import Fraction as Fr
 HERE = os.path.dirname(os.path.abspath(__file__))

@@ -7,14 +7,14 @@ d1's naming (problem file, statement, piece) and d1's run_file is called with h1
 I did not write or review d1's verifier; this script only runs it.  Output: leaves_<class>.json and one summary line.
 """
 import collections, json, os, shutil, sys, time
-sys.path.insert(0, r'd2_leaf_review')
+sys.path.insert(0, r'D:\square_packing\sq26\d2_leaf_review')
 import d2_chk as C
-H1 = r'h1_open_piece\forced'
+H1 = r'D:\square_packing\sq26\h1_open_piece\forced'
 C.F1 = H1
-E2 = r'e2_recheck'
+E2 = r'D:\square_packing\sq26\e2_recheck'
 want = [int(x) for x in sys.argv[1].split(',')]
 man = json.load(open(os.path.join(E2, 'chk_e2_manifest.json')))
-src = r'e1_checker\chk_e1'
+src = r'D:\square_packing\sq26\e1_checker\chk_e1'
 tmp = os.path.join(E2, 'local', 'leaves_tmp_' + '_'.join(map(str, want)))
 os.makedirs(tmp, exist_ok=True)
 tot = collections.Counter(); out = []; t0 = time.time(); problems = []

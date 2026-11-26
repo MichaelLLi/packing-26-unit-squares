@@ -1,6 +1,6 @@
 # Exclusion engine for the marks and case split method: results
 
-Agent c1, 25 to 26 November 2026. Version of 09:00 on 26 November (cluster clock). All numbers were measured in this folder or on the cluster. The baselines are the verified bound s(26) > 5.555 and the unverified claim 5.5554. The record packing has side U = (7 + 3 sqrt 2)/2 = 5.62132; U is not assumed to be optimal anywhere in this file.
+Agent c1, 25 to 26 November 2026. Version of 09:00 on 26 November (Grid clock). All numbers were measured in this folder or on the cluster. The baselines are the verified bound s(26) > 5.555 and the unverified claim 5.5554. The record packing has side U = (7 + 3 sqrt 2)/2 = 5.62132; U is not assumed to be optimal anywhere in this file.
 
 ## Answer
 
@@ -56,7 +56,7 @@ No certificate that the engine produced was rejected by the checker on any board
 
 **Core property.** `coverage.py` accepted the following sets with rho = 99999/200000: the 22 marks for n = 20 at 4.95 (54 angle intervals, 139,931 rectangles); the 21-point rack for n = 18 at 4.822876 (49 intervals, 99,736 rectangles); the a3 rows at 5.565 (109 intervals, 2,895,355 rectangles), 5.58 (99 intervals, 2,740,946 rectangles) and 5.60 (93 intervals, 2,705,714 rectangles); the c2 master set at 5.61, 5.62 and 28107/5000 = 5.6214. Each n = 26 verification takes 210 to 300 s.
 
-**A wrong core constant was caught before it entered a result.** My first cluster run used rho = 500/1001, read from the summary "core of side 1000/1001". My verifier does not accept that value at 5.565: for an axis-parallel square against the top wall the only reachable marks are two neighbours of the top row at distance 0.999, against a core side of 0.999001, a margin of 5e-7 that disappears under a small tilt. The statement that a3 verified concerns cores at net angles and gives a half-side of (B/2)(1 + 1/S) = 0.4999995 in the frame of the square. I discarded that run (940 classes, about 6 CPU-hours) and reran everything with rho = 0.499995, which my verifier accepts.
+**A wrong core constant was caught before it entered a result.** My first Grid run used rho = 500/1001, read from the summary "core of side 1000/1001". My verifier does not accept that value at 5.565: for an axis-parallel square against the top wall the only reachable marks are two neighbours of the top row at distance 0.999, against a core side of 0.999001, a margin of 5e-7 that disappears under a small tilt. The statement that a3 verified concerns cores at net angles and gives a half-side of (B/2)(1 + 1/S) = 0.4999995 in the frame of the square. I discarded that run (940 classes, about 6 CPU-hours) and reran everything with rho = 0.499995, which my verifier accepts.
 
 **Calibration on n = 20 (de Winter, board 99/20).** I reproduce the counts: 22 marks, 231 choices of the two unassigned marks, 67 classes of sizes 1, 2 and 4 occurring 3, 14 and 50 times. All 67 classes are excluded with accepted certificates at 128 uniform bins: 59 without a split and 8 with splits into 24 terminal regions, 83 terminal regions in all. The published run has 60 classes without a split, 7 split into 15 branches, and 75 terminal regions. The engine took 274 s on one core of this PC and the exact checker 2,362 s; the published time is about two minutes on two cores. The one class that I split and the published kernel does not is a difference between kernels. My kernel removes the centres that overlap every remaining pose of a neighbour; the published kernel, as its text describes it, removes the centres that overlap a forced interior of the neighbour. With the forced-interior rule alone my engine closed none of the test classes at 128 bins, so the two kernels differ in strength and the split counts need not agree.
 
@@ -101,7 +101,7 @@ I attempted once to stop a hung process of mine with a command that would have s
 
 Recorded CPU time: 37.3 h (5.565), 45.7 h (5.58), 112.0 h (5.60: 72.9 + 38.5 + 0.6), 4.1 h (samples), 2.0 h (n = 18), about 6 h (discarded run), 20 h so far (top board), in total about 227 of the 1,300 CPU-hours allowed. The number of concurrent single-core jobs stayed within the limit in force at each moment (40 to 70).
 
-## Status (09:00 cluster clock)
+## Status (09:00 Grid clock)
 
 - Running: jobs 3324403 (array c1k, elements 1 to 10, started 07:02) and 3324431 (array c1n, elements 11 to 30, started 08:28): all 13,755 classes of the master set on the top board 28107/5000 at levels 0 and 1, 30 slots, records `out/mL0_*.jsonl` on the cluster. At 30 s per class the elements of c1k should end near 11:00 and those of c1n near 12:20, with about 94 CPU-hours still to spend. The classes left open form the set R of Section 8 of `SPEC.md`.
 - Not started: R on the boards 5.61 and 5.62 with the master set at deeper levels. The board 5.60 no longer needs it.

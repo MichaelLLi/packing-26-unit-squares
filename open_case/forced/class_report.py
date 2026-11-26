@@ -117,7 +117,7 @@ def main():
             return False
         last = [ln for ln in open(cp).read().splitlines() if ln.startswith(('ACCEPT', 'REJECT'))]
         return bool(last) and ' '.join(last[-1].split())[:600] == ' '.join(e1.split())[:600]
-    # header facts of the certificate files, by SHA-256 of the file (cluster files and files of local runs)
+    # header facts of the certificate files, by SHA-256 of the file (Grid files and files of local runs)
     headers = {}
     for hp in (os.path.join(HERE, 'grid_fheaders.json'), os.path.join(HERE, 'local_fheaders.json')):
         if os.path.exists(hp):

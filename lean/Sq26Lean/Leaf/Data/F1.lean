@@ -311,4 +311,4 @@ import Sq26Lean.Leaf.Data.F1.c8_15_16_17_family_ext_n6_sel2_2
 import Sq26Lean.Leaf.Data.F1.c8_15_16_17_family_ext_n6_sel3_1
 import Sq26Lean.Leaf.Data.F1.c8_15_16_17_family_ext_n6_sel3_2
 
-/-! Kernel checks of 2591 containment leaves in 312 statement trees (leaf-domain files of f1_endgame/chk). -/
+/-! Kernel checks of 2591 containment leaves in 312 statement trees (leaf-domain files of D:/square_packing/sq26/f1_endgame/chk). -/

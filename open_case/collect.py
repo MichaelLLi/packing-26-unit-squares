@@ -1,6 +1,6 @@
 """collect.py -- status of the sub-problems of the open sub-domain of class (10,12,13,19) (agent h1).
 
-Reads the records nodes/*.jsonl and grid_nodes/*.jsonl (copies of <cluster work folder>/h1/nodes on the cluster) written by
+Reads the records nodes/*.jsonl and grid_nodes/*.jsonl (copies of ~/sq26/h1/nodes on the Grid) written by
 h1_certify.py, keeps the last record of every tag, and prints one line per piece.  With --json FILE the table is
 also written as JSON.
 """
@@ -46,7 +46,7 @@ def load():
             recs[t]['e1check2'] = e['e1check2']
             recs[t]['e1check2_time'] = e['e1check2_time']
             recs[t]['e1_cert_sha256'] = e['cert_sha256']
-    # single-bin runs of agent f1 (cluster array f1x, engine only, no certificate): copies in grid_hard4/
+    # single-bin runs of agent f1 (Grid array f1x, engine only, no certificate): copies in grid_hard4/
     g = None
     for f in sorted(glob.glob(os.path.join(HERE, 'grid_hard4', 'x02_a0_bin*.jsonl'))):
         for ln in open(f):

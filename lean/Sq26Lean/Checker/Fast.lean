@@ -1,6 +1,6 @@
 import SqCheck.Fast
 import Sq26Lean.Checker.Inner
-import Sq26Lean.Checker.cluster
+import Sq26Lean.Checker.Grid
 import Sq26Lean.Checker.State
 import Sq26Lean.Checker.Header
 
@@ -1022,16 +1022,16 @@ theorem fast_checkReason (env : FEnv) (hE : FEnvOK env) (st : FState) (hS : FSta
     intro b hb
     have hbK : b < env.ctx.geo.K := List.mem_range.1 hb
     have haS : a < env.ctx.geo.inner.size := by rw [hE.size]; exact ha
-    have <INSTITUTION> : b < env.ctx.geo.inner.size := by rw [hE.size]; exact hbK
+    have hbS : b < env.ctx.geo.inner.size := by rw [hE.size]; exact hbK
     have hIa : env.ctx.geo.inner[a]? = some env.ctx.geo.inner[a] := Array.getElem?_eq_getElem haS
-    have hIb : env.ctx.geo.inner[b]? = some env.ctx.geo.inner[b] := Array.getElem?_eq_getElem <INSTITUTION>
+    have hIb : env.ctx.geo.inner[b]? = some env.ctx.geo.inner[b] := Array.getElem?_eq_getElem hbS
     have hga : env.ctx.geo.inner.getD a default = env.ctx.geo.inner[a] := by
       simp [Array.getD_eq_getD_getElem?, hIa]
     have hgb : env.ctx.geo.inner.getD b default = env.ctx.geo.inner[b] := by
       simp [Array.getD_eq_getD_getElem?, hIb]
     have hrow := fast_getPoly st j b
     unfold getPoly at hrow
-    rw [pairTab_get _ a b haS <INSTITUTION>, hga, hgb, hrow]
+    rw [pairTab_get _ a b haS hbS, hga, hgb, hrow]
     have hpb := List.all_eq_true.1 hpart b hb
     rw [hga] at hown
     rcases fast_getD_cases st j emptyTile with ⟨_, e⟩ | ⟨t, ht, e⟩

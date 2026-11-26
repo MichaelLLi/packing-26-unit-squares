@@ -11,7 +11,7 @@ header of the checked file; for f1 rows they are the lines of the header that e1
 With --copy-chk the complete leaf-domain files of f2 and h1 are copied to e1_checker\\chk_e1 (never over a different file).
 """
 import csv, glob, hashlib, json, os, re, shutil, sys, collections
-ROOT = r'<local path>'
+ROOT = r'D:\square_packing\sq26'
 E2 = os.path.join(ROOT, 'e2_recheck'); E1 = os.path.join(ROOT, 'e1_checker'); G = os.path.join(E2, 'grid')
 
 
@@ -78,7 +78,7 @@ for src, pat in (('f1', os.path.join(E1, 'out', 'f1_*.jsonl')), ('f1', os.path.j
                          engine_result=r.get('engine_result'), note='' if r.get('verdict') in ('ACCEPT', 'REJECT') else str(r.get('verdict'))))
 # ---- h1 (my run on the stored files)
 def h1_records():
-    # my records of h1's stored files: those on the cluster, and those that h1 keeps only on this PC (forced\certs)
+    # my records of h1's stored files: those on the Grid, and those that h1 keeps only on this PC (forced\certs)
     for pat in (os.path.join(G, 'e2', 'h1', 'out', '*.jsonl'), os.path.join(E2, 'local', 'h1', 'out', '*.jsonl')):
         for f, r in jl(pat):
             yield f, r

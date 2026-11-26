@@ -6,7 +6,7 @@ The question is whether every packing of the 15 core squares that is close to th
 
 The answer is yes. Theorem 1 of LEMMA.md proves L ≥ U + [(sec φ − 1) + a |tan φ|]/√2 ≥ U for every configuration of the core that satisfies at most nine strict inequalities per corner on the relative positions of at most three squares, and one scalar condition per corner. The proof is a chain of twelve inequalities, one for each of twelve lines, written out by hand. Theorem 2, verified by exact interval arithmetic, shows that these hypotheses hold whenever every core centre coordinate is within ρ = 0.035 and every core angle within δ = 0.035 rad of a point of the slide family, over the whole range of slides seen in the optimal packings; around the catalogue position alone the values are ρ = δ = 0.036. Inside the region the side equals U only on the ten-parameter slide family.
 
-The stress test found no configuration with side below U inside the region. Outside the region the statement for the 15 squares alone is false: in boxes centred at the catalogue position the smallest half-width at which I found a side below U is 0.100, with none found at 0.096 or below, and I verified one such configuration in exact rational arithmetic. No cluster compute was used.
+The stress test found no configuration with side below U inside the region. Outside the region the statement for the 15 squares alone is false: in boxes centred at the catalogue position the smallest half-width at which I found a side below U is 0.100, with none found at 0.096 or below, and I verified one such configuration in exact rational arithmetic. No Grid compute was used.
 
 ## Setup
 

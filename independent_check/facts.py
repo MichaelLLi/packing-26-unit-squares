@@ -16,7 +16,7 @@ for idx, lst in recs.items():
 src = collections.Counter()
 for idx, lst in recs.items():
     s = set(x for x, _ in lst); src['both' if len(s) == 2 else list(s)[0]] += 1
-print('classes', len(recs), 'leaves', leaves, 'by source', dict(src), 'classes with a local and a cluster record', both, 'identical verdict and step counts', agree)
+print('classes', len(recs), 'leaves', leaves, 'by source', dict(src), 'classes with a local and a Grid record', both, 'identical verdict and step counts', agree)
 c1 = {}
 for f in glob.glob('../coordinator/grid_out_0700/s565_*.jsonl'):
     for ln in open(f):

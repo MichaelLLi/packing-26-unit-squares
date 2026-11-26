@@ -24,9 +24,9 @@ import d1_geom as G
 
 U = G.U_FLOAT
 SQ2 = G.SQ2
-A1 = r'a1_local'
-A2 = r'a2_search'
-CERT = r'b2_core_lemma\region_certificate.json'
+A1 = r'D:\square_packing\sq26\a1_local'
+A2 = r'D:\square_packing\sq26\a2_search'
+CERT = r'D:\square_packing\sq26\b2_core_lemma\region_certificate.json'
 
 ROLES = G.CORE                                    # role = core index of a1_local
 C0 = np.array([G.cat_float(i) for i in ROLES])

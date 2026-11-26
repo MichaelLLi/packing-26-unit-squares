@@ -3,7 +3,7 @@ with the certified lower bounds printed in the author's verify_lemma_log.txt.
 A contradiction would be an author's lower bound above my UB (value at an explicit point),
 for the classes that measure the same quantity."""
 import json, re, sys
-LOG = r'b2_core_lemma\verify_lemma_log.txt'
+LOG = r'D:\square_packing\sq26\b2_core_lemma\verify_lemma_log.txt'
 mode = sys.argv[1] if len(sys.argv) > 1 else 'author'
 mine = json.load(open('verify_arb_summary_%s.json' % mode))
 auth = {}

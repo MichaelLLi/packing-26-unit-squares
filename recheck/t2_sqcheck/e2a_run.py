@@ -20,13 +20,13 @@ CPU-hours.  An error inside the guard is printed and ignored, so the guard canno
 """
 import os, sys, json, time, hashlib, subprocess, tempfile, shutil, resource, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
-E1 = os.path.expanduser('<cluster work folder>/e1')
+E1 = os.path.expanduser('~/sq26/e1')
 sys.path.insert(0, os.path.join(E1, 'gen'))
 import sqlib
 from fractions import Fraction as Fr
 
 E1CHECK = os.path.join(E1, 'e1check')
-LEAN = os.path.expanduser('<cluster work folder>/leancheck/.lake/build/bin')
+LEAN = os.path.expanduser('~/sq26/leancheck/.lake/build/bin')
 BINS = {'plain': os.path.join(LEAN, 'sqcheck'), 'pool': os.path.join(LEAN, 'sqcheck_pool')}
 KEEP = os.path.join(HERE, 'keep')
 

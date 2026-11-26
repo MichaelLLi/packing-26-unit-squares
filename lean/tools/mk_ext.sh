@@ -6,16 +6,16 @@
 #   bash /d/square_packing/lean_final/tools/mk_ext.sh Final/S26.lean
 # The .olean goes to tfacts/<same path>.olean; a class module TreeClass/... goes to
 # $TREEFACTS/TreeClass/, next to the tree facts.  LEAN_PATH, in this order: the exclusion facts of
-# agent L3 (<local path>, top-level folder Classes_master), the tree facts of agent L5
-# ($TREEFACTS, default <local path>, top-level folders TreeFacts and TreeClass),
+# agent L3 (D:/square_packing/l0_facts, top-level folder Classes_master), the tree facts of agent L5
+# ($TREEFACTS, default D:/square_packing/l5_facts, top-level folders TreeFacts and TreeClass),
 # tfacts/ (L0Index, Final), the Lake build of this project, Mathlib and its packages.  Lean takes a
 # module from the first entry that has the top-level folder of its name, so these folders must not
 # share top-level names.  Takes no Lake lock.
 cd /d/square_packing/lean_final || exit 1
-R=<local path>
+R=D:/square_packing/lean_final
 P=$R/.lake/packages
-TF=${TREEFACTS:-<local path>
-export LEAN_PATH="<local path>;$TF;$R/tfacts;$R/.lake/build/lib/lean;$P/Cli/.lake/build/lib/lean;$P/batteries/.lake/build/lib/lean;$P/Qq/.lake/build/lib/lean;$P/aesop/.lake/build/lib/lean;$P/proofwidgets/.lake/build/lib/lean;$P/importGraph/.lake/build/lib/lean;$P/LeanSearchClient/.lake/build/lib/lean;$P/plausible/.lake/build/lib/lean;$P/mathlib/.lake/build/lib/lean"
+TF=${TREEFACTS:-D:/square_packing/l5_facts}
+export LEAN_PATH="D:/square_packing/l0_facts;$TF;$R/tfacts;$R/.lake/build/lib/lean;$P/Cli/.lake/build/lib/lean;$P/batteries/.lake/build/lib/lean;$P/Qq/.lake/build/lib/lean;$P/aesop/.lake/build/lib/lean;$P/proofwidgets/.lake/build/lib/lean;$P/importGraph/.lake/build/lib/lean;$P/LeanSearchClient/.lake/build/lib/lean;$P/plausible/.lake/build/lib/lean;$P/mathlib/.lake/build/lib/lean"
 case "$1" in
   TreeClass/*) out="$TF/${1%.lean}.olean" ;;   # a class module goes next to the tree facts it imports
   *) out="tfacts/${1%.lean}.olean" ;;

@@ -3,7 +3,7 @@
 Usage: python3 e2c5_run.py MANIFEST.csv OUT.jsonl --part I/N [--only nosplit|split] [--keep DIR]
 MANIFEST.csv is the recheck manifest of agent c5 (one row per class: engine binary, grid file, engine options,
 expected SHA-256).  For each row of my part: write the engine input from MY board configuration
-(<cluster work folder>/e1/cfg/cfg_n26master_56214_10000.json) and the row, run the engine named in the row (a generator; only its
+(~/sq26/e1/cfg/cfg_n26master_56214_10000.json) and the row, run the engine named in the row (a generator; only its
 output file is used), join the proof tree to the exact header, compare the SHA-256 with the expected one, and run
 e1check with my configuration and the class U.  One record per class is appended to OUT.jsonl.  Rows are taken in
 decreasing order of the recorded number of cuts.  The certificate is deleted after the check unless the verdict is
@@ -11,9 +11,9 @@ not ACCEPT or the hash differs (then it is copied to --keep).
 """
 import csv, hashlib, json, os, shutil, subprocess, sys, tempfile, time, resource
 from fractions import Fraction as Fr
-CHECK = os.path.expanduser('<cluster work folder>/e1/e1check')
-CFGJ = os.path.expanduser('<cluster work folder>/e1/cfg/cfg_n26master_56214_10000.json')
-CFGT = os.path.expanduser('<cluster work folder>/e1/cfg/n26master_56214_10000.txt')
+CHECK = os.path.expanduser('~/sq26/e1/e1check')
+CFGJ = os.path.expanduser('~/sq26/e1/cfg/cfg_n26master_56214_10000.json')
+CFGT = os.path.expanduser('~/sq26/e1/cfg/n26master_56214_10000.txt')
 NL = chr(10)
 CRLF = bytes([13, 10])
 LF = bytes([10])

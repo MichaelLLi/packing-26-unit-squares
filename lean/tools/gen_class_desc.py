@@ -21,10 +21,10 @@ when there is one (the engine wrote byte-identical files for several statements)
 """
 import sys, os, json, hashlib
 
-H1 = 'h1_open_piece/forced/classes_h1.json'
-CERTS = 'h1_open_piece/forced/certs'
-F1SPEC = 'f1_endgame/specs/c7_10_13_17_family_ext_n6.json'
-F1KEEP = 'e1_checker/work/f1keep'
+H1 = 'D:/square_packing/sq26/h1_open_piece/forced/classes_h1.json'
+CERTS = 'D:/square_packing/sq26/h1_open_piece/forced/certs'
+F1SPEC = 'D:/square_packing/sq26/f1_endgame/specs/c7_10_13_17_family_ext_n6.json'
+F1KEEP = 'D:/square_packing/sq26/e1_checker/work/f1keep'
 SQUARES = [0, 1, 3, 4, 6, 7, 9, 10, 12, 14, 15, 16, 18, 22, 24]
 PERM = [0, 2, 4, 6, 1, 3, 5, 7, 8, 11, 9, 12, 13, 14, 10]
 MU = (1, 10000)

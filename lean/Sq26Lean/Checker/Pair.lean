@@ -346,7 +346,7 @@ theorem pair_helly {FA FB : List Facet} {VA VB : List Pt} (d : ℝ × ℝ)
     (hApos : ∀ f ∈ FA, 0 < f.h) (hAv : ∀ f ∈ FA, ∀ v ∈ VA, pairDot f v.toR ≤ (f.h : ℝ))
     (hBpos : ∀ f ∈ FB, 0 < f.h) (hBv : ∀ f ∈ FB, ∀ v ∈ VB, pairDot f v.toR ≤ (f.h : ℝ))
     (hAs : ∀ f ∈ FA, ∃ w ∈ VB, pairDot f d < (f.h : ℝ) + pairDot f w.toR)
-    (<INSTITUTION> : ∀ f ∈ FB, ∃ v ∈ VA, pairDot f d < (f.h : ℝ) + pairDot f v.toR) :
+    (hBs : ∀ f ∈ FB, ∃ v ∈ VA, pairDot f d < (f.h : ℝ) + pairDot f v.toR) :
     ∃ y : ℝ × ℝ, (∀ f ∈ FA, pairDot f y < (f.h : ℝ)) ∧
       (∀ f ∈ FB, pairDot f (d - y) < (f.h : ℝ)) := by
   classical
@@ -409,7 +409,7 @@ theorem pair_helly {FA FB : List Facet} {VA VB : List Pt} (d : ℝ × ℝ)
             pairDot (FB.get j) (d - y) < ((FB.get j).h : ℝ)) := by
         by_cases hex : ∃ j0 : Fin FB.length, Sum.inr j0 ∈ I
         · obtain ⟨j0, hj0⟩ := hex
-          obtain ⟨v, hv, hs⟩ := <INSTITUTION> (FB.get j0) (List.get_mem _ _)
+          obtain ⟨v, hv, hs⟩ := hBs (FB.get j0) (List.get_mem _ _)
           obtain ⟨y, hy1, hy2⟩ := pair_one_side d hApos hAv (FB.get j0) hv hs
           refine ⟨y, hy1, fun j hj => ?_⟩
           rw [huniq j j0 hj hj0]; exact hy2
@@ -442,14 +442,14 @@ theorem pair_rule {ua ub : ℤ × ℤ} {ra rb : ℤ} {ua' ub' : ℤ × ℤ} {ra'
       pairDot f (cj - ci) < (f.h : ℝ) + pairDot f w.toR := fun f hf =>
     pair_supp_facet hB.vert_pos hB.verts_ne hPb hX hchk
       (List.mem_append.mpr (Or.inl (List.mem_map.mpr ⟨f, hf, rfl⟩))) hci hcj
-  have <INSTITUTION> : ∀ f ∈ Ib.facets, ∃ v ∈ Ia.verts,
+  have hBs : ∀ f ∈ Ib.facets, ∃ v ∈ Ia.verts,
       pairDot f (cj - ci) < (f.h : ℝ) + pairDot f v.toR := fun f hf =>
     pair_supp_facet hA.vert_pos hA.verts_ne hPb hX hchk
       (List.mem_append.mpr (Or.inr (List.mem_map.mpr ⟨f, hf, rfl⟩))) hci hcj
   obtain ⟨y, hyA, hyB⟩ := pair_helly (cj - ci) hA.facet_pos
     (fun f hf v hv => pairDot_vert_le (hA.vert_pos v hv) (hA.vert_facet f hf v hv))
     hB.facet_pos
-    (fun f hf v hv => pairDot_vert_le (hB.vert_pos v hv) (hB.vert_facet f hf v hv)) hAs <INSTITUTION>
+    (fun f hf v hv => pairDot_vert_le (hB.vert_pos v hv) (hB.vert_facet f hf v hv)) hAs hBs
   refine ⟨ci + y, fun f hf => ?_, fun f hf => ?_⟩
   · have h := hyA f hf
     simp only [pairDot] at h

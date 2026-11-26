@@ -14,8 +14,8 @@ runs e1check2 --leaf, e1check2 and e1check on each.  Expected verdicts of a soun
       (a tree checker does not verify H leaves; the file shows that H is accepted only with --leaf)
 """
 import os, subprocess, sys
-S = r'<local path>'
-E = r'e1_checker'
+S = r'D:\square_packing\lean_L3b\work\tests\splitset'
+E = r'D:\square_packing\sq26\e1_checker'
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'restricted')
 os.makedirs(OUT, exist_ok=True)
 CFG = os.path.join(E, 'cfg', 'n26rows_1113_200.txt')

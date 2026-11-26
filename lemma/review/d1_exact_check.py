@@ -146,7 +146,7 @@ def main():
     mode = sys.argv[1]
     out = []
     if mode == 'author':
-        with open(r'b2_core_lemma\counterexamples.json') as fh:
+        with open(r'D:\square_packing\sq26\b2_core_lemma\counterexamples.json') as fh:
             data = json.load(fh)
         for it in data['items']:
             sq = {int(i): (Fr(v['x']), Fr(v['y']), Fr(v['cos']), Fr(v['sin'])) for i, v in it['squares'].items()}

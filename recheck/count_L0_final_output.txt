@@ -1,9 +1,9 @@
-# output of count_L0_final.py, run by the refresh at 2026-11-26 16:10 Eastern Standard Time (exit code 0)
+# output of count_L0_final.py, run by the refresh at 2026-11-26 16:19 Eastern Standard Time (exit code 0)
 sets of four marks: 27405  orbits under the half turn: 13755
 rows: 13755  distinct classes: 13755  rows not written as the first of their orbit: 0
 duplicates: 0  orbits missing from the table: 0  rows that are not an orbit: 0
 groups: {'excluded': 13704, 'trees': 51}
 sets covered: 27405 of 27405
-classes in l0_facts/not_in_ex.txt: 51  equal to e2's tree classes: False  only in e2: [(5, 8, 11, 17), (5, 8, 16, 17), (5, 8, 17, 22), (5, 11, 14, 17), (5, 11, 17, 19)]  only in L3's list: [(-13725, 14, 15, 16), (-13717, 15, 16, 17), (-13715, 13, 15, 18), (-13713, 14, 15, 18), (-13703, 15, 16, 18)]
+classes without an exclusion fact on the Lean side: 51  equal to the tree classes of the table: True  only in the table: []  only in the Lean list: []
 tree classes include the last two: True True
 rows whose group lacks its evidence column: 0

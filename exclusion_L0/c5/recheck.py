@@ -1,10 +1,10 @@
-"""recheck.py (runs on the cluster) -- re-check of one certificate with e1's independent exact checker e1check (agent c5).
+"""recheck.py (runs on the Grid) -- re-check of one certificate with e1's independent exact checker e1check (agent c5).
 
 Usage: python3 recheck.py MANIFEST.csv LINE OUT.jsonl
 The certificate of line LINE (1-based, header not counted) of the manifest is regenerated from the manifest alone
 (engine binary, grid file, engine input), its SHA-256 is compared with the expected one, and e1check is run on it.
 One JSON line is appended to OUT.jsonl.  A certificate that e1check does not accept, or whose hash differs, is kept
-in <cluster work folder>/c5/rejects/."""
+in ~/sq26/c5/rejects/."""
 import sys, os, csv, json, subprocess, hashlib, tempfile, time, shutil
 from fractions import Fraction as Fr
 HERE = os.path.dirname(os.path.abspath(__file__))

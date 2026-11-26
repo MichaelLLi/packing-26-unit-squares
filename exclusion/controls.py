@@ -14,7 +14,7 @@ import sys, json, math, os
 from sqlib import *
 import coverage
 
-A1 = r'a1_local'
+A1 = r'D:\square_packing\sq26\a1_local'
 
 
 def own_norm(c, th, m):

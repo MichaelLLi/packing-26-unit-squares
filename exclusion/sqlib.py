@@ -218,7 +218,7 @@ def angle_grid_adaptive(kfine=128, band_deg=10.0, coarse_factor=4, Q=4096):
     return [(p, Q) for p in ps]
 
 
-def marks_n26_master(L, path=r'c2_marks\sets\R30master_L5.637.json'):
+def marks_n26_master(L, path=r'D:\square_packing\sq26\c2_marks\sets\R30master_L5.637.json'):
     """30 marks of agent c2 (row set valid up to L = 5.637), shifted by (L - 5.637)/2 in both coordinates."""
     import json as _json
     here = os.path.join(HERE, 'R30master_L5.637.json')

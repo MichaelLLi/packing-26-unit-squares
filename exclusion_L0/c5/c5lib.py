@@ -1,6 +1,6 @@
 """c5lib.py -- helpers of agent c5: angle grids with bands, class lookup, one engine run with optional exact check.
 
-cluster specifications (first entry is the kind):
+Grid specifications (first entry is the kind):
   ['uniform', K]                     c1's uniform grid with denominator 4096 (K up to about 800)
   ['uniformq', K, Q]                 the same with denominator Q
   ['adaptive', kfine, band, coarse]  c1's adaptive grid

@@ -1,6 +1,6 @@
 # Classes left open by c1's cheap levels on the board L0: results (agent c4)
 
-Agent c4, 26 November 2026, version of 12:50 (cluster clock). Every number below was measured on the cluster or on this PC. A class is called closed only when an exact checker accepted its certificate. U = (7 + 3√2)/2 = 5.62132034 is the best known side and is not assumed optimal.
+Agent c4, 26 November 2026, version of 12:50 (Grid clock). Every number below was measured on the cluster or on this PC. A class is called closed only when an exact checker accepted its certificate. U = (7 + 3√2)/2 = 5.62132034 is the best known side and is not assumed optimal.
 
 ## Question and answer
 
@@ -18,7 +18,7 @@ R is not final. At 12:39, c1's arrays were still running and had written 13,125 
 
 **Classes not run.** I did not run 99 classes handed to the lemma argument. These are the 39 census classes, the three named classes, and every class whose smallest side in g1's `class_table.csv` is below 5.63. I also skipped the 157 further classes that c5's `class_list.csv` marks as forced family or competitor below 5.66, and any class that already had an accepted record of c5.
 
-**Pipeline.** I used c1's `prove.py`, which runs the engine, then `checker_fast`, and records ACCEPT with the SHA-256 of the certificate. I ran it in four cluster arrays (b1 to b3 and a control) inside a job group capped at 10, 22 and then 30 concurrent tasks. At 12:05 I added a second check to the cluster copy of `prove.py`: a certificate with a split must also be accepted by e1's checker `e1check` (SHA-256 21d46240...; configuration `e1cfg_n26master_56214_10000.txt`, SHA-256 97a9f39c...). No production task started after that change. Records are in `runs/` here and in `<cluster work folder>/c4/out` on the cluster.
+**Pipeline.** I used c1's `prove.py`, which runs the engine, then `checker_fast`, and records ACCEPT with the SHA-256 of the certificate. I ran it in four Grid arrays (b1 to b3 and a control) inside a job group capped at 10, 22 and then 30 concurrent tasks. At 12:05 I added a second check to the cluster copy of `prove.py`: a certificate with a split must also be accepted by e1's checker `e1check` (SHA-256 21d46240...; configuration `e1cfg_n26master_56214_10000.txt`, SHA-256 97a9f39c...). No production task started after that change. Records are in `runs/` here and in `<cluster work folder>/c4/out` on the cluster.
 
 **Positive controls.** Two classes of the side-U census (indices 11632 and 11682) came out UNDECIDED at both levels on this PC, as they must, because they contain real packings. Five classes of R (indices 206, 332, 557, 683 and 986) were all excluded at level a on this PC, and `checker_fast` accepted each certificate.
 

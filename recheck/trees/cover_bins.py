@@ -25,7 +25,7 @@ containment leaves of each certificate for that pattern and statement.
 """
 import csv, itertools, json, os, re, collections
 from fractions import Fraction as Fr
-E2 = r'e2_recheck'
+E2 = r'D:\square_packing\sq26\e2_recheck'
 rows = [r for r in csv.DictReader(open(os.path.join(E2, 'trees_e1check2.csv'))) if r['e1check2'] == 'ACCEPT']
 # test switches (not used in production): COVER_FORCE_T=1 uses mode t wherever every header is read; COVER_DROP=a.chk,b.chk
 # leaves certificates out; COVER_TEST=suffix writes the outputs under another name
@@ -42,7 +42,7 @@ for r in rows:
     bycls[r['cls']].append(r)
 STM = [(str(k), str(g)) for k in range(4) for g in (1, 2)]
 virtual = collections.defaultdict(list)
-cs = r'e1_checker\logs\cover_split_10_12_13_19_certified.json'
+cs = r'D:\square_packing\sq26\e1_checker\logs\cover_split_10_12_13_19_certified.json'
 if os.path.exists(cs):
     d = json.load(open(cs))
     f1pat = next((r['pattern'] for r in rows if r['cls'] == '(10,12,13,19)' and r['source'] == 'f1'), '')

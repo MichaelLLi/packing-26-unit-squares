@@ -5,7 +5,7 @@ Statement of the containment-leaf checker (agent L5).
 
 This file restates the main theorems of the leaf checker.  It compiles in a project that contains
 `Sq26Lean/LeafInterface.lean` (agent L2) and the six files of the folder
-`<local path>`: `Interval.lean`, `Trig.lean`, `Box.lean`, `Dom.lean`,
+`D:\square_packing\lean_L5\Sq26Lean\Leaf\`: `Interval.lean`, `Trig.lean`, `Box.lean`, `Dom.lean`,
 `Check.lean`, `Runs.lean`.  Copy that folder to `Sq26Lean/Leaf/` and `import Sq26Lean.Leaf.Runs`.
 None of these files contains `sorry` or `native_decide`; every theorem depends on `propext`,
 `Classical.choice`, `Quot.sound` only.

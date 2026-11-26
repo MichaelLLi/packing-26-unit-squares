@@ -1,7 +1,7 @@
 """d1_make_tables.py -- markdown tables for RESULTS.md from the JSON outputs."""
 import json, re
 a = json.load(open('verify_arb_summary_author.json'))
-LOG = r'b2_core_lemma\verify_lemma_log.txt'
+LOG = r'D:\square_packing\sq26\b2_core_lemma\verify_lemma_log.txt'
 auth = {}; cur = None
 for line in open(LOG, encoding='utf-8'):
     m = re.match(r'instance (\S+):', line)

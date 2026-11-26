@@ -1,10 +1,10 @@
-"""mk_c4_manifest.py (runs on the cluster) -- manifest of c4's accepted certificates that contain a split, for the re-check with
-e1check (agent c5, at the coordinator's request).  Reads <cluster work folder>/c4/out/*.jsonl and <cluster work folder>/c4/cfg_c4_L0.json (read only) and
+"""mk_c4_manifest.py (runs on the Grid) -- manifest of c4's accepted certificates that contain a split, for the re-check with
+e1check (agent c5, at the coordinator's request).  Reads ~/sq26/c4/out/*.jsonl and ~/sq26/c4/cfg_c4_L0.json (read only) and
 writes recheck/c4_manifest.csv in the format of recheck_manifest.csv.  c4 uses c1's prove.py: the level of a record is the
 index into the levels of the configuration; engine input defaults are those of prove.py (MINDEPTH 5e-4, WTHETA 0.6,
 MAXSWEEPS 400, PAIRMODE 1, no probing)."""
 import json, glob, os, csv, re, math
-HOME = os.path.expanduser('<cluster work folder>')
+HOME = os.path.expanduser('~/sq26')
 cfg = json.load(open(HOME + '/c4/cfg_c4_L0.json'))
 levels = cfg['levels']
 rows = []; seen = set(); nosplit = 0

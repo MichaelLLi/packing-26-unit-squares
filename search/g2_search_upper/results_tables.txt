@@ -5,9 +5,9 @@ plain chains | 17 | 4.67553009 | 1000 | 378 | 37.800% | 34.847% to 40.847% | 0 |
 plain chains | 18 | 4.82287566 | 500 | 483 | 96.600% | 94.623% to 97.867% | 1 | 0 | 4.8284271: 14 | 2.80%
 plain chains | 19 | 4.88561808 | 500 | 269 | 53.800% | 49.418% to 58.124% | 0 | 0 | (record is regular) | 
 plain chains | 27 | 5.70710678 | 100 | 36 | 36.000% | 27.271% to 45.765% | 9 | 0 | (record is regular) | 
-plain chains, earlier cluster run | 28 | 5.82444462 | 9500 | 14 | 0.147% | 0.088% to 0.247% | 65 | 0 | 5.8284271: 1013 | 10.66%
-plain chains, earlier cluster run, after the longer polish of 65 chains | 28 | 5.82444462 | 9500 | 33 | 0.347% | 0.247% to 0.487% | 46 | 0 | 5.8284271: 1013 | 10.66%
-plain chains, earlier cluster run | 29 | 5.93383346 | 8500 | 18 | 0.212% | 0.134% to 0.335% | 0 | 0 | n/a | 
+plain chains, earlier Grid run | 28 | 5.82444462 | 9500 | 14 | 0.147% | 0.088% to 0.247% | 65 | 0 | 5.8284271: 1013 | 10.66%
+plain chains, earlier Grid run, after the longer polish of 65 chains | 28 | 5.82444462 | 9500 | 33 | 0.347% | 0.247% to 0.487% | 46 | 0 | 5.8284271: 1013 | 10.66%
+plain chains, earlier Grid run | 29 | 5.93383346 | 8500 | 18 | 0.212% | 0.134% to 0.335% | 0 | 0 | n/a | 
 plain chains | 37 | 6.59861961 | 250 | 21 | 8.400% | 5.560% to 12.500% | 0 | 0 | 6.6213203: 0 | 0.00%
 plain chains | 39 | 6.81072208 | 750 | 6 | 0.800% | 0.367% to 1.734% | 0 | 0 | n/a | 
 plain chains | 41 | 6.92669309 | 250 | 0 | 0.000% | 0.000% to 1.513% | 0 | 0 | n/a | 
@@ -364,7 +364,7 @@ midline mirror, 4 on the axis, 2 at 45, side U - 0.02 | 60 | 0 | 3.0268e-04 | 4.
 midline mirror, 4 on the axis, 3 at 45, side U - 0.02 | 60 | 0 | 3.0268e-04 | 3.0269e-04
 total chains 6340, zero-energy chains 0
 
-=== earlier cluster run of the plain engine (finished batches) ===
+=== earlier Grid run of the plain engine (finished batches) ===
 chains N = 35000; converged inside the window: 22681; at U: 19083 (54.5%); converged below U - 1e-9: 0; polished but not converged: 483
 distinct sides inside the window: 53; seen once: 24; seen twice: 8
 Good-Turing estimate of the chance that one more chain ends at an unseen side inside the window: 6.86e-04

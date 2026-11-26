@@ -1,16 +1,16 @@
-"""Regenerate f2's PROVED trees on this PC and check them with e1check2 (agent e2), while the cluster queue is full.
+"""Regenerate f2's PROVED trees on this PC and check them with e1check2 (agent e2), while the Grid queue is full.
 
 Usage: python trees\\local_f2.py WORKERS [--all]
-The task list comes from f2's records fetched from the cluster (grid\\f2\\nodes\\cert\\*.jsonl, verdict PROVED): spec and
+The task list comes from f2's records fetched from the Grid (grid\\f2\\nodes\\cert\\*.jsonl, verdict PROVED): spec and
 statement (sel).  Each task calls e1's gen_f1.py (generator: f2's engine and header function; checker: e1check2 --leaf)
-exactly as on the cluster.  Records: local\\f2\\out_f1\\<name>.jsonl, leaf-domain files: local\\f2\\chk_e1.
+exactly as on the Grid.  Records: local\\f2\\out_f1\\<name>.jsonl, leaf-domain files: local\\f2\\chk_e1.
 Without --all only the seven classes that the coordinator named are run; they are first in any case.
 """
 import glob, json, os, shutil, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
-ROOT = r'<local path>'
+ROOT = r'D:\square_packing\sq26'
 E2 = os.path.join(ROOT, 'e2_recheck'); F2 = os.path.join(ROOT, 'f2_trees'); GEN = os.path.join(ROOT, 'e1_checker', 'gen_f1.py')
-PY = r'python'
+PY = r'D:\square_packing\venv\Scripts\python.exe'
 OUT = os.path.join(E2, 'local', 'f2', 'out_f1'); CHK = os.path.join(E2, 'local', 'f2', 'chk_e1'); LOG = os.path.join(E2, 'local', 'f2', 'logs')
 for d in (OUT, CHK, LOG):
     os.makedirs(d, exist_ok=True)

@@ -1,7 +1,7 @@
 import Sq26Lean.Checker.Inner
 import Sq26Lean.Checker.Pair
 import Sq26Lean.Checker.Local
-import Sq26Lean.Checker.cluster
+import Sq26Lean.Checker.Grid
 import Sq26Lean.Checker.State
 import Sq26Lean.Checker.Header
 

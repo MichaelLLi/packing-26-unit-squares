@@ -5,7 +5,7 @@ Framework definitions for the case split (agent L2).
 
 Copy this file to `Sq26Lean/Framework.lean` and `import Sq26Lean.Framework`.
 It contains definitions only: no proofs, no `sorry`.  The theorems about these objects are in
-`Sq26Lean/Framework/*.lean` of agent L2 (folder `<local path>`); their statements are
+`Sq26Lean/Framework/*.lean` of agent L2 (folder `D:\square_packing\lean_L2`); their statements are
 listed in the comment at the end of this file.
 
 Conventions.
@@ -152,7 +152,7 @@ def LemmaClosed {ι R : Type*} (H : (R → Pt) → (R → ℝ) → Prop) (L0 : �
         H c₁ θ₁
 
 /-
-Statements proved by agent L2 about these objects (see `<local path>`
+Statements proved by agent L2 about these objects (see `D:\square_packing\lean_L2\STATUS.md`
 for what compiles):
 
   theorem packs_mono {n} {L L'} (h : L ≤ L') : Packs n L → Packs n L'

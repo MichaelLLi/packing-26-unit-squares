@@ -151,8 +151,10 @@ SCRUB = [
     (re.compile(r'\(C:\\Strawberry\\c\\bin\\g\+\+\)'), '(the g++ of Strawberry Perl for Windows)'),
     (re.compile(r'\b[A-Za-z]:[\\/][^\s`\'"),;]*'), '<local path>'),
     (re.compile(r'\bthe Grid\b'), 'the cluster'),
-    (re.compile(r'\bGrid\b'), 'cluster'),
 ]
+# A rule that replaced every word "Grid" was removed on 26 November: it also hit the angle grid and the Lean
+# module name Sq26Lean.Checker.Grid.
+_GENERIC_PRIVATE = [r for r in SCRUB if r[1] in ('<HOME>', '<SSH_KEY>') or '/export/ho[m]e/' in r[0].pattern]
 # Personal, institutional and host names are not written in this published file. They are read, one regular
 # expression per line in the form PATTERN<TAB>REPLACEMENT, from scripts/scrub_terms.local.txt, which .gitignore
 # keeps out of the repository. Keep that file next to this script when refreshing.
@@ -162,14 +164,23 @@ if os.path.exists(_local):
     for _ln in open(_local, encoding='utf-8'):
         if _ln.strip() and not _ln.startswith('#'):
             _pat, _rep = _ln.rstrip('\n').split('\t')
-            _terms.append((re.compile(_pat, re.I), _rep))
+            # An acronym is matched with its exact case: matched without regard to case, a three-letter
+            # acronym also hits identifiers of the same letters in source code.
+            _terms.append((re.compile(_pat, 0 if _rep == '<INSTITUTION>' else re.I), _rep))
     SCRUB[:0] = _terms
 else:
+    _terms = []
     print('warning: scripts/scrub_terms.local.txt not found; personal names are not scrubbed')
 
+# Source code is copied without cosmetic changes: the compiled Lean facts record the hashes of the checker
+# sources, and a changed comment changes a hash. Only the rules that remove private strings apply to it
+# (personal and host names, home folders, key names); local project paths without a user name stay.
+CODE_EXT = {'.lean', '.cpp', '.h', '.hpp', '.c', '.py', '.sh', '.ps1', '.toml'}
+SCRUB_CODE = _terms + _GENERIC_PRIVATE
 
-def scrub_text(s):
-    for pat, rep in SCRUB:
+
+def scrub_text(s, rules=None):
+    for pat, rep in (SCRUB if rules is None else rules):
         s = pat.sub(rep, s)
     return s
 
@@ -177,8 +188,9 @@ def scrub_text(s):
 def write_text(src, out):
     data = open(src, 'rb').read().decode('utf-8', errors='surrogateescape')
     data = data.replace('\r\n', '\n')
+    rules = SCRUB_CODE if os.path.splitext(src)[1].lower() in CODE_EXT else SCRUB
     with open(out, 'wb') as g:
-        g.write(scrub_text(data).encode('utf-8', errors='surrogateescape'))
+        g.write(scrub_text(data, rules).encode('utf-8', errors='surrogateescape'))
 
 
 def copy_one(f, out, skipped):

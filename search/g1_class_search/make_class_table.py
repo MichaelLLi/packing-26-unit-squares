@@ -1,7 +1,7 @@
 """Regenerate class_table.csv, the folder best/ and final_library.pkl from everything that has finished (agent g1).
 
 Run from this folder:   python make_class_table.py
-It merges the per-class libraries copied from the cluster (grid/*.pkl) with all runs (grid/runs/*.res + .cfg and
+It merges the per-class libraries copied from the Grid (grid/*.pkl) with all runs (grid/runs/*.res + .cfg and
 runs/*.res + .cfg), counts the starts per class from the run files, computes the family deviation of the
 classes of small side (family.py, which calls reviewer d1's census routine) and writes
   class_table.csv   one row per class of the master mark set (13,755 rows)

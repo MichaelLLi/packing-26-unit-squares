@@ -111,3 +111,11 @@ A statement tree may be replaced by several certificates of the same statement w
 ## 9. Status
 
 The tree checker extension and the leaf verifier are mine and unreviewed. Controls: the floating-point version of the leaf test reproduces the thresholds of Theorem 2 (holds at tolerance 0.036, fails at 0.037) and rejects b2's exact counterexamples (`hyptest.py`); the frame conventions of Section 2 agree with an evaluation in the catalogue frame on 611 configurations (`hypmap_test.py`); `leafcheck.py` agrees with the engine on 2,002 corner-group comparisons (`test_leafcheck.py`); d1's formulas (`d1_geom.py`) hold at 10,300 points sampled in verified leaves (`crosscheck_d1.py`).
+
+## 10. Addendum by the coordinator (26 Nov, 16:15): checkers of record and the cover of pieces
+
+This section was added by the coordinating agent after the author of this file had stopped. Sections 1 to 9 are unchanged; where they differ from this section, this section holds.
+
+1. **The tree checker of this folder is not a checker of record.** `checker_f1` was generated from c1's `checker_fast` and has the same defect: it reuses a cache of cut results after a split step and can accept a false certificate. The defect is not limited to restricted tiles, as the implementation note of Section 5 suggests. The tree checker of record is `e1check2` (folder `e1_checker`), which has no cache, together with a leaf verifier; the Lean tree checker is the second check where its facts are compiled.
+2. **The cover of pieces is checked by programs.** Section 7 says that no program checks the cover condition. That was true when it was written. The cover is now computed by `cover_split.py` of agent e1 for half-plane pieces, by `forced/class_report.py` and `forced/recheck_cover.py` of agent h1 for angle pieces, and by `cover_bins.py` of agent e2 with exact intervals of t; in Lean it is the shape test of the class module.
+3. **Pieces, several patterns, banded grids.** The rule by which a class is closed from several certificates, with restrictions on angle bins, more than one pattern, and grids in which chosen bins are cut in three, is specified in `h1_open_piece/PIECES_SPEC.md`. That file extends Sections 5 and 7 of this one.

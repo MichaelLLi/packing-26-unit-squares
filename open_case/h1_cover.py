@@ -231,7 +231,7 @@ def main():
                class_unassigned=f1['class_unassigned'], K=f1['K'], constraints=f1['constraints'], pieces=pieces, replaced=replaced,
                h1_subpieces={t: {k: v for k, v in s.items() if k != 'restr'} | dict(restrictions=s['restr']) for t, s in sorted(subs.items())},
                h1_bins={str(a): status[a] for a in status})
-    # verdicts of f1's own pieces and direct trees, read from f1's records on the cluster (grid_f1_certhard/verdicts.json; not rerun by me)
+    # verdicts of f1's own pieces and direct trees, read from f1's records on the Grid (grid_f1_certhard/verdicts.json; not rerun by me)
     vf = os.path.join(HERE, 'grid_f1_certhard', 'verdicts.json')
     f1v = json.load(open(vf)) if os.path.exists(vf) else {}
     f1sum = {}
@@ -244,7 +244,7 @@ def main():
             f1sum[tree] = dict(final_pieces_of_f1=len(fin), with_PROVED_record=sum(1 for p in fin if p.get('f1_record_verdict') == 'PROVED'),
                                without=[p['piece'] for p in fin if p.get('f1_record_verdict') != 'PROVED'])
         doc['f1_direct_trees'] = {k: dict(verdict=v[0], sel=v[1], nodes=v[2]) for k, v in f1v.items() if k.startswith('direct_')}
-        doc['f1_records_read'] = 'verdicts of f1 (checker_f1 and leafcheck) read from <cluster work folder>/f1/nodes/certhard on the cluster at 11:21 on 26 November (grid_f1_certhard/verdicts.json)'
+        doc['f1_records_read'] = 'verdicts of f1 (checker_f1 and leafcheck) read from ~/sq26/f1/nodes/certhard on the Grid at 11:21 on 26 November (grid_f1_certhard/verdicts.json)'
     # verdicts of e1check2 on f1's pieces, regenerated and checked by agent e1 (records in e1_checker/grid_out/e1_f1/out_f1; not rerun by me)
     import glob
     e1v = {}

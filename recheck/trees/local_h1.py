@@ -1,16 +1,16 @@
 """Check the certificates of agent h1 that are stored on this PC (h1_open_piece\forced\certs) with e1check2 (agent e2).
 
 Usage: python trees\local_h1.py WORKERS [name_filter]
-A local file whose SHA-256 equals that of a file I already checked on the cluster is skipped (same bytes).  The others
+A local file whose SHA-256 equals that of a file I already checked on the Grid is skipped (same bytes).  The others
 are checked with trees\chk_stored.py (e1check2.exe --leaf, e1's Windows build of the same source); records go to
 local\h1\out, leaf-domain files to local\h1\chk_e1.  The header facts of every local file (bins, hash of the GRID
-lines, t-interval of every RBINS range) are written to local\h1\headers.json in the format of the cluster extraction.
+lines, t-interval of every RBINS range) are written to local\h1\headers.json in the format of the Grid extraction.
 """
 import glob, hashlib, json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
-E = r'e2_recheck'
-SRC = r'h1_open_piece\forced\certs'
-PY = r'python'
+E = r'D:\square_packing\sq26\e2_recheck'
+SRC = r'D:\square_packing\sq26\h1_open_piece\forced\certs'
+PY = r'D:\square_packing\venv\Scripts\python.exe'
 OUT = os.path.join(E, 'local', 'h1', 'out'); CHK = os.path.join(E, 'local', 'h1', 'chk_e1')
 os.makedirs(OUT, exist_ok=True); os.makedirs(CHK, exist_ok=True)
 flt = sys.argv[2] if len(sys.argv) > 2 else ''
@@ -57,7 +57,7 @@ for f in files:
         todo.append(f)
 json.dump(hdr, open(os.path.join(E, 'local', 'h1', 'headers.json'), 'w'))
 json.dump(dict(same_bytes_as_a_grid_file=same, checked_here=[os.path.basename(f) for f in todo]), open(os.path.join(E, 'local', 'h1', 'local_files.json'), 'w'), indent=1)
-print('local files', len(files), '| same bytes as a file checked on the cluster', len(same), '| to check here', len(todo), [os.path.basename(f) for f in todo], flush=True)
+print('local files', len(files), '| same bytes as a file checked on the Grid', len(same), '| to check here', len(todo), [os.path.basename(f) for f in todo], flush=True)
 lst = os.path.join(E, 'local', 'h1', 'list.txt')
 open(lst, 'w').write('\n'.join(todo) + '\n')
 

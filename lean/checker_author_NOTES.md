@@ -19,7 +19,7 @@ This does not affect the 8 samples: they contain no split, and `checker_fast.exe
 **2.2 `checker_fast.exe` and `checker.py` differ on three kinds of header or leaf.** These are small and none concerns the samples.
 
 - Seed rule: `checker.py` and `SPEC.md` Section 4 require `rho + 2^-22 <= 1/2`; `checker_fast.exe` requires the strict inequality. The file `t05_rho_edge` (RHO = 1/2 - 2^-22, empty wall boxes, one leaf) is accepted by `checker.py` and rejected by `checker_fast.exe`.
-- cluster denominators: `checker_fast.exe` requires positive denominators; `checker.py` accepts `-p -q` for `p q` (file `t07`).
+- Grid denominators: `checker_fast.exe` requires positive denominators; `checker.py` accepts `-p -q` for `p q` (file `t07`).
 - Leaf index: `checker.py` accepts `E -1` as the leaf of the last tile; `checker_fast.exe` rejects it (file `t02`).
 
 **2.3 `SPEC.md` Section 9 item 5 and the two existing checkers.** The SPEC says that a checker should verify the central symmetry of the inner shapes. Neither `checker.py` nor `checker_fast.cpp` contains this test. The property holds by construction, so no verdict changes; `sqcheck` verifies it.

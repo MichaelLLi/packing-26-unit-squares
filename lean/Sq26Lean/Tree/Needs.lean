@@ -30,10 +30,10 @@ The six fields:
 The definitions `Pt.toR`, `hullR`, `InBin` are those of `Sq26Lean/Checker/Defs.lean` (agent L1),
 copied unchanged.
 
-To use this file: copy `<local path>` (no Mathlib; it defines
+To use this file: copy `D:\square_packing\lean_L5\SqCheck\Tree.lean` (no Mathlib; it defines
 `TStep`, `runT`, `keepBin`, `restrictBins`, `halfRow`, `applyHalf`) to `SqCheck/Tree.lean` and
 this file to `Sq26Lean/Tree/Needs.lean`.  The theorem that consumes `TreeNeeds` is
-`Sq26.Tree.treeCheck_sound` in `<local path>`; it is proved
+`Sq26.Tree.treeCheck_sound` in `D:\square_packing\lean_L5\Sq26Lean\Tree\Sound.lean`; it is proved
 (no `sorry`; axioms propext, Classical.choice, Quot.sound).  If a field is inconvenient in this
 form, write the form you can prove into `lean_shared\RulesNeeded.lean` and I adapt: the tree
 induction uses the fields only through `Inv`.

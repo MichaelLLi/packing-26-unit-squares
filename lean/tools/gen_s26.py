@@ -2,7 +2,7 @@
 
 Usage:  python tools/gen_s26.py [--complete] [--open "a b c d" ...] [--no-count]
         [--treeclass-dir DIR]   folder with the compiled class modules C_a_b_c_d.olean (default
-                                <local path>, next to the tree facts)
+                                D:/square_packing/l5_facts/TreeClass, next to the tree facts)
         [--out NAME]            write Final/NAME.lean instead of Final/S26.lean (for tests)
 
 The 13,755 classes of the board of side 28107/5000 fall into five lists (Sq26Lean/Class2/Assemble.lean):
@@ -11,12 +11,12 @@ The 13,755 classes of the board of side 28107/5000 fall into five lists (Sq26Lea
                                tools/sync_l0_index.sh (module L0Index.L0ex)
   exclusion facts remaining    Sq26.exRemaining ..., the classes of orbitReps in none of the other lists
   tree classes with a fact     the classes of the tree list whose class module is compiled
-                               (<local path>; the source is
+                               (D:/square_packing/l5_facts/TreeClass/C_a_b_c_d.olean; the source is
                                written by tools/gen_class_facts.py)
   tree classes remaining       the other classes of the tree list
   open classes                 given by --open (default: 5 13 14 22 and 7 15 16 19)
 
-The tree list is <local path> (agent L3: the classes without an exclusion
+The tree list is D:/square_packing/l0_facts/not_in_ex.txt (agent L3: the classes without an exclusion
 fact task) without the open classes.  Final/S26.lean states
 
   theorem packs_26_iff (hex) (htree) (hopen) : forall L, Packs 26 L <-> U <= L
@@ -31,7 +31,7 @@ of the lists, evaluated in the kernel.  Compile with  bash tools/mk_ext.sh Final
 import os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NOT_IN_EX = '<local path>'
+NOT_IN_EX = 'D:/square_packing/l0_facts/not_in_ex.txt'
 
 
 def quad(q):
@@ -42,7 +42,7 @@ def main():
     args = sys.argv[1:]
     complete = '--complete' in args
     count = '--no-count' not in args
-    tcdir = '<local path>'
+    tcdir = 'D:/square_packing/l5_facts/TreeClass'
     outname = 'S26'
     opens = []
     i = 0

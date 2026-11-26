@@ -33,7 +33,7 @@ claims:
       - {name: e1check, source: independent_check/e1check.cpp, arithmetic: "exact integers (GMP)"}
     second_checker:
       - {name: checker_fast, counts_for: "13,736 certificates without a split"}
-      - {name: sqcheck (Lean), counts_for: "6 of the 19 certificates with a split at 14:37 (recheck/RESULTS.md, finding 2)"}
+      - {name: sqcheck (Lean), counts_for: "6 of the 19 certificates with a split at 16:02 on 26 November (recheck/RESULTS.md); 13 rest on e1check alone at that time"}
     records: [records/first_checker_s558.zip, records/independent_checker_s558.zip]
     replay: "scripts/reproduce_board.sh s558 --threads 8"
     replay_cost_cpu_hours: {first_pipeline: 45.6, independent_pipeline_records: 29.7, source: "record zips, as above"}
@@ -50,7 +50,7 @@ claims:
       - {name: e1check, source: independent_check/e1check.cpp, arithmetic: "exact integers (GMP)"}
     second_checker:
       - {name: checker_fast, counts_for: "12,898 certificates without a split"}
-      - {name: sqcheck (Lean), counts_for: "141 of the 857 certificates with a split at 14:37; 716 rest on e1check alone at that time"}
+      - {name: sqcheck (Lean), counts_for: "417 of the 857 certificates with a split at 16:02 on 26 November (recheck/RESULTS.md); 440 rest on e1check alone at that time"}
     records: [records/first_checker_s560.zip, records/independent_checker_s560.zip]
     replay: "scripts/reproduce_board.sh s560 --threads 8"
     replay_cost_cpu_hours: {first_pipeline: 111.8, independent_pipeline_records: 69.6, source: "record zips, as above"}

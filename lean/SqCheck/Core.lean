@@ -239,7 +239,7 @@ def mkInners (U : Array (Int × Int)) (R : Array Int) : Nat → Nat → Except S
       | .error e => .error e
       | .ok is => .ok (i :: is)
 
-/-- cluster checks of `checker.py` and construction of all inner shapes. -/
+/-- Grid checks of `checker.py` and construction of all inner shapes. -/
 def mkGeo (grid : List (Int × Int)) : Except String Geo :=
   if grid.length < 2 then .error "grid"
   else if !(grid.all fun g => g.2 != 0) then .error "grid denominator"

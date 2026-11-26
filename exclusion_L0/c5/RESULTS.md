@@ -10,9 +10,9 @@ All work of agent c5 is in `c5_competitors` and on the cluster in `<cluster work
 
 The slack of a class is its smallest known side minus L0. Two grids close what uniform grids of 270 to 808 bins leave open, and both have accepted certificates.
 
-**cluster 1, fixed bands (`b3`).** Bins of 1/9 degree on [0, 3], [40, 50] and [87, 90] degrees, 1/3 degree on [3, 8], [35, 40], [50, 55] and [82, 87], 2/3 degree elsewhere; 284 bins; `c5lib.make_grid(["bands", 65536, ...])`, the full specification is in `ladder_GL.json`. It needs no trial run and suits a family arrangement, whose squares sit near 0 and 45 degrees. It closes classes that keep nearly every angle bin of every tile at 270 uniform bins: seven with one node (26 to 44 seconds for the engine, 360 to 442 seconds for the checker) and ten with trees of 3 to 9 nodes. A similar grid with 316 bins (`b1`) closes the tightest class of the list, slack 0.0033, with one node (38 and 460 seconds). The grid does not cover a square at another angle, such as the inner square of h1's piece at 31 to 36 degrees; for that, add a band of 1/9 degree at those angles, or use grid 2.
+**Grid 1, fixed bands (`b3`).** Bins of 1/9 degree on [0, 3], [40, 50] and [87, 90] degrees, 1/3 degree on [3, 8], [35, 40], [50, 55] and [82, 87], 2/3 degree elsewhere; 284 bins; `c5lib.make_grid(["bands", 65536, ...])`, the full specification is in `ladder_GL.json`. It needs no trial run and suits a family arrangement, whose squares sit near 0 and 45 degrees. It closes classes that keep nearly every angle bin of every tile at 270 uniform bins: seven with one node (26 to 44 seconds for the engine, 360 to 442 seconds for the checker) and ten with trees of 3 to 9 nodes. A similar grid with 316 bins (`b1`) closes the tightest class of the list, slack 0.0033, with one node (38 and 460 seconds). The grid does not cover a square at another angle, such as the inner square of h1's piece at 31 to 36 degrees; for that, add a band of 1/9 degree at those angles, or use grid 2.
 
-**cluster 2, refined on the stuck node.** It closes located classes at slacks from 0.0033 to 0.0091 with 342 to 480 bins.
+**Grid 2, refined on the stuck node.** It closes located classes at slacks from 0.0033 to 0.0091 with 342 to 480 bins.
 
 1. Run one node at 270 uniform bins (or on `b3`) with `engine_c5v1` or later (c1's `engine_v2` plus diagnostic output: the `LIVE` lines give, per tile, the runs of live angle bins of the stuck root node, the `CLIVE` lines of `engine_c5v3` those of the smallest stuck node of a tree).
 2. Call a tile located when its live bins cover at most 15 degrees in total. Cut into three equal parts every bin that is live for a located tile, and the bin on each side of such a run. Leave all other bins as they are. This is `c5lib.refine_grid(grid, live, factor=3, located_deg=15, pad=1)`; the result is an explicit list of breakpoints with denominator 2^20 that contains the old breakpoints.
@@ -53,7 +53,7 @@ The answer has four parts. First, almost none of them holds a different arrangem
 
 **Far classes.** R is the set of classes that c1's cheap levels (55 and 128 bins, one node) leave open on L0. c4 runs R from the front of its batches; from 11:25 I ran the classes of R in no batch of c4, the tail of c4's pending lists, and every class that c1's sweep left open afterwards, with the ladder `ladder_GLF.json`: `u128` with up to 60 nodes (first level from 11:43), `u270` with one node, `u270` with up to 150 nodes, `b3` with up to 150 nodes, `b3` with up to 600 nodes and probing. `L0_status.csv` has one line per class of R.
 
-**Compute.** 20 single-core cluster slots from 10:00, 35 from 11:04, 45 from 11:25; two local threads for small tests.
+**Compute.** 20 single-core Grid slots from 10:00, 35 from 11:04, 45 from 11:25; two local threads for small tests.
 
 ## Findings
 

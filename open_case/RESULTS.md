@@ -113,7 +113,7 @@ The search is a local method started from 1,386 points; by itself it does not pr
 
 The explanation in A5 is not tested directly. The comparisons of C1 and C2 are single runs on one or two sub-pieces.
 
-I exceeded my limit of 10 running cluster tasks once, by one task for about 30 seconds at 10:11, when two arrays started tasks at the same time; I killed the extra task.
+I exceeded my limit of 10 running Grid tasks once, by one task for about 30 seconds at 10:11, when two arrays started tasks at the same time; I killed the extra task.
 
 ## Next steps
 
@@ -122,7 +122,7 @@ I exceeded my limit of 10 running cluster tasks once, by one task for about 30 s
 
 ## Files
 
-`RESULTS.md`, `tables.md`; pictures `pics/fig1` to `fig5` (SVG; PNG previews `_prev_*.png`); `cover_10_12_13_19_h1.json`, `h1_cover.py`; `certs_final/x3_092_107.cert` (the certificate of C3); `h1_clsearch.cpp`, `search/` (inputs, results, `summary.json`, `best_in_piece.json`), `search_summary.py`; `engine_h1.cpp`, `h1_certify.py` (driver: engine, `e1check2`, `checker_f1`), `mk_spec_refined.py`, `mk_spec_bands.py`, `specs/` (grids); `collect.py`, `final_numbers.py`; `grid_nodes/all.jsonl` (records of the cluster runs), `nodes/` (records of local runs), `grid_hard4/` (copies of f1's single-bin records), `controls/` (altered certificates, verdicts, control on x3); `tree_stats.py`, `draw.py`, `make_pics.py`; cluster scripts `job.sh`, `jobq.sh`, `slots2.sh`, `poll.sh`. All certificates and proof trees are kept on the cluster in `<cluster work folder>/h1/certs`, with the SHA-256 of each certificate in its record.
+`RESULTS.md`, `tables.md`; pictures `pics/fig1` to `fig5` (SVG; PNG previews `_prev_*.png`); `cover_10_12_13_19_h1.json`, `h1_cover.py`; `certs_final/x3_092_107.cert` (the certificate of C3); `h1_clsearch.cpp`, `search/` (inputs, results, `summary.json`, `best_in_piece.json`), `search_summary.py`; `engine_h1.cpp`, `h1_certify.py` (driver: engine, `e1check2`, `checker_f1`), `mk_spec_refined.py`, `mk_spec_bands.py`, `specs/` (grids); `collect.py`, `final_numbers.py`; `grid_nodes/all.jsonl` (records of the cluster runs), `nodes/` (records of local runs), `grid_hard4/` (copies of f1's single-bin records), `controls/` (altered certificates, verdicts, control on x3); `tree_stats.py`, `draw.py`, `make_pics.py`; Grid scripts `job.sh`, `jobq.sh`, `slots2.sh`, `poll.sh`. All certificates and proof trees are kept on the cluster in `<cluster work folder>/h1/certs`, with the SHA-256 of each certificate in its record.
 
 
 # Part 2. The classes at U + 2.504e-4 whose lemma trees did not close
@@ -222,7 +222,7 @@ The patterns of a class are those that the minimiser reached from 449 to 486 sta
 
 ## Files of Part 2
 
-`forced/classes_h1.md` (status: classes, pieces, one row per certificate) and `forced/classes_h1.json`; `forced/class_report.py`, `forced/collect_forced.py`, `forced/verify_e1.py`, `forced/cycle.sh`, `forced/final_numbers_p2.py`; `h1_tree.py` (driver of one tree: engine, `e1check2`, leaf verification); `forced/hyp_eval.py`, `forced/hyp_class.py`, `forced/hyp_at_best.json`, `forced/cross_eval.json`; `forced/find_patterns.py`, `forced/patterns_<class>.json`, `forced/mk_forced_spec.py`, `forced/mk_banded.py`, `forced/specs/` (problem files and `info_<class>.json`); records `forced/grid_fnodes.jsonl` (cluster) and `forced/local_nodes.jsonl` (this PC); node states written by `e1check2` in `forced/chk/`; leaf verdicts `forced/e1_leaf_verdicts.json`; certificate headers `forced/grid_fheaders.json` and `forced/local_fheaders.json`; queue files `queue_forced*.txt`; window searches `run_p2_*.sh`, `search/p2_7_15_16_19_*`, `search_p2_summary.py`, `search/p2_summary.json`; `collect_once.sh` and `wait_close.sh`. The certificates of the cluster runs are in `<cluster work folder>/h1/certs` on the cluster, with the SHA-256 of each in its record; those of the runs on this PC are in `forced/certs`.
+`forced/classes_h1.md` (status: classes, pieces, one row per certificate) and `forced/classes_h1.json`; `forced/class_report.py`, `forced/collect_forced.py`, `forced/verify_e1.py`, `forced/cycle.sh`, `forced/final_numbers_p2.py`; `h1_tree.py` (driver of one tree: engine, `e1check2`, leaf verification); `forced/hyp_eval.py`, `forced/hyp_class.py`, `forced/hyp_at_best.json`, `forced/cross_eval.json`; `forced/find_patterns.py`, `forced/patterns_<class>.json`, `forced/mk_forced_spec.py`, `forced/mk_banded.py`, `forced/specs/` (problem files and `info_<class>.json`); records `forced/grid_fnodes.jsonl` (Grid) and `forced/local_nodes.jsonl` (this PC); node states written by `e1check2` in `forced/chk/`; leaf verdicts `forced/e1_leaf_verdicts.json`; certificate headers `forced/grid_fheaders.json` and `forced/local_fheaders.json`; queue files `queue_forced*.txt`; window searches `run_p2_*.sh`, `search/p2_7_15_16_19_*`, `search_p2_summary.py`, `search/p2_summary.json`; `collect_once.sh` and `wait_close.sh`. The certificates of the cluster runs are in `<cluster work folder>/h1/certs` on the cluster, with the SHA-256 of each in its record; those of the runs on this PC are in `forced/certs`.
 
 ## Status of the classes of Part 2
 

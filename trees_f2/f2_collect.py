@@ -1,5 +1,5 @@
-"""f2_collect.py -- tables of f2: exact-check verdicts per class (f1's cluster records), the fourth split of class
-(10,12,13,19), and the eight trees of the new classes (local and cluster records).  Writes f2_tables.md and f2_summary.json."""
+"""f2_collect.py -- tables of f2: exact-check verdicts per class (f1's Grid records), the fourth split of class
+(10,12,13,19), and the eight trees of the new classes (local and Grid records).  Writes f2_tables.md and f2_summary.json."""
 import csv
 import glob
 import json

@@ -4,7 +4,7 @@ Results are in `RESULTS.md`. This file lists the files and says how to refresh t
 
 ## Which certificates count
 
-c1's `checker_fast` can accept a false certificate after a split (found by the coordinator at 12:24 on 26 November). In every file of this folder a class counts as closed only if its certificate has no split and `checker_fast` accepted it, or e1's exact checker `e1check` accepted it. From 12:27 `e1check` is the checker of record in `c5lib.run_one` (cluster copy `<cluster work folder>/c5/e1check`, SHA-256 21d4624089371a91edb54c89f8279b6d6c4fd703be336e4d7f7916afeb5402ee, configuration `<cluster work folder>/c5/e1cfg_n26master_56214_10000.txt`). The split certificates of before were regenerated and re-checked with `e1check` (`recheck.py`, records `runs/rc_*.jsonl`).
+c1's `checker_fast` can accept a false certificate after a split (found by the coordinator at 12:24 on 26 November). In every file of this folder a class counts as closed only if its certificate has no split and `checker_fast` accepted it, or e1's exact checker `e1check` accepted it. From 12:27 `e1check` is the checker of record in `c5lib.run_one` (Grid copy `<cluster work folder>/c5/e1check`, SHA-256 21d4624089371a91edb54c89f8279b6d6c4fd703be336e4d7f7916afeb5402ee, configuration `<cluster work folder>/c5/e1cfg_n26master_56214_10000.txt`). The split certificates of before were regenerated and re-checked with `e1check` (`recheck.py`, records `runs/rc_*.jsonl`).
 
 ## Refresh
 
@@ -40,7 +40,7 @@ Run in this folder, with `python` as `python`:
 - `corrupt_check.py` (copied from c3), `regen_hash.py`: checker control with corrupted certificates; regeneration of certificates on this PC and comparison of the SHA-256.
 - `survseed.py`: seeds for g1's class-constrained minimiser from surviving nodes.
 - Ladders: `ladder_GL.json` (general ladder of the production), `ladder_GLF.json` (far classes), `ladder_QL2.json` (competitor classes), `ladder_LOWP.json`, `ladder_LOWP2.json`, `ladder_LOWL.json`, `ladder_LOWW.json` (classes at U + 2.504e-4), `ladder_slack.json` (raised-board experiment).
-- cluster scripts: `c5job.sh`, `c5lad.sh`, `c5corrupt.sh`, `c5board.sh`, `rcjob.sh` (job scripts); `tasks*.txt` (one class and ladder per array task); `sync_remote.sh`, `rstatus_remote.py`, `memscan.py`, `mkfar.py`, `farmore.sh`, `farloop.sh`, `farloop2.sh`, `skipcheck.py`, `balance3.py` (run on the cluster in `<cluster work folder>/c5`); `sync.sh`, `fetch_rstatus.sh`, `submit_when.sh`, `poll.sh` (run here).
+- Grid scripts: `c5job.sh`, `c5lad.sh`, `c5corrupt.sh`, `c5board.sh`, `rcjob.sh` (job scripts); `tasks*.txt` (one class and ladder per array task); `sync_remote.sh`, `rstatus_remote.py`, `memscan.py`, `mkfar.py`, `farmore.sh`, `farloop.sh`, `farloop2.sh`, `skipcheck.py`, `balance3.py` (run on the cluster in `<cluster work folder>/c5`); `sync.sh`, `fetch_rstatus.sh`, `submit_when.sh`, `poll.sh` (run here).
 
 ## Far classes after the handback
 

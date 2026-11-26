@@ -1,6 +1,6 @@
 """Print the figures of RESULTS.md from the tables of agent e2 (run after refresh.sh).  Usage: python final_numbers.py"""
 import collections, csv, glob, json, os, re
-E = r'e2_recheck'
+E = r'D:\square_packing\sq26\e2_recheck'
 s = json.load(open(os.path.join(E, 'trees_summary.json')))
 print('== trees (e1check2)')
 for k in ('f1', 'f2', 'h1'):
@@ -10,7 +10,7 @@ print('leaf files:', {k: (v if not isinstance(v, list) else (len(v), v[:5])) for
 rows = list(csv.DictReader(open(os.path.join(E, 'trees_e1check2.csv'))))
 print('rows', len(rows), 'distinct files', len(set(r['cert_sha256'] for r in rows)), 'classes', len(set(r['cls'] for r in rows)))
 print('rows with a note:', [(r['chk'], r['note'].strip()) for r in rows if r['note'].strip()])
-print('chk_e1 files:', len(os.listdir(r'e1_checker\chk_e1')))
+print('chk_e1 files:', len(os.listdir(r'D:\square_packing\sq26\e1_checker\chk_e1')))
 print('== cover (cover_bins.py)')
 cb = list(csv.DictReader(open(os.path.join(E, 'cover_bins.csv'))))
 print(collections.Counter(r['status'] for r in cb))
@@ -47,8 +47,8 @@ print('== c5: records', len(c5), 'classes', len(ids), collections.Counter((r.get
 if c5:
     b = max(c5, key=lambda r: r.get('bytes', 0)); print('largest:', {k: b.get(k) for k in ('class_id', 'U', 'K', 'bytes', 'etime', 'ctime', 'max_rss_children_MB', 'verdict', 'sha_ok')})
     print('hours: engine', round(sum(r.get('etime', 0) for r in c5) / 3600, 1), 'e1check', round(sum(r.get('ctime', 0) for r in c5) / 3600, 1), '| largest memory MB', max(r.get('max_rss_children_MB', 0) for r in c5))
-    man = list(csv.DictReader(open(r'c5_competitors\recheck_manifest.csv')))
+    man = list(csv.DictReader(open(r'D:\square_packing\sq26\c5_competitors\recheck_manifest.csv')))
     print('manifest rows', len(man), 'not yet recorded', len([r for r in man if int(r['class_id']) not in ids]))
 st = os.path.join(E, 'grid', 'e2', 'state', 'state.txt')
 if os.path.exists(st):
-    print('== cluster state'); print(open(st).read()[:1800])
+    print('== Grid state'); print(open(st).read()[:1800])

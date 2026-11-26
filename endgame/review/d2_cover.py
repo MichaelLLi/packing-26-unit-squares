@@ -11,7 +11,7 @@ needed, so a positive answer is valid.)  The program also checks that the inside
 forms of every constraint are complementary closed sets, and it lists which final pieces have
 a PROVED record among f1's run records on this PC."""
 import json, os, glob, itertools, sys
-F1 = r'f1_endgame'
+F1 = r'D:\square_packing\sq26\f1_endgame'
 d = json.load(open(os.path.join(F1, 'cover_10_12_13_19.json')))
 K = d['K']
 cons = {int(k): v for k, v in d['constraints'].items()}

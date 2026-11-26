@@ -1,4 +1,4 @@
-"""Figures for board 28/5 from my records: leaves, sources (this PC / cluster), agreement of repeated checks."""
+"""Figures for board 28/5 from my records: leaves, sources (this PC / Grid), agreement of repeated checks."""
 import json, glob, collections, re, os
 
 def load(globs):

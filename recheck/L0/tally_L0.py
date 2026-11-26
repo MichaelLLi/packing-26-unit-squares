@@ -15,7 +15,7 @@ The producers' own lists are read only to say how many classes each producer hol
 """
 import csv, glob, json, os, sys, collections
 from fractions import Fraction as Fr
-ROOT = r'<local path>'
+ROOT = r'D:\square_packing\sq26'
 E1 = os.path.join(ROOT, 'e1_checker'); E2 = os.path.join(ROOT, 'e2_recheck'); G = os.path.join(E2, 'grid')
 sys.path.insert(0, E1)
 import cover
