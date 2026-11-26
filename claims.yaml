@@ -1,0 +1,83 @@
+# Claims of this repository in checkable form. Written for the release of 26 November 2026.
+# Counts that are still moving are not written here; they are in records/STATE_AT_REFRESH.json, which
+# scripts/refresh_from_workspace.py rewrites. Digests of the packed records are listed in that file under "sha256".
+# s(n) is the smallest side of a square that holds n unit squares with pairwise disjoint interiors.
+
+claims:
+  - id: lower-1113-200
+    statement: "s(26) >= 1113/200"
+    proved_form: "s(26) > 1113/200 (strict: no packing of 26 unit squares has side 1113/200 or less)"
+    scope: {n: 26, side: "1113/200", board_in_data: "data/boards.json#1113_200"}
+    status: complete
+    evidence:
+      cases: "13,755 of 13,755 cases have an exclusion certificate accepted by the independent checker with the recorded SHA-256; cover of the 27,405 sets complete"
+      sources: [recheck/RESULTS.md (finding 3), independent_check/RESULTS.md (Part 1), data/cases_1113_200.csv]
+    checkers_of_record:
+      - {name: e1check, source: independent_check/e1check.cpp, arithmetic: "exact integers (GMP), no floating point"}
+    second_checker:
+      - {name: checker_fast, source: exclusion/checker_fast.cpp, counts_for: "the 13,749 certificates without a split only (recheck/RESULTS.md, finding 3)"}
+    mark_property: "proved by independent_check/cp/ (independent verifier) and exclusion/coverage.py"
+    records: [records/first_checker_s565.zip, records/independent_checker_s565.zip]
+    replay: "scripts/reproduce_board.sh s565 --threads 8"
+    replay_cost_cpu_hours: {first_pipeline: 37.1, independent_pipeline_records: 28.0, source: "sum of engine and checker times in the two record zips; the independent records repeat some cases"}
+
+  - id: lower-279-50
+    statement: "s(26) >= 279/50"
+    proved_form: "s(26) > 279/50 (strict)"
+    scope: {n: 26, side: "279/50", board_in_data: "data/boards.json#279_50"}
+    status: complete
+    evidence:
+      cases: "13,755 of 13,755 accepted by the independent checker with the recorded SHA-256; cover complete"
+      sources: [recheck/RESULTS.md (finding 3), independent_check/RESULTS.md (Part 1), data/cases_279_50.csv]
+    checkers_of_record:
+      - {name: e1check, source: independent_check/e1check.cpp, arithmetic: "exact integers (GMP)"}
+    second_checker:
+      - {name: checker_fast, counts_for: "13,736 certificates without a split"}
+      - {name: sqcheck (Lean), counts_for: "6 of the 19 certificates with a split at 14:37 (recheck/RESULTS.md, finding 2)"}
+    records: [records/first_checker_s558.zip, records/independent_checker_s558.zip]
+    replay: "scripts/reproduce_board.sh s558 --threads 8"
+    replay_cost_cpu_hours: {first_pipeline: 45.6, independent_pipeline_records: 29.7, source: "record zips, as above"}
+
+  - id: lower-28-5
+    statement: "s(26) >= 28/5"
+    proved_form: "s(26) > 28/5 (strict)"
+    scope: {n: 26, side: "28/5", board_in_data: "data/boards.json#28_5"}
+    status: complete
+    evidence:
+      cases: "13,755 of 13,755 accepted by the independent checker with the recorded SHA-256; cover complete"
+      sources: [recheck/RESULTS.md (finding 3), independent_check/RESULTS.md (Part 1), data/cases_28_5.csv]
+    checkers_of_record:
+      - {name: e1check, source: independent_check/e1check.cpp, arithmetic: "exact integers (GMP)"}
+    second_checker:
+      - {name: checker_fast, counts_for: "12,898 certificates without a split"}
+      - {name: sqcheck (Lean), counts_for: "141 of the 857 certificates with a split at 14:37; 716 rest on e1check alone at that time"}
+    records: [records/first_checker_s560.zip, records/independent_checker_s560.zip]
+    replay: "scripts/reproduce_board.sh s560 --threads 8"
+    replay_cost_cpu_hours: {first_pipeline: 111.8, independent_pipeline_records: 69.6, source: "record zips, as above"}
+
+  - id: exact-value
+    statement: "s(26) = (7 + 3 sqrt(2))/2"
+    status: not complete
+    upper_half: "Friedman's packing of side (7 + 3 sqrt(2))/2; Lean theorem packs_26_U in lean/Sq26Lean/Known/Packs26.lean; exact coordinates in search/a1_local/"
+    lower_half: "every case on the board of side 28107/5000 is either excluded or shown to admit only packings of side at least (7 + 3 sqrt(2))/2; Lean theorems s26 and packs_26_iff in lean/Final/S26.lean, under three hypotheses"
+    missing:
+      - "case (7,15,16,19): one of its eight statements is unproved (docs/REPORT_2026-11-26.md; open_case/RESULTS.md)"
+      - "the independent re-check of the board of side 28107/5000 is unfinished (recheck/RESULTS.md; recheck/L0_tally.json at the time of the refresh)"
+      - "the Lean exclusion facts are incomplete and no Lean tree fact is compiled, so the hypotheses hex and htree of s26 are still needed (lean/LEAN_README.md, lean/STATUS_L1_trees.md, lean/FACTS_STATUS.md)"
+      - "the hypothesis hopen of s26 lists the cases (5,13,14,22) and (7,15,16,19) in lean/Final/S26.lean as copied; the report of 15:05 records (5,13,14,22) as closed outside Lean"
+    checkers_of_record:
+      - {name: e1check, for: exclusion certificates}
+      - {name: e1check2, source: independent_check/e1check2.cpp, for: "trees of the side argument, together with a leaf verifier"}
+      - {name: "leafcheck.py and d2_chk.py", for: "containment leaves (endgame/leafcheck.py, endgame/review/)"}
+      - {name: sqcheck and the Lean tree checker, for: "facts compiled in Lean (native_decide)"}
+    replay: "no single command yet; see docs/REPLAY.md"
+
+shared_facts:
+  marks_and_boards: data/boards.json
+  case_tables: "data/cases_<board>.csv"
+  recount: "python data/recount.py"
+  negative_control: "python tests/negative_control.py --sqcheck <built sqcheck binary>"
+  test_certificates: tests/certificates/TABLE.md
+  record_digests: records/STATE_AT_REFRESH.json
+  certificates_shipped: false
+  certificates_note: "certificates are regenerated deterministically by the engine and compared by SHA-256 (Unix line endings) with the records; shipping them would take about 50 GB per board (README of 26 November 09:46 and REVIEW_GUIDE.md; not measured for this release)"

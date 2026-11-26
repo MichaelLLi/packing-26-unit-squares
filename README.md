@@ -1,65 +1,59 @@
-# Lower bounds for packing 26 unit squares in a square
+# Packing 26 unit squares in the smallest square
 
-This repository contains computer-assisted proofs that 26 unit squares with disjoint interiors do not fit in a square of side 1113/200, 279/50 or 28/5, together with the programs, specifications, per-case records and audits behind them, and the parts of a determination of s(26) that are still in progress. Here s(26) is the smallest side of a square that contains 26 unit squares with disjoint interiors. The best known packing has side U = (7 + 3 sqrt 2)/2 = 5.62132 (Friedman, 1997); it is not assumed to be optimal anywhere in this repository. The previous verified lower bound recorded by the tracker of the Squares Project is 1111/200 = 5.555.
+A reviewer should start with [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md), which states what is claimed, what each claim rests on, where to attack first and what each check costs. A reader's account of the proof is [`docs/PROOF_OVERVIEW.md`](docs/PROOF_OVERVIEW.md).
+
+This repository contains computer-assisted proofs that 26 unit squares with disjoint interiors do not fit in a square of side 1113/200, 279/50 or 28/5, together with the programs, specifications, per-case records, reviews and Lean sources behind them, and the parts of a determination of s(26) that are still in progress. Here s(26) is the smallest side of a square that contains 26 unit squares with disjoint interiors. The best known packing has side U = (7 + 3 sqrt 2)/2 = 5.62132 (Friedman, 1997). The lower bound recorded by the tracker of the Squares Project is 1111/200 = 5.555.
 
 ## Claims and status
 
-Each lower bound is strict: the proof shows that no packing of 26 unit squares has side L or less, so s(26) > L.
+Each lower bound is strict: the proof shows that no packing of 26 unit squares has side L or less, so s(26) > L; the tracker records it as `s(26) >= L`. The claims in checkable form, with their checkers of record, records and what is missing, are in [`claims.yaml`](claims.yaml).
 
 | claim | side | status |
 |---|---|---|
-| s(26) > 1113/200 | 5.565 | every case accepted by two independently written exact checkers; cover complete under both |
-| s(26) > 279/50 | 5.58 | every case accepted by two independently written exact checkers; cover complete under both |
-| s(26) > 28/5 | 5.60 | every case accepted by the first checker; the independent checker reports completion at 09:40 on 26 November 2026, which the project coordinator had not yet confirmed at the time of the copy (see STATUS.md) |
-| s(26) = (7 + 3 sqrt 2)/2 | 5.62132 | in progress; not claimed |
+| s(26) > 1113/200 | 5.565 | complete: 13,755 of 13,755 cases accepted by the independent checker with the recorded hash; cover of the 27,405 sets complete |
+| s(26) > 279/50 | 5.58 | complete, as above |
+| s(26) > 28/5 | 5.60 | complete, as above |
+| s(26) = (7 + 3 sqrt 2)/2 | 5.62132 | not complete: case (7,15,16,19) is open; the independent re-check of the board of side 28107/5000 and the Lean facts are unfinished |
 
-The determination of s(26) is in progress and has the following open parts. On the board of side 28107/5000 the exclusion of the cases far from the known packing is running. Of the 39 cases that contain a packing of side U, 38 close in floating point by trees whose leaves verify the hypotheses of the core lemma, and only 5 of them are checked exactly. In case (10,12,13,19) a piece in which one square is rotated by 0.54 to 0.63 radians is not closed. The tree checker of this step has not been reproduced independently; only its leaves have. The core lemma is a hand proof that one independent review found sound and that is not machine-checked. A lower bound that reaches the irrational side U itself would also need an exact argument at that side, which is not yet written.
+Counts that are still moving are in `records/STATE_AT_REFRESH.json`, written at the time of the refresh, and in `docs/REPORT_2026-11-26.md` (report of 15:05).
 
 ## How the proof works
 
-A board is the square [0, L]^2. Thirty points, called marks, are placed on the board in six staggered rows of five so that every unit square inside the board, at any position and angle, has a mark within distance rho = 99999/200000 of its centre, measured in the maximum norm of the square's own frame. This is the core property, and it is proved exactly for each board by two different verifiers. In a packing each square takes its nearest mark; since rho < 1/2 the chosen mark lies in the open interior of the square, so different squares take different marks, and exactly four marks remain untaken. A case (called a class in the specifications) is the set of the four untaken marks up to the half turn of the board, which is the only symmetry that preserves the marks; there are 13,755 cases for the C(30,4) = 27,405 choices.
+A board is the square [0, L]^2. Thirty marks are placed on the board so that every unit square inside the board has a mark within distance rho = 99999/200000 of its centre, measured in the maximum norm of the square's own frame. In a packing each square owns its nearest mark; since rho < 1/2 no two squares own the same mark, and four marks are unowned. A case is the set of the four unowned marks up to the half turn of the board; there are 13,755 cases for the 27,405 sets. The exclusion argument proves that a case contains no packing, by a certificate that an exact checker replays. The side argument proves, for cases that contain packings near the known one, that every packing has side at least U. `docs/PROOF_OVERVIEW.md` explains both; `docs/SPEC.md`, `docs/LEAF_SPEC.md` and `docs/LEMMA.md` specify them; `docs/EXACT_VALUE.md` explains how the irrational side U is reached and which Lean hypotheses remain.
 
-For each case a floating-point engine searches for a contradiction. It cuts the angle of every square into bins and keeps, for each square and bin, a convex polygon that contains all centres still possible. It removes a piece of a polygon only when every pose in the piece strictly violates a necessary condition: the square's mark is outside its core, another mark is strictly nearer, another assigned mark lies inside the square, or the square overlaps every remaining pose of a neighbour. If no cut applies it splits a domain. A case is excluded when some square has no pose left on every branch. The engine writes every cut, split and leaf to a certificate, which is a text file with the exact board data in its header.
+## Checkers
 
-An exact checker replays each certificate in integer and rational arithmetic and accepts or rejects it. A cover check then confirms that the accepted cases, with their images under the board symmetry, account for all 27,405 choices of the four untaken marks. If the core property holds, every certificate is accepted and the cover is complete, no packing fits in the board. `docs/SPEC.md` states the theorem, the certificate format and every check; Section 9 records repairs made after the independent audit.
+The checker of record for exclusion certificates is the independent checker `independent_check/e1check.cpp`, written from the specification without reading the first checker's source; for trees of the side argument it is `independent_check/e1check2.cpp` together with the leaf verifiers. The Lean checker (`lean/SqCheck/`) has a proof of soundness in Lean and is the second checker of record where it has run.
 
-The first checker (`exclusion/checker_fast.cpp`, with a slower Python version `exclusion/checker.py`) was written by the author of the engine. The second checker (`independent_check/e1check.cpp`) was written by another agent from `docs/SPEC.md` and its own derivations, without reading the first checker's source; that agent also wrote its own core-property verifier (`independent_check/cp/`) and its own cover check (`independent_check/cover.py`). Both re-checks regenerate the certificates with the same engine, which is used as a black box: a checker judges only the file it receives, and every regenerated file has the SHA-256 recorded by the first run.
+The first checker `exclusion/checker_fast.cpp` has a known defect: after a split step a cache lets it accept a false certificate (`tests/certificates/splitset/memo_split.cert` is one). It is sound on certificates without a split and is not counted as a checker of record for any certificate with a split. The reference checker `exclusion/checker.py` has no such cache but is too slow for production. `docs/INDEPENDENCE.md` records who wrote each checker, what its author read and what the checkers share.
 
-## How to reproduce a board
+## How to reproduce
 
-Certificates are not stored, because one board takes about 50 GB; the engine is deterministic and regenerates each file, and the records hold the SHA-256 of every certified file (with Unix line endings). Eight sample certificates of board 1113/200 are in `exclusion/certs_sample/`.
+Certificates are not stored, because one board takes about 50 GB; the engine is deterministic, and the records hold the SHA-256 of every certificate (Unix line endings). `docs/REPLAY.md` gives one command per claim and its cost. Quick checks without a build:
 
-To regenerate and re-check one board with both checkers, run
+    python data/recount.py                     # recount sets, cases and the cover from plain data
+    python tests/negative_control.py --sqcheck <built sqcheck binary>   # checkers of record refuse mutants
+    python tests/private_strings.py            # no private strings in the tree or history
 
-    scripts/reproduce_board.sh s565 --threads 8        (Linux; boards s565, s558, s560)
-    scripts\reproduce_board.ps1 s565 --threads 2       (Windows PowerShell)
-
-The scripts compile the engine, the first checker and the independent checker with g++ (C++17, GMP), then run both pipelines from `scripts/reproduce_board.py` and print the per-class comparison with the records, the tallies and both cover checks. The option `--classes N` restricts the run to the classes with index below N. A full board costs, according to the recorded runs, about 37, 46 and 112 CPU-hours (boards s565, s558, s560) in the first pipeline and about 16, 15 and 40 CPU-hours in the independent pipeline. The scripts have so far been tested on five classes of board s565 only (see STATUS.md).
-
-## What has and has not been checked independently
-
-The certificates, the cover check and the core property of the boards 1113/200 and 279/50 were each checked by two programs written separately. The independent agent also audited `docs/SPEC.md` and found no fatal defect and three repairable defects of wording, which Section 9 of that file repairs; none affects a production certificate. Both checkers rejected damaged certificates in negative controls (60 corrupted files for the first checker, 225 mutants for the second, of which the 8 accepted ones remain valid certificates), and no accepted step removed a real packing in the positive controls. The engine is shared by both re-checks, which is sound because only its output is judged. The core lemma (`docs/LEMMA.md`) was reviewed by a separate agent, whose report is `lemma/review/RESULTS.md`; the containment leaves of the endgame were re-verified by a separate program (`endgame/review/RESULTS.md`).
-
-## Limitations
-
-Every program, verifier, audit and review in this repository was produced by AI agents working under the author's direction. No human and no outside party has reviewed any of it yet. Both checkers and both verifiers were written by agents of the same model family, so a shared misreading of the specification cannot be excluded, although the second checker was written without reading the first. The correctness of GMP, the compilers and the hardware is assumed. The searches for packings below U in `search/` are heuristic; their calibration shows that they find known irregular records at rates between 0.15 and 99 per cent of chains, so they do not exclude a better packing that is much harder to reach. The parts in `lemma/` and `endgame/` are work in progress and support no claim made here.
+The measured output of the negative-control test is `tests/negative_control_output.txt`.
 
 ## Layout
 
-- `docs/`: `SPEC.md` (exclusion certificates), `LEAF_SPEC.md` (endgame certificates), `LEMMA.md` (core lemma), `REPORT_2026-11-26.md` (project report of 09:20). The audit reports are `independent_check/RESULTS.md` with `independent_check/AUDIT_NOTES.txt`, `lemma/review/RESULTS.md` and `endgame/review/RESULTS.md`.
-- `exclusion/`: engine (`engine_v1.cpp`, identical to `engine.cpp`), first checker, pipeline (`prove.py`, `summarize.py`, `sqlib.py`), core-property verifier `coverage.py`, configurations `cfg_*.json`, results.
-- `independent_check/`: independent checker, core-property verifier `cp/`, cover check, tally, re-check driver, controls, results and audit notes.
-- `records/`: per-case records of the three boards from both checkers, one JSON line per case, zipped.
-- `lemma/`, `endgame/`: core lemma and endgame pilot, in progress, with their reviews.
-- `search/`: exact coordinates of the known packings (`a1_local`), search engines and their result summaries.
-- `scripts/`: reproduction scripts and the script that refreshes this repository from the working folders.
-- `STATUS.md`: status table and the time of the copy. `SUBMISSION_NOTES.md`: what the tracker asks of a filing and what this repository still lacks.
+- `REVIEW_GUIDE.md`, `claims.yaml`, `RELEASE_CHECKLIST.md`, `STATUS.md`, `SUBMISSION_NOTES.md`, `LICENSE` (placeholder).
+- `docs/`: specifications (`SPEC.md`, `LEAF_SPEC.md`, `LEMMA.md`), `REPORT_2026-11-26.md`, `PROOF_OVERVIEW.md`, `EXACT_VALUE.md`, `PREMISES.md`, `INDEPENDENCE.md`, `REPLAY.md`, `ISSUE_DRAFT.md`.
+- `data/`: mark coordinates of the four boards, one table of cases per board, `recount.py`.
+- `exclusion/`: engine, first and reference checkers, pipeline, mark-property verifier, configurations, results (agent c1).
+- `exclusion_L0/`: producers of exclusion certificates on the board of side 28107/5000 (agents c4 and c5).
+- `independent_check/`: independent checkers `e1check` and `e1check2`, mark-property verifier, cover check, controls, audit notes (agent e1).
+- `recheck/`: independent re-check of all boards after the defect of the first checker, with the count tables (agent e2).
+- `endgame/`, `trees_f2/`, `open_case/`: trees of the side argument (agents f1, f2, h1), with the review of the leaves in `endgame/review/`.
+- `lemma/`: the lemma on 15 squares and its review in `lemma/review/`.
+- `lean/`: Lean sources, lakefile, toolchain file and manifest (no `.lake`, no compiled facts), with the notes of the Lean checker's author and the status of the fact production.
+- `records/`: packed per-case records of every checker on the four boards and the tree records, with their digests in `STATE_AT_REFRESH.json`.
+- `tests/`: test certificates with expected verdicts (`tests/certificates/TABLE.md`), negative-control test and its output, private-string test.
+- `search/`: exact coordinates of the known packings and the searches for better ones.
+- `scripts/`: reproduction scripts and `refresh_from_workspace.py`, which repeats the copy and scrub in one command.
 
-## Before publishing
+## Limitations
 
-The following items are for the author to complete.
-
-- Author name and affiliation: `[AUTHOR NAME]`, `[AFFILIATION]`.
-- Licence: no licence has been chosen. Two common choices are the MIT licence (permissive, short) and the Apache License 2.0 (permissive, with an explicit patent grant); documentation and data are often released under CC BY 4.0. The choice is the author's, and a LICENSE file should be added.
-- How the work was produced: the proofs, programs, audits and reports in this repository were produced by AI agents (Anthropic's Claude models) working under the author's direction over 25 and 26 November 2026. The author directed the work and is responsible for publishing it. Other filings on the tracker state their AI assistance in the same way.
-- Refresh the copy with `python scripts/refresh_from_workspace.py <workspace folder>`, repeat the search for personal details described in STATUS.md, and update STATUS.md.
+Every program, verifier, audit and review in this repository was produced by Claude models (Anthropic) working as agents under the owner's direction. No human and no outside party has reviewed any of it. All authors belong to one model family, so a shared misreading of the specification cannot be excluded. The correctness of GMP, the compilers and the hardware is assumed, and the compiled Lean facts trust the Lean compiler through `native_decide`. The searches for packings below U are heuristic.

@@ -1,0 +1,46 @@
+# Release checklist
+
+One line per item of `SUBMISSION_NOTES.md`, Section 7, and per item of the release brief. Status is one of: **done** (with the file, and only if the file exists and what it describes was run), **waits for the final count**, or **owner's decision**. Prepared on 26 November 2026; nothing has been pushed, posted or filed.
+
+## Items of SUBMISSION_NOTES.md, Section 7
+
+| item | status | file |
+|---|---|---|
+| Witness/v2 file for the best known packing | owner's decision (needed only if the release cites its own packing; the tracker already verifies Friedman's packing over Q(sqrt 2)); exact coordinates exist | `search/a1_local/` |
+| Pinned public release (host, tag, DOI) | owner's decision | none |
+| Retrievable certificates | done as a statement: certificates are regenerated deterministically and compared by SHA-256, not shipped (about 50 GB per board, figure from the README of 09:46, not measured) | `docs/REPLAY.md`, `claims.yaml`, `data/cases_<board>.csv` |
+| One replay command per claim with its cost | done for the three lower bounds (costs summed from the records); waits for the final count for the exact value | `docs/REPLAY.md` |
+| Negative controls held in a test | done; run on 26 November, output stored | `tests/negative_control.py`, `tests/negative_control_output.txt` |
+| Independence record | done | `docs/INDEPENDENCE.md` |
+| Premise checklist in the tracker's four headings | done | `docs/PREMISES.md` |
+| Machine-readable claim metadata | done; digests of the records are written by the refresh | `claims.yaml`, `records/STATE_AT_REFRESH.json` |
+| Separation of strict and non-strict statements | done | `README.md`, `claims.yaml` |
+| Exact-value claim: handling of the irrational side | done as a description; the claim itself waits for the final count (case (7,15,16,19), re-check of board 28107/5000, Lean facts) | `docs/EXACT_VALUE.md`, `claims.yaml` |
+| Licence | owner's decision; placeholder file | `LICENSE` |
+| Credit and AI-assistance text | draft done; name, affiliation, licence and final wording are the owner's decision | `docs/ISSUE_DRAFT.md` |
+| Plain list of what is not done | done | `docs/ISSUE_DRAFT.md` (Section 6), `claims.yaml` (missing), `REVIEW_GUIDE.md` |
+| Paper or explanatory note for the exact value | owner's decision; a reader's overview exists | `docs/PROOF_OVERVIEW.md` |
+
+## Items of the release brief and of the coordinator's additions
+
+| item | status | file |
+|---|---|---|
+| Refresh of specifications, checkers, engines, records of four boards, tree records, reviews, Lean sources | done at the time of the refresh; counts still move | `scripts/refresh_from_workspace.py`, `records/COPIED_AT.txt` |
+| One command repeats copy and scrub | done | `python scripts/refresh_from_workspace.py <workspace>` |
+| Defect of `checker_fast` stated where it is described; not a checker of record with a split | done in the repository's own files; `docs/SPEC.md` as copied still names `checker_fast` as the checker of every class | `README.md`, `docs/INDEPENDENCE.md`, `claims.yaml` |
+| REVIEW_GUIDE.md at top level with repository paths, linked from README | done; every file and Lean name it mentions exists in the repository | `REVIEW_GUIDE.md`, `README.md` |
+| Test certificates for a reviewer with hashes and expected verdicts | done (about 18 MB with gzip) | `tests/certificates/TABLE.md` |
+| Mark coordinates and case tables in plain files; recount without project scripts | done; `data/recount.py` run | `data/` |
+| `.gitattributes` without line-ending conversion; `.gitignore` for build products | done | `.gitattributes`, `.gitignore` |
+| Private-string search on tree and history | done; result below | `tests/private_strings.py` |
+| Final count of board 28107/5000 and of the Lean facts | waits for the final count | `records/STATE_AT_REFRESH.json` after a new refresh |
+
+## Decisions for the owner
+
+- Licence (code, documentation and data may take different licences).
+- Credit name, affiliation and the final AI-assistance statement.
+- Whether and where to publish (host, tag, DOI), and whether to ship certificates as a data release.
+- Whether to cite the project's own packing with a Witness/v2 file.
+- Whether to file the three lower bounds before the exact value is complete.
+- Whether to write a paper for the exact value.
+- Whether `docs/SPEC.md` should be amended by its author to name the checkers of record and the defect, and to make the specifications self-contained (the places are listed in `docs/PREMISES.md`).
