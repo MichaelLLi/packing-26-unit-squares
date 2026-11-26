@@ -34,7 +34,7 @@ cls,source,status,accepted_certificates,H_leaves,patterns,K,grids_of_restricted_
 "(7,14,15,16)",h1,covered,12,70,1,270,1,bins,bins,16 21,72900,0,
 "(7,14,15,18)",f1,covered,8,80,1,270,0,bins,bins,,1,0,
 "(7,14,16,21)",h1,covered,8,31,1,270,0,bins,bins,,1,0,
-"(7,15,16,19)",h1,covered,56,342,1,270/526,2,t,cells,3 7 8 16 21,720,0,
+"(7,15,16,19)",h1,covered,57,360,1,270/526,2,t,cells,3 7 8 16 21,720,0,
 "(7,16,19,21)",f2,covered,8,8,1,270,0,bins,bins,,1,0,
 "(8,10,11,13)",f2,covered,8,10,1,270,0,bins,bins,,1,0,
 "(8,10,11,14)",f2,covered,8,8,1,270,0,bins,bins,,1,0,

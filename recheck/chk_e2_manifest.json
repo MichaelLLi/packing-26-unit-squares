@@ -11014,6 +11014,37 @@
 "consistent": true
 },
 {
+"file": "c7_15_16_19_h1A_by_sel2_2_qz3a.chk",
+"source": "h1",
+"unassigned": [
+7,
+15,
+16,
+19
+],
+"sel": "2,2",
+"piece": "qz3a",
+"spec": "c7_15_16_19_h1A_by.json",
+"verdict": "ACCEPT",
+"hleaf_blocks": 18,
+"counts": {
+"cuts": 2902285,
+"splits": 81,
+"leaves": 64,
+"hleaves": 18,
+"rhalf": 0,
+"rbins": 2
+},
+"restrictions": [
+"RBINS 16 317 367",
+"RBINS 21 0 50"
+],
+"certificate_sha256": "375f1551cc634bc868def1f1424c366199d721fdc7a4636107d52b7be5dc136a",
+"chk_sha256": "60f8cec425f41d0d864c42c5ea465e5666d506bfe7f1e6f343224f92d460e8cf",
+"leaf_blocks_sha256": "0a523088516cac9c7b2b8c61980cb94075a956b15b8da2522b59a28147c8b836",
+"consistent": true
+},
+{
 "file": "c7_15_16_19_h1A_by_sel2_2_qz3b.chk",
 "source": "h1",
 "unassigned": [

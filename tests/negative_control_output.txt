@@ -1,0 +1,53 @@
+Thu Nov 26 15:47:48 EST 2026
+
+mutants/base_class_6_8_16_22.cert.gz  sha256=e6f2a31818a532db36669d1811e2ca1c73913107ad605436346ba61ad0bd9121  expected ACCEPT (recorded hash: equal)
+  checker.py                       ACCEPT   310.2 s  as expected | ACCEPT <tmp>\base_class_6_8_16_22.cert tiles=[0, 1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 
+  e1check                          ACCEPT     2.8 s  as expected | ACCEPT <tmp>\base_class_6_8_16_22.cert U=6,8,16,22 used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24
+  sqcheck                          ACCEPT    88.0 s  as expected | ACCEPT <tmp>\base_class_6_8_16_22.cert steps=75723 cuts=75722 pair=18914 leaves=1 splits=0 tiles=0,1,2,3,4,5,7
+  checker_fast (information only)  ACCEPT     7.8 s  as expected | ACCEPT <tmp>\base_class_6_8_16_22.cert cuts=75722 memo=0 pair=18914 ban=0 gsteps=0 leaves=1 splits=0 tiles=0,1
+
+mutants/d23_empty_piece_valid.cert.gz  sha256=1370b86f7b4fbca2961efcf0e9c907dc1c190f1fb71c926069fe7127cd8dbc88  expected ACCEPT
+  checker.py                       ACCEPT   281.3 s  as expected | ACCEPT <tmp>\d23_empty_piece_valid.cert tiles=[0, 1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20,
+  e1check                          ACCEPT     2.8 s  as expected | ACCEPT <tmp>\d23_empty_piece_valid.cert U=6,8,16,22 used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,2
+  sqcheck                          ACCEPT    86.1 s  as expected | ACCEPT <tmp>\d23_empty_piece_valid.cert steps=75724 cuts=75723 pair=18914 leaves=1 splits=0 tiles=0,1,2,3,4,5,
+  checker_fast (information only)  ACCEPT     9.1 s  as expected | ACCEPT <tmp>\d23_empty_piece_valid.cert cuts=75723 memo=0 pair=18914 ban=0 gsteps=0 leaves=1 splits=0 tiles=0,
+
+mutants/d01_core_C_minus1024.cert.gz  sha256=a13a3202f840a76c52c598baa247eb4e755add418e07f18ccfc7ea1ba46c5165  expected REJECT
+  checker.py                       REJECT     0.3 s  as expected | REJECT <tmp>\d01_core_C_minus1024.cert: core cut time=0.1
+  e1check                          REJECT     0.3 s  as expected | REJECT <tmp>\d01_core_C_minus1024.cert U=6,8,16,22 line 538: reason 0 does not hold on the removed piece (tile
+  sqcheck                          REJECT     1.8 s  as expected | REJECT <tmp>\d01_core_C_minus1024.cert step 445: core cut [steps=75723] parse_ms=291 fast_ms=1467
+  checker_fast (information only)  REJECT     0.1 s  as expected | REJECT <tmp>\d01_core_C_minus1024.cert core cut (line 445)
+
+mutants/d10_leaf_deleted.cert.gz  sha256=d1b627f3ba057343ee31599ec990988ec11feeb82b414b540a97a12e353658e9  expected REJECT
+  checker.py                       REJECT   290.9 s  as expected | REJECT <tmp>\d10_leaf_deleted.cert: unexpected end of proof time=290.6
+  e1check                          REJECT     2.8 s  as expected | REJECT <tmp>\d10_leaf_deleted.cert U=6,8,16,22 proof tree ends before a leaf
+  sqcheck                          REJECT    84.4 s  as expected | REJECT <tmp>\d10_leaf_deleted.cert step 75722: unexpected end of proof [steps=75722] parse_ms=294 fast_ms=8410
+  checker_fast (information only)  REJECT     7.6 s  as expected | REJECT <tmp>\d10_leaf_deleted.cert unexpected end of proof (line 75722)
+
+mutants/d13_pair_partner_changed.cert.gz  sha256=17d2ae53b8f937867c1b22f4ce9302b270d738d0a7449a10021e0a1bae519af2  expected REJECT
+  checker.py                       REJECT    91.8 s  as expected | REJECT <tmp>\d13_pair_partner_changed.cert: pair cut time=91.6
+  e1check                          REJECT     2.1 s  as expected | REJECT <tmp>\d13_pair_partner_changed.cert U=6,8,16,22 line 60119: reason 4 does not hold on the removed piece
+  sqcheck                          REJECT    32.8 s  as expected | REJECT <tmp>\d13_pair_partner_changed.cert step 60026: pair cut [steps=75723] parse_ms=294 fast_ms=32510
+  checker_fast (information only)  REJECT     3.5 s  as expected | REJECT <tmp>\d13_pair_partner_changed.cert pair cut (own normals) (line 60026)
+
+mutants/d17_rho_half.cert.gz  sha256=3107dbc80294d88ed08a9a9337ed76575645f276d8193352ee50d26b27312810  expected REJECT
+  checker.py                       REJECT     0.3 s  as expected | REJECT <tmp>\d17_rho_half.cert: rho time=0.0
+  e1check                          REJECT     0.0 s  as expected | REJECT <tmp>\d17_rho_half.cert U=6,8,16,22 header: RHO differs from the configuration
+  sqcheck                          REJECT     0.3 s  as expected | REJECT <tmp>\d17_rho_half.cert header: seed rule rho + 2^-22 <= 1/2 (checker.py compatibility)
+  checker_fast (information only)  REJECT     0.0 s  as expected | REJECT <tmp>\d17_rho_half.cert rho: seed rule needs rho + 2^-22 < 1/2 (line 0)
+
+splitset/memo_split.cert  sha256=48294982dfa5bf0228c68e5c640fdebbe3de253d087ce602585647a0d93903d5  expected REJECT
+  checker.py                       REJECT     0.2 s  as expected | REJECT <tmp>\memo_split.cert: core cut time=0.0
+  e1check                          REJECT     0.2 s  as expected | REJECT <tmp>\memo_split.cert U=0,1,13,19 line 151: reason 0 does not hold on the removed piece (tile 0, bin 0)
+  sqcheck                          REJECT     1.3 s  as expected | REJECT <tmp>\memo_split.cert step 58: core cut [steps=113] parse_ms=1 fast_ms=1315
+  checker_fast (information only)  ACCEPT     0.0 s  differs (known defect) | ACCEPT <tmp>\memo_split.cert cuts=110 memo=55 pair=0 ban=0 gsteps=0 leaves=2 splits=1 tiles=2,3,4,5,6,7,8,9,10
+
+splitset/k0_false.cert  sha256=69c2f7e7de4ca2f342f883f5be605b0c800fbc1f6a32abab8b11d4a576107793  expected REJECT
+  checker.py                       REJECT     0.2 s  as expected | REJECT <tmp>\k0_false.cert: core cut time=0.0
+  e1check                          REJECT     0.2 s  as expected | REJECT <tmp>\k0_false.cert U=6,8,16,22 line 151: reason 0 does not hold on the removed piece (tile 25, bin 0)
+  sqcheck                          REJECT     1.3 s  as expected | REJECT <tmp>\k0_false.cert step 58: core cut [steps=113] parse_ms=1 fast_ms=1314
+  checker_fast (information only)  ACCEPT     0.0 s  differs (known defect) | ACCEPT <tmp>\k0_false.cert cuts=110 memo=55 pair=0 ban=0 gsteps=0 leaves=2 splits=1 tiles=0,1,2,3,4,5,7,9,10,1
+
+RESULT: every checker of record gave the expected verdict on every file
+exit code 0
+Thu Nov 26 16:09:38 EST 2026
