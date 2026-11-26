@@ -1,0 +1,62 @@
+<!--
+Text of the issue for https://github.com/jlevy/squares, in the format of the tracker's template
+.github/ISSUE_TEMPLATE/result-registration.md as read on 26 November 2026 (title "<claim>: registration request",
+eight paragraphs with the bold headings below). Open it from
+https://github.com/jlevy/squares/issues/new?template=result-registration.md and paste the title and the body.
+Before pasting, replace every item in double square brackets. Nothing has been filed.
+-->
+
+Title:
+
+s(26) = (7 + 3 sqrt 2)/2, with the lower bounds s(26) >= 1113/200, 279/50 and 28/5: registration request
+
+Body:
+
+**Credit name.** Michael Lingzhi Li, Harvard Business School.
+
+**Claim.** Four claims for 26 unit squares, each registered separately if you prefer.
+
+1. `s(26) = (7 + 3 sqrt(2))/2`, about 5.62132. The upper half is Friedman's packing of 1997, which the record already verifies exactly. The lower half is new: no packing of 26 unit squares has side below (7 + 3 sqrt(2))/2.
+2. `s(26) >= 28/5`, proved in strict form (s(26) > 28/5).
+3. `s(26) >= 279/50`, proved in strict form.
+4. `s(26) >= 1113/200`, proved in strict form.
+
+Claims 2 to 4 are by a simpler argument than claim 1 and do not depend on it. The record now holds the lower bound 1111/200 = 5.555 (T-233) and the upper bound (7 + 3 sqrt(2))/2, with s(26) open.
+
+**Certificate.** A new certificate type, specified in the source.
+
+- Source: [[public repository URL]], pinned at commit [[full 40-character commit id]]. Start with `REVIEW_GUIDE.md`; `claims.yaml` states each claim in checkable form.
+- Method: thirty marks are placed on a board [0, L]^2 so that every unit square in the board has a mark within 99999/200000 of its centre in its own maximum norm. Each square of a packing owns its nearest mark, so four marks are unowned; a case is the set of the four unowned marks up to the half turn of the board, 13,755 cases for 27,405 sets. For claims 2 to 4 every case is excluded on the board of side L. For claim 1 the board has side 28107/5000, slightly above (7 + 3 sqrt(2))/2: 13,704 cases are excluded, and for the other 51 every packing is shown to have side at least (7 + 3 sqrt(2))/2 by a lemma on 15 squares of the known packing (`docs/LEMMA.md`), whose conclusion is exact; a monotonicity lemma carries each case to every smaller concentric board (`docs/EXACT_VALUE.md`).
+- Exclusion certificate: one proof tree per case in the format of `docs/SPEC.md`, replayed in exact rational arithmetic. Trees for the 51 cases: `docs/LEAF_SPEC.md` and `docs/PIECES_SPEC.md`.
+- Bytes: the exclusion certificates are regenerated deterministically by the search program and compared by SHA-256 with the recorded digests (`data/cases_<board>.csv`); they are not shipped, because one board takes about 50 GB. The tree certificates of nine cases are stored files of several GB in total, with digests in `recheck/trees_e1check2.csv`; I can publish them as a data release in whatever form suits you. `tests/certificates/` holds 18 small certificates with expected verdicts, including false ones.
+- Formalisation: a Lean 4 project (`lean/`, Lean 4.36.0, Mathlib v4.36.0) proves every mathematical step on the three standard axioms: the known packing, the mark property, the reduction to cases, the lemma, and the soundness of the certificate checker and of the tree checker. The final statements are `s26 : sInf {L | Packs 26 L} = U` and `packs_26_iff : forall L, Packs 26 L <-> U <= L` in `lean/Final/S26.lean`. Per case, a fact states that the Lean checker accepts the certificate, by `native_decide`; see "Not done" for how many are compiled.
+
+**Checking.**
+
+- `e1check` (`independent_check/e1check.cpp`): exact integers with GMP, no floating point, written from `docs/SPEC.md` by an author who did not read the first checker. It accepted 13,755 of 13,755 cases on each of the boards 1113/200, 279/50 and 28/5, and 13,704 of 13,704 excluded cases on the board 28107/5000, each certificate regenerated with the recorded SHA-256, and in every record the marks used are disjoint from the unowned set. Rerun: `scripts/reproduce_board.sh s565`, `s558` or `s560`; cost in the records 28.0, 29.7 and 69.6 CPU-hours. For claim 1: `python scripts/reproduce_exact_value.py --all` [[measured cost of the sample and extrapolated cost of the whole board, from docs/REPLAY.md]].
+- `e1check2` (`independent_check/e1check2.cpp`) with the leaf verifiers `endgame/leafcheck.py` and `endgame/review/d2_chk.py`: accepted every tree of the 51 cases (807 tree files in 73 cases in all), with all 3,666 leaves that verify the lemma's hypotheses checked; the cover of each case by its trees is computed from the certificate headers (`recheck/cover_bins.csv`).
+- Lean checkers (`lean/SqCheck/`), with soundness proved in Lean: at filing, [[M]] of 51 tree facts and [[N]] of 13,704 exclusion facts are compiled, none failed; the rest are compiling. The Lean project without the facts builds from scratch in 43 minutes on two threads.
+- `checker_fast` (`exclusion/checker_fast.cpp`), the first checker: it has a known defect, a cache that makes it accept a false certificate after a split step (`tests/certificates/splitset/memo_split.cert`). It is not counted for any certificate with a split.
+- Negative controls: `python tests/negative_control.py`; one accepted certificate, one still-valid variant and six false certificates, each false one refused by `checker.py`, `e1check` and the Lean checker (`tests/negative_control_output.txt`).
+- Outside review: a model of another family reviewed the release before filing, with programs of its own (`REVIEW_ASTRA.md`, `review_astra/`); the response to each finding is `docs/REVIEW_ASTRA_RESPONSE.md`. It confirmed the upper bound, the mark property on all four boards, the count and cover of the cases, the 18 test verdicts with a checker written from the specification alone, the cover of the 51 cases, and the lemma's inequalities on all 3,666 leaves. It did not replay the production certificates or build Lean.
+
+**What the checkers share.** All re-checks use the same search program as the generator of the certificates and the same written specification. `e1check` shares no code with the first checker; the Lean checker shares no code with either, and its author had read the other checkers. The symmetry reduction (the half turn) and the enumeration of the cases are shared; the outside review recounted them independently. The tree checker `e1check2` is derived from `e1check` and is the only sound tree checker outside Lean. All programs and proofs were written by models of one family (see "AI assistance"), so the diversity of authorship is low. Details: `docs/INDEPENDENCE.md`.
+
+**Not done.**
+
+- No human has checked the proofs or the programs.
+- The Lean facts are incomplete at filing: [[N]] of 13,704 exclusion facts and [[M]] of 51 tree facts. Until they are complete, the lower half of claim 1 rests on the exact checkers outside Lean. I will post the commit that completes them on this issue.
+- The compiled facts use `native_decide`, which trusts the Lean compiler in addition to the kernel.
+- Of the 13,704 exclusion certificates of the board 28107/5000, 404 contain a split step and have `e1check` as their only checker until their facts compile; on the three lower boards 423 of the 882 certificates with a split are also accepted by the Lean checker.
+- Six of the 51 cases are proved in pieces by the rule of `docs/PIECES_SPEC.md`. The outside review tested that rule and found it sound; no one else has read it.
+- The outside review did not replay the production runs, and it found defects of the release that were then corrected (listed in the response file).
+- The lemma file contains two side propositions (3 and 4) in which the outside review found gaps. The claims do not use them.
+- No paper has been written yet.
+
+**Lineage and credit.** The mark property is a quantitative form of the classical method of unavoidable point sets for packing unit squares, as described in Friedman's survey "Packing unit squares in squares". The upper bound is Friedman's packing of 1997. The lower bound that this work replaces is Hosono's fine-net certificate (T-233). Please credit the result to the name above.
+
+**AI assistance.** This work was carried out by AI agents under my direction. I chose the problem, set the goals and the priorities, supplied the computing resources, and made the decisions on scope and release. I also advised on proof strategies and directions when necessary.
+
+The agents were Claude models from Anthropic, running in Claude Code: Claude Fable 5.2 as coordinator and for most tasks, and Claude Opus 5.5 for some production tasks. They devised the proof strategy, wrote the search engine, the checkers, the specifications, the proofs and the Lean formalisation, ran the computations, and reviewed one another's work. The second checker was written by a separate agent from the written specification alone, without reading the first checker's source. The mathematical steps were then formalised in Lean, where the per-case facts are still compiling, and the work was reviewed independently by GPT-6.2 Astra.
+
+I have not checked the proofs by hand, and no human expert has reviewed them.

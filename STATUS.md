@@ -4,11 +4,11 @@ The copied files date from the last run of `scripts/refresh_from_workspace.py`; 
 
 ## Claims
 
-The claims and what is missing for each are in `claims.yaml`. In brief, the bounds s(26) > 1113/200, 279/50 and 28/5 are complete on the independent checker. For the exact value, all 13,755 cases of the board of side 28107/5000 are closed by exact checkers, and the independent re-check finished on 26 November at 15:58; the Lean facts are in production, with the counts at the time of the refresh in `records/STATE_AT_REFRESH.json`; no outside review has taken place. The list of what is not done is in `docs/ISSUE_DRAFT.md`, Section 6, and in `REVIEW_GUIDE.md`.
+The claims and what is missing for each are in `claims.yaml`. In brief, the bounds s(26) > 1113/200, 279/50 and 28/5 are complete on the independent checker. For the exact value, all 13,755 cases of the board of side 28107/5000 are closed by exact checkers, and the independent re-check finished on 26 November at 15:58; the Lean facts are in production, with the counts at the time of the refresh in `records/STATE_AT_REFRESH.json`; no outside review has taken place. The list of what is not done is in `docs/ISSUE_FINAL.md`, Section 6, and in `REVIEW_GUIDE.md`.
 
 ## Plan for review and filing
 
-The owner's plan is the following. A reviewer of another model family reads this local repository only after every case is closed. If that review passes, the owner creates the public repository and opens the tracker issue while the Lean facts are still compiling. At that point the cases are closed by exact checkers, the independent re-check is complete, and the Lean facts are in progress, with their counts filled in at filing. `docs/ISSUE_DRAFT.md` is written for that state; its square brackets mark the numbers to be filled in.
+The owner's plan is the following. A reviewer of another model family reads this local repository only after every case is closed. If that review passes, the owner creates the public repository and opens the tracker issue while the Lean facts are still compiling. At that point the cases are closed by exact checkers, the independent re-check is complete, and the Lean facts are in progress, with their counts filled in at filing. `docs/ISSUE_FINAL.md` is written for that state; its square brackets mark the numbers to be filled in.
 
 ## Test of the reproduction scripts (26 November, 09:48 to 09:50)
 

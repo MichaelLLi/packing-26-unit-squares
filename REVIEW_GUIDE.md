@@ -9,7 +9,7 @@ This guide is for a reviewer who did not take part in the project and who should
 
 ## Outside review of 26 November
 
-A model of another family, GPT Astra 6.2, reviewed the release at commit `26d8782` on 26 November. Its report is `REVIEW_ASTRA.md`, its programs and outputs are in `review_astra/`, and the response to each of its findings is `docs/REVIEW_ASTRA_RESPONSE.md`.
+A model of another family, GPT-6.2 Astra, reviewed the release at commit `26d8782` on 26 November. Its report is `REVIEW_ASTRA.md`, its programs and outputs are in `review_astra/`, and the response to each of its findings is `docs/REVIEW_ASTRA_RESPONSE.md`.
 
 The review found no mathematical error and no counterexample. With programs of its own it confirmed the upper bound in exact arithmetic, the mark property on all four boards, the count and cover of the cases, the verdicts of all 18 test certificates with a checker written from the specification alone, the cover of all 51 cases of the side argument, and the lemma's inequalities on all 3,666 recorded containment leaves. It re-derived the lemma and judged the rules of the exclusion certificates and the piece rule sound.
 

@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-11-26 16:54 Eastern Standard Time",
+ "refreshed_at": "2026-11-26 18:44 Eastern Standard Time",
  "note": "counts read from the workspace at the time of the refresh; they are still moving",
  "independent_recheck_board_28107_5000": {
   "classes": 13755,
@@ -36,14 +36,14 @@
   "neither_and_not_held_by_any_exclusion_producer": 0
  },
  "lean_exclusion_facts": {
-  "compiled": 3380,
+  "compiled": 3504,
   "submitted": 13704,
   "failed": 0,
   "source": "FACTS_STATUS.md"
  },
- "lean_final_L0Index_chunks": 34,
- "lean_tree_facts_on_this_pc": 33,
- "lean_final_file_tree_cases_done": 30,
+ "lean_final_L0Index_chunks": 36,
+ "lean_tree_facts_on_this_pc": 41,
+ "lean_final_file_tree_cases_done": 41,
  "record_zips": {
   "records/first_checker_s565.zip": 40,
   "records/first_checker_s558.zip": 30,
@@ -72,7 +72,7 @@
   "data/boards.json": "b44e95881a3111c5bad38ee1a8162a6b26337f474dec9ebcd3a3716776045ab0",
   "data/cases_1113_200.csv": "46e0ae878251ff9775faa176e75a97d3d7006956372e393b1d16a596551f23b7",
   "data/cases_279_50.csv": "105d113ffddab62a2d3b7742879a2595a0cd150b62bee2c8da0eff9b99ba4481",
-  "data/cases_28107_5000.csv": "b3fd72d606f413d6c37eec0c1004683f6e6a9d616489ae57ce7c78e618f66989",
+  "data/cases_28107_5000.csv": "4596fa8ccdee10312cfecd4eae3204cda5728a4952a679e515416a6896794dd2",
   "data/cases_28107_5000_status.csv": "34beec67b414b1a5c8d26f5c417a35d8f4fa8c209c5f8395ecedfaa61fcb0267",
   "data/cases_28_5.csv": "96bc71c0d148fde1b6e2bf4aca1b7d0c2ea6bfc55e9f8227fb4f0599b9dafb00",
   "data/recount.py": "a053f0eb8f6a81db707ab447f29b2b3d83cf3f2cdd4b8879248a73bb4d0356dc"

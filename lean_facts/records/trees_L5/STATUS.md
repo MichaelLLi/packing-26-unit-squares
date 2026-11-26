@@ -1,6 +1,6 @@
 # Tree facts for the board L0 = 28107/5000: status of the cluster production (agent L5)
 
-Written by `<local path>` on 26 November 2026 at 18:05 (clock of this PC). Grid folder: `<cluster work folder>/l5_prod`.
+Written by `<local path>` on 26 November 2026 at 18:43 (clock of this PC). Grid folder: `<cluster work folder>/l5_prod`.
 
 ## Question and answer
 
@@ -18,7 +18,7 @@ The question is how many of the 51 classes closed by lemma trees have their comp
 | classes copied to this PC in this run | 0 |
 | seconds of wall time per finished class: smallest, largest | 2191, 5251 |
 | processor hours of the finished classes | 31.1 |
-| Grid tasks of this production by state | PEND 111, RUN 123 |
+| Grid tasks of this production by state | PEND 44, RUN 126 |
 
 ## Classes
 
@@ -107,6 +107,8 @@ A group module walks its trees in one process. For the groups of whole trees of 
 ## Trees checked in pieces
 
 Five single trees have 2.7 to 5.5 million steps after their root cuts: in class (5,13,14,22) the modules g15, g17 and g5, in class (7,14,15,16) the modules g0_p5 and g0_p3. Each of them is also checked in pieces of at most 1,000,000 steps, by separate processes, without changing its certificate. `SqCheck\TreeSplit.lean` (SHA-256 5a33bab23680a174) defines the check of one piece, `pieceCheckFast`, which replays the root cuts and the cuts on the way of the piece with the step function of the walk, takes the children of the splits on the way, and walks the subtree of the piece. `SqCheck\TreeSplitSound.lean` (df406f0fcf61f24e) proves `treeSplit_imp`: a tree all of whose pieces pass this check passes `treeCheckFast`; its axioms are `propext`, `Classical.choice`, `Quot.sound`. For such a tree with module M this folder then holds a data module `M_d`, one fact `M_q<k>` per piece, and the assembly module `M` under the old name, and `manifest\C_a_b_c_d.pieces.txt` lists every piece with its way, its steps and the SHA-256 of its text. The one-process walk of each of these trees runs as well, and the class is delivered in the first variant that is complete. A both-ways test on a tree of 366,619 steps (one walk, and five pieces with assembly) gave the same steps, header, restriction lines and statement; it is in `lean_L5d\prod\split_test\RESULT.txt`. The record is in `lean_shared\FinalInterface.md` (section of 17:45).
+
+Small pieces are checked several at a time: a module `M_b<j>` proves `piecesCheckFast tc0 s0 [p<k>, ...] = true` with one replay of the root cuts, and `piecesCheckFast_imp` (`SqCheck\TreeSplitMany.lean`, SHA-256 6f8a966733e14651, same three axioms) gives the check of each piece of the list. The assembly module takes a piece either from its own module `M_q<k>` or from its bundle. The record is in `lean_shared\FinalInterface.md` (section of 18:30); the test is in `lean_L5d\prod\split_test2\RESULT.txt`.
 
 ## Use
 

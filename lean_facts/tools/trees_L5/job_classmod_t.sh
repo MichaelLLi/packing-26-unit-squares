@@ -15,7 +15,7 @@
 source /etc/profile >/dev/null 2>&1
 ml rcs >/dev/null 2>&1
 export LEAN_NUM_THREADS=1
-P=$HOME/sq26/l5_tree_pc3
+P=$HOME/sq26/l5_tree_pc4      # pc3 plus SqCheck/TreeSplitMany.lean (bundles of pieces)
 T=$HOME/.elan/toolchains/leanprover--lean4---v4.36.0
 L=$P/.lake/build/lib
 PROD=$HOME/sq26/l5_prod
@@ -26,7 +26,7 @@ mkdir -p $PROD/results $O/TreeFacts $O/TreeClass $O/src/TreeFacts $O/src/TreeCla
 host=$(hostname); JOB="$LSB_JOBID"
 taid=$(sed 's/.*array=\([0-9]*\).*/\1/' $W/submitted.txt 2>/dev/null)
 echo "START $(date +%T) host=$host class=$CLS job=$JOB piece_array=$taid"
-SRCD=$(cd $P && sha256sum SqCheck/Core.lean SqCheck/Ref.lean SqCheck/Fast.lean SqCheck/Boards.lean SqCheck/Tree.lean SqCheck/LeafCore.lean SqCheck/TreeCheck.lean SqCheck/TreeFast.lean SqCheck/ClassTrees.lean SqCheck/TreeShare.lean SqCheck/TreeShareSound.lean SqCheck/ClassFacts.lean SqCheck/TreeSplit.lean SqCheck/TreeSplitSound.lean SqTreeCli.lean SqClassTree.lean | awk '{printf "%s%s:%s", s, $2, substr($1,1,16); s=","}')
+SRCD=$(cd $P && sha256sum SqCheck/Core.lean SqCheck/Ref.lean SqCheck/Fast.lean SqCheck/Boards.lean SqCheck/Tree.lean SqCheck/LeafCore.lean SqCheck/TreeCheck.lean SqCheck/TreeFast.lean SqCheck/ClassTrees.lean SqCheck/TreeShare.lean SqCheck/TreeShareSound.lean SqCheck/ClassFacts.lean SqCheck/TreeSplit.lean SqCheck/TreeSplitSound.lean SqCheck/TreeSplitMany.lean SqTreeCli.lean SqClassTree.lean | awk '{printf "%s%s:%s", s, $2, substr($1,1,16); s=","}')
 GEND=$(sha256sum $PROD/split_tree.py | cut -c1-16)
 nmod=$(wc -l < $W/modules.txt)
 t0=$(date +%s)
@@ -37,15 +37,17 @@ while true; do
     [ -n "$taid" ] && bkill $taid 2>&1 | tail -1
     echo "PIECES $CLS outcome=OTHER_VARIANT_FIRST" | tee $W/outcome.txt; exit 0
   fi
-  if grep -l "status=FACT_FAILED" $W/res/*.result 2>/dev/null | head -1 | grep -q .; then
-    echo "PIECES $CLS outcome=PIECE_FAILED $(grep -l 'status=FACT_FAILED' $W/res/*.result | head -3 | tr '\n' ' ')" | tee $W/outcome.txt; exit 1
-  fi
+  failed=""
+  while read -r b; do
+    if [ -s $W/res/$b.result ] && grep -q "status=FACT_FAILED" $W/res/$b.result && ! grep -q "rc=2 " $W/res/$b.result; then failed="$failed $b"; fi
+  done < $W/modules.txt
+  if [ -n "$failed" ]; then echo "PIECES $CLS outcome=PIECE_FAILED$failed" | tee $W/outcome.txt; exit 1; fi
   # assembly modules whose pieces are all compiled
   for m in $(cat $W/asm_modules.txt); do
     okres $W $m && continue
     all=1; k=0
+    for x in $(grep "^${m}_[dqb][0-9]*$" $W/modules.txt); do okres $W $x || all=0; k=$((k+1)); done
     okres $W ${m}_d || all=0
-    while [ -s $W/src/TreeFacts/${m}_q$k.lean ]; do okres $W ${m}_q$k || all=0; k=$((k+1)); done
     if [ $all -eq 1 ]; then
       ( cd $W/src && LEAN_PATH=$L/lean:$W/out /usr/bin/time -f "%e %U %S %M" -o $W/log/$m.time $T/bin/lean -j 1 -s 1048576 $PLUG \
           -o $W/out/TreeFacts/$m.olean.tmp -i $W/out/TreeFacts/$m.ilean TreeFacts/$m.lean > $W/log/$m.leanout 2>&1 < /dev/null )
@@ -57,8 +59,8 @@ while true; do
         mv -f $W/out/TreeFacts/$m.olean.tmp $W/out/TreeFacts/$m.olean
         osha=$(sha256sum $W/out/TreeFacts/$m.olean | cut -d' ' -f1); obytes=$(stat -c %s $W/out/TreeFacts/$m.olean)
         certs=$(awk -v m=$m '$1=="TREE" && $2==m {printf "%s,%s=%s:%s", substr($4,3), substr($5,3), $12, $11}' $W/gen.out)
-        printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n" "$CLS" "TreeFacts.$m" "assembly of $k pieces" "$certs" "$osha" "$obytes" "$JOB" "$host" "$secs" "$cpu" "$kb" "$SRCD" "$GEND" > $W/res/$m.rec
-        echo "MOD $CLS $m status=OK secs=$secs cpu=$cpu kb=$kb olean_bytes=$obytes olean_sha256=$osha job=$JOB host=$host assembly_of=$k $(date +%T)" | tee $W/res/$m.result
+        printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n" "$CLS" "TreeFacts.$m" "assembly of $((k-1)) piece and bundle facts" "$certs" "$osha" "$obytes" "$JOB" "$host" "$secs" "$cpu" "$kb" "$SRCD" "$GEND" > $W/res/$m.rec
+        echo "MOD $CLS $m status=OK secs=$secs cpu=$cpu kb=$kb olean_bytes=$obytes olean_sha256=$osha job=$JOB host=$host assembly_of=$((k-1)) $(date +%T)" | tee $W/res/$m.result
       else
         rm -f $W/out/TreeFacts/$m.olean.tmp
         echo "PIECES $CLS outcome=ASSEMBLY_FAILED module=$m rc=$rc" | tee $W/outcome.txt; exit 1

@@ -64,9 +64,9 @@ claims:
     not_done:
       - "the Lean facts are incomplete; until they compile, the statement rests on the exact checkers outside Lean"
       - "404 exclusion certificates with a split on the board of side 28107/5000, and almost all tree certificates, rest on the independent checker alone until their Lean facts compile (REVIEW_GUIDE.md)"
-      - "six cases are proved in pieces under the piece-and-pattern rule of docs/PIECES_SPEC.md, which no second party has read"
+      - "six cases are proved in pieces under the piece-and-pattern rule of docs/PIECES_SPEC.md; the outside review tested the rule and found it sound, and no one else has read it"
       - "the last two cases were closed and re-checked within about three hours of the re-check's end (closed at 14:56 and 15:43; re-check finished at 15:58)"
-      - "no outside review, human or of another model family, has taken place"
+      - "no human has reviewed the work; a model of another family (GPT-6.2 Astra) reviewed the release on 26 November without replaying the production runs (REVIEW_ASTRA.md, docs/REVIEW_ASTRA_RESPONSE.md)"
     checkers_of_record:
       - {name: e1check, for: exclusion certificates}
       - {name: e1check2, source: independent_check/e1check2.cpp, for: "trees of the side argument, together with a leaf verifier"}

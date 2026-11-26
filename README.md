@@ -39,8 +39,8 @@ The measured output of the negative-control test is `tests/negative_control_outp
 
 ## Layout
 
-- `REVIEW_GUIDE.md`, `claims.yaml`, `RELEASE_CHECKLIST.md`, `STATUS.md`, `SUBMISSION_NOTES.md`, `LICENSE` (MIT, code), `LICENSE-docs` (CC BY 4.0, documents and data).
-- `docs/`: specifications (`SPEC.md`, `LEAF_SPEC.md`, `LEMMA.md`), `REPORT_2026-11-26.md`, `PROOF_OVERVIEW.md`, `EXACT_VALUE.md`, `PREMISES.md`, `INDEPENDENCE.md`, `REPLAY.md`, `ISSUE_DRAFT.md`.
+- `REVIEW_GUIDE.md`, `claims.yaml`, `RELEASE_CHECKLIST.md`, `STATUS.md`, `SUBMISSION_NOTES.md`, `LICENSE` (MIT, for everything in the repository).
+- `docs/`: specifications (`SPEC.md`, `LEAF_SPEC.md`, `LEMMA.md`), `REPORT_2026-11-26.md`, `PROOF_OVERVIEW.md`, `EXACT_VALUE.md`, `PREMISES.md`, `INDEPENDENCE.md`, `REPLAY.md`, `ISSUE_FINAL.md`, `FILING_CHECKLIST.md`.
 - `data/`: mark coordinates of the four boards, one table of cases per board, `recount.py`.
 - `exclusion/`: engine, first and reference checkers, pipeline, mark-property verifier, configurations, results (agent c1).
 - `exclusion_L0/`: producers of exclusion certificates on the board of side 28107/5000 (agents c4 and c5).
@@ -56,10 +56,10 @@ The measured output of the negative-control test is `tests/negative_control_outp
 
 ## Credit and licences
 
-Credit: Michael Lingzhi Li, Harvard Business School. The work was carried out by Claude models (Anthropic) working as agents under his direction; the AI-assistance statement is drafted in `docs/AI_ASSISTANCE_DRAFT.md`.
+Credit: Michael Lingzhi Li, Harvard Business School. The work was carried out by Claude models (Anthropic) working as agents under his direction; the AI-assistance statement is `docs/AI_ASSISTANCE.md`.
 
-Program code is licensed under the MIT licence (`LICENSE`): the source files of the checkers, engines and scripts in `exclusion/`, `exclusion_L0/`, `independent_check/`, `recheck/`, `endgame/`, `trees_f2/`, `open_case/`, `lemma/`, `search/`, `scripts/`, `tests/*.py`, `data/recount.py`, and the Lean sources in `lean/`. Documents and data are licensed under CC BY 4.0 (`LICENSE-docs`): `docs/`, `REVIEW_GUIDE.md`, the reports and reviews in every folder, `records/`, the tables in `data/` and the test certificates in `tests/certificates/`.
+Everything in this repository is licensed under the MIT licence (`LICENSE`): the programs, the Lean sources, the documents, the records, the data tables and the test certificates. The report and the programs of the outside reviewer in `REVIEW_ASTRA.md` and `review_astra/` are published with the owner's agreement under the same licence.
 
 ## Limitations
 
-Every program, verifier, audit and review in this repository was produced by Claude models (Anthropic) working as agents under the owner's direction. No human and no outside party has reviewed any of it. All authors belong to one model family, so a shared misreading of the specification cannot be excluded. The correctness of GMP, the compilers and the hardware is assumed, and the compiled Lean facts trust the Lean compiler through `native_decide`. The searches for packings below U are heuristic.
+Every program, verifier, audit and review in this repository was produced by Claude models (Anthropic) working as agents under the owner's direction. No human has reviewed any of it; a model of another family, GPT-6.2 Astra, reviewed the release on 26 November (`REVIEW_ASTRA.md`) without replaying the production runs. All authors belong to one model family, so a shared misreading of the specification cannot be excluded. The correctness of GMP, the compilers and the hardware is assumed, and the compiled Lean facts trust the Lean compiler through `native_decide`. The searches for packings below U are heuristic.

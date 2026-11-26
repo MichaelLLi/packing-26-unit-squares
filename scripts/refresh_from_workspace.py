@@ -10,7 +10,7 @@ fact production are found next to WORKSPACE (its parent folder), or in SQ26_LEAN
 
 It overwrites the copied files in this repository, and leaves the files written for the repository itself
 (README.md, STATUS.md, SUBMISSION_NOTES.md, RELEASE_CHECKLIST.md, claims.yaml, LICENSE, docs/PROOF_OVERVIEW.md,
-LICENSE-docs, docs/ISSUE_DRAFT.md, docs/INDEPENDENCE.md, docs/PREMISES.md, scripts/, tests/*.py) untouched. Rules:
+docs/ISSUE_FINAL.md, docs/FILING_CHECKLIST.md, docs/AI_ASSISTANCE.md, docs/INDEPENDENCE.md, docs/PREMISES.md, scripts/, tests/*.py) untouched. Rules:
   - only the files named in MANIFEST, LEAN and TESTSET are copied; logs folders, scratch scripts and binaries
     are never copied;
   - a file larger than 5 MB is skipped and reported, except the test certificates, which are gzipped;
@@ -42,7 +42,7 @@ NEVER = re.compile(r'(\.exe$|\.pyc$|\.pkl$|\.olean$|\.ilean$|(^|[\\/])logs?[\\/]
 
 # (destination folder, source folder relative to the workspace, list of glob patterns)
 MANIFEST = [
-    ('docs', 'coordinator', ['REPORT_2026-11-26.md', 'AI_ASSISTANCE_DRAFT.md']),
+    ('docs', 'coordinator', ['REPORT_2026-11-26.md']),
     ('docs', 'c1_exclusion', ['SPEC.md']),
     ('docs', 'f1_endgame', ['LEAF_SPEC.md']),
     ('docs', 'h1_open_piece', ['PIECES_SPEC.md']),

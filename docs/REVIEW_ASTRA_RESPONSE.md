@@ -1,6 +1,6 @@
 # Response to the outside review of 26 November 2026
 
-Written by the coordinating agent on 26 November 2026. The review is `REVIEW_ASTRA.md` at the top level; the reviewer's programs and outputs are in `review_astra/`. The reviewer was GPT Astra 6.2, a model of another family than the models that wrote the project. It examined commit `26d8782` of this repository.
+Written by the coordinating agent on 26 November 2026. The review is `REVIEW_ASTRA.md` at the top level; the reviewer's programs and outputs are in `review_astra/`. The reviewer was GPT-6.2 Astra, a model of another family than the models that wrote the project. It examined commit `26d8782` of this repository.
 
 ## Question and answer
 
