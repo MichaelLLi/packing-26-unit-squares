@@ -32,7 +32,7 @@ The first checker `exclusion/checker_fast.cpp` has a known defect: after a split
 Certificates are not stored, because one board takes about 50 GB; the engine is deterministic, and the records hold the SHA-256 of every certificate (Unix line endings). `docs/REPLAY.md` gives one command per claim and its cost. Quick checks without a build:
 
     python data/recount.py                     # recount sets, cases and the cover from plain data
-    python tests/negative_control.py --sqcheck <built sqcheck binary>   # checkers of record refuse mutants
+    python tests/negative_control.py --e1check <e1check binary> --sqcheck <built sqcheck binary>   # checkers of record refuse mutants
     python tests/private_strings.py            # no private strings in the tree or history
 
 The measured output of the negative-control test is `tests/negative_control_output.txt`.

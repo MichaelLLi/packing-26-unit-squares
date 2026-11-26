@@ -427,7 +427,7 @@ def write_testtable(rows):
          'The expected verdicts of the split test set are those of its `EXPECTED.txt`; the mutants are single changes of the '
          'accepted certificate `base_class_6_8_16_22.cert.gz` of board 1113/200 (case (6,8,16,22)), described in `mutants/damaged.txt`. '
          'Check every file with the configuration of board 1113/200 (`independent_check/cfg/n26rows_1113_200.txt`) and the unowned set in the table. '
-         'The column for `checker_fast` gives the verdict it is known to return; it is not a checker of record for certificates with a split.', '',
+         'The column for `checker_fast` gives the verdict it is known to return (split test set: `EXPECTED.txt`, Part 3; mutants: `lean/checker_author_NOTES.md`, Section 7.2); it is not a checker of record for certificates with a split.', '',
          '| file | bytes | SHA-256 | unowned set | correct verdict | checker_fast | what it is |', '|---|---|---|---|---|---|---|']
     for stored, name, n, h in rows:
         if name in exp:
@@ -437,8 +437,11 @@ def write_testtable(rows):
         elif name.startswith('base_'):
             v, u, fast, what = 'ACCEPT', '6,8,16,22', 'ACCEPT', 'accepted certificate of case (6,8,16,22), board 1113/200'
         else:
-            valid = 'valid' in dmg.get(name, '')
-            v, u, fast, what = ('ACCEPT' if valid else 'REJECT'), '6,8,16,22', 'not recorded', dmg.get(name, '')
+            # d04 and d05 lower one cut constant by one unit; the engine leaves a margin of about 108 units, so they
+            # remain valid (lean/checker_author_NOTES.md, Section 7.2, where all checkers accept them)
+            valid = 'valid' in dmg.get(name, '') or name.startswith(('d04_', 'd05_'))
+            v, u, what = ('ACCEPT' if valid else 'REJECT'), '6,8,16,22', dmg.get(name, '')
+            fast = v + ' (NOTES 7.2)'   # checker_fast, e1check and sqcheck agree on all 25 damaged copies
         L.append('| `%s` | %d | `%s` | %s | %s | %s | %s |' % (stored, n, h, u, v, fast, what))
     open(os.path.join(REPO, 'tests/certificates/TABLE.md'), 'w', newline='\n').write('\n'.join(L) + '\n')
 

@@ -82,8 +82,8 @@
  "not_covered": [
   [
    "(7,15,16,19)",
-   196,
-   384,
+   164,
+   720,
    "cells"
   ]
  ],
@@ -94,5 +94,5 @@
    "covered by the certificates without restriction lines and e1 cover_split.py for statement 1,2"
   ]
  ],
- "headers_read": 205
+ "headers_read": 222
 }

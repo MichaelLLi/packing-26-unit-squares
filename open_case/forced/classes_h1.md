@@ -1,6 +1,6 @@
 # Status of the classes at U + 2.504e-4 handled by agent h1
 
-Written by `forced/class_report.py` at 15:32:47 (clock of this PC) from the records `forced/grid_fnodes.jsonl` and `forced/local_nodes.jsonl`.
+Written by `forced/class_report.py` at 15:47:17 (clock of this PC) from the records `forced/grid_fnodes.jsonl` and `forced/local_nodes.jsonl`.
 
 Rules. The checker of record is `e1check2`. A certificate (one tree) is proved when `e1check2` accepts it and every containment leaf is verified, on the node states that `e1check2` wrote, by f1's `leafcheck.py` and by d1's verifier `d2_chk.py`. A piece with a pattern is closed when the eight statements (4 corners, groups 1 and 2) of the pattern are proved under the restriction lines of the piece; a statement is proved by its whole tree or by pieces of the tree that are all proved and keep every signature. An exclusion piece is closed when one certificate without containment leaf is proved under its restriction lines. A class is closed when every signature (one angle bin for each restricted tile) is kept by a closed piece. The statement names are corner,group with corners 0 = south-west, 1 = south-east, 2 = north-west, 3 = north-east. The column of `checker_f1` is a comparison and decides nothing.
 
@@ -15,7 +15,7 @@ Rules. The checker of record is `e1check2`. A certificate (one tree) is proved w
 | (7,10,16,19) | yes | whole class | 8 of 8; in pieces: 1,2 2,2 | one piece without restriction | 18 | 256 | 256 | 256 | yes |
 | (7,14,15,16) | yes | whole class | 8 of 8 | one piece without restriction | 8 | 65 | 65 | 65 | yes |
 | (7,14,16,21) | yes | whole class | 8 of 8 | one piece without restriction | 8 | 31 | 31 | 31 | yes |
-| (7,15,16,19) | no | none | 7 of 8: 0,1 0,2 1,1 1,2 2,1 3,1 3,2; in pieces: 1,2 | no | 0 | 0 | 0 | 0 | no |
+| (7,15,16,19) | yes | whole class | 8 of 8; in pieces: 1,2 2,2 | one piece without restriction | 50 | 294 | 294 | 294 | yes |
 | (8,13,15,16) | yes | whole class | 8 of 8 | one piece without restriction | 8 | 11 | 11 | 11 | yes |
 
 ## Pieces
@@ -44,9 +44,9 @@ Rules. The checker of record is `e1check2`. A certificate (one tree) is proved w
 | (7,10,16,19) | statement 2,2 in 4 pieces | RBINS on the tiles 16, 21 (lines in the certificate table) | A: same pattern | 4 of 4 | 4 | 4 | 0 | 380 | 85 | 85 | 85 | 107 | yes | yes (72900 signatures) |
 | (7,14,15,16) | whole class | none | A: h = (0,0,0); 0 5 3 8 25 20 28 23 11 21 12 13 17 9 24 | 8 of 8 | 8 | 8 | 0 | 756 | 65 | 65 | 65 | 317 | yes | yes |
 | (7,14,16,21) | whole class | none | A: h = (0,0,0); 0 5 3 8 25 20 28 23 11 15 12 13 17 9 24 | 8 of 8 | 8 | 8 | 0 | 180 | 31 | 31 | 31 | 63 | yes | yes |
-| (7,15,16,19) | whole class | none | A: h = (0,0,0); 0 5 3 8 25 20 28 23 11 21 12 13 17 9 24 | 6 of 7 | 6 | 6 | 0 | 2077 | 124 | 45 | 45 | 905 | no | no |
+| (7,15,16,19) | whole class | none | A: h = (0,0,0); 0 5 3 8 25 20 28 23 11 21 12 13 17 9 24 | 6 of 7 | 6 | 6 | 0 | 2077 | 124 | 45 | 45 | 905 | yes | yes |
 | (7,15,16,19) | statement 1,2 in 8 pieces | RBINS on the tiles 3, 7, 8 (lines in the certificate table) | A: same pattern | 8 of 8 | 8 | 8 | 0 | 1110 | 103 | 103 | 103 | 456 | yes | yes (19683000 signatures) |
-| (7,15,16,19) | statement 2,2 in 39 pieces | RBINS on the tiles 16, 21 (lines in the certificate table) | A: same pattern | 33 of 39 | 25 | 25 | 0 | 3315 | 298 | 90 | 90 | 1334 | yes | no |
+| (7,15,16,19) | statement 2,2 in 49 pieces | RBINS on the tiles 16, 21 (lines in the certificate table) | A: same pattern | 43 of 49 | 36 | 36 | 0 | 3839 | 366 | 147 | 147 | 1533 | yes | yes (72900 signatures) |
 | (8,13,15,16) | whole class | none | A: h = (0,1,0); 4 9 1 6 29 24 26 21 14 18 17 12 22 5 20 | 8 of 8 | 8 | 8 | 0 | 14 | 11 | 11 | 11 | 0 | yes | yes |
 
 ## Certificates
@@ -209,18 +209,27 @@ Rules. The checker of record is `e1check2`. A certificate (one tree) is proved w
 | (7,15,16,19) | statement piece qCL | 2,2 | RBINS 16 206 307; RBINS 21 0 38 | UNDECIDED | 127 | 46 | 10 | not | 0 | 0 | no |  |
 | (7,15,16,19) | statement piece qLH | 2,2 | RBINS 16 0 134; RBINS 21 135 269 | CLOSED | 163 | 61 | 21 | ACCEPT | 21 | 21 | yes | 720ad7529f37f4ae |
 | (7,15,16,19) | statement piece qLL | 2,2 | RBINS 16 0 134; RBINS 21 0 134 | CLOSED | 105 | 37 | 16 | ACCEPT | 16 | 16 | yes | f421ae06071c2e31 |
-| (7,15,16,19) | statement piece qu1a | 2,2 | RBINS 16 317 334; RBINS 21 0 17 | EXCLUDED | 5 | 3 | 0 | not | - | - | no |  |
-| (7,15,16,19) | statement piece qu1b | 2,2 | RBINS 16 317 334; RBINS 21 18 50 | EXCLUDED | 5 | 3 | 0 | not | - | - | no |  |
-| (7,15,16,19) | statement piece qu1c | 2,2 | RBINS 16 317 334; RBINS 21 475 507 | EXCLUDED | 7 | 4 | 0 | not | - | - | no |  |
-| (7,15,16,19) | statement piece qu2b | 2,2 | RBINS 16 335 352; RBINS 21 18 50 | EXCLUDED | 5 | 3 | 0 | not | 0 | 0 | no |  |
+| (7,15,16,19) | statement piece qu1a | 2,2 | RBINS 16 317 334; RBINS 21 0 17 | EXCLUDED | 5 | 3 | 0 | ACCEPT | 0 | 0 | yes | cb2ae696ce6b8ce8 |
+| (7,15,16,19) | statement piece qu1b | 2,2 | RBINS 16 317 334; RBINS 21 18 50 | EXCLUDED | 5 | 3 | 0 | ACCEPT | 0 | 0 | yes | e3e606666acc69a1 |
+| (7,15,16,19) | statement piece qu1c | 2,2 | RBINS 16 317 334; RBINS 21 475 507 | EXCLUDED | 7 | 4 | 0 | ACCEPT | 0 | 0 | yes | b841781fa49a8f6c |
+| (7,15,16,19) | statement piece qu1d | 2,2 | RBINS 16 317 334; RBINS 21 508 525 | EXCLUDED | 7 | 4 | 0 | ACCEPT | 0 | 0 | yes | bc838e4d25e130d6 |
+| (7,15,16,19) | statement piece qu2a | 2,2 | RBINS 16 335 352; RBINS 21 0 17 | CLOSED | 51 | 18 | 8 | not | 0 | 0 | no |  |
+| (7,15,16,19) | statement piece qu2b | 2,2 | RBINS 16 335 352; RBINS 21 18 50 | EXCLUDED | 5 | 3 | 0 | ACCEPT | 0 | 0 | yes | 021c01293051a0ee |
+| (7,15,16,19) | statement piece qu2c | 2,2 | RBINS 16 335 352; RBINS 21 475 507 | CLOSED | 23 | 11 | 1 | ACCEPT | 1 | 1 | yes | d81067aad8e73d2e |
+| (7,15,16,19) | statement piece qu2d | 2,2 | RBINS 16 335 352; RBINS 21 508 525 | CLOSED | 41 | 16 | 5 | not | 0 | 0 | no |  |
+| (7,15,16,19) | statement piece qu3a | 2,2 | RBINS 16 353 367; RBINS 21 0 17 | CLOSED | 25 | 10 | 3 | not | 0 | 0 | no |  |
+| (7,15,16,19) | statement piece qu3b | 2,2 | RBINS 16 353 367; RBINS 21 18 50 | CLOSED | 21 | 10 | 1 | not | 1 | 1 | no |  |
+| (7,15,16,19) | statement piece qu3c | 2,2 | RBINS 16 353 367; RBINS 21 475 507 | CLOSED | 15 | 7 | 1 | ACCEPT | 1 | 1 | yes | ca2ba3700a3e5634 |
+| (7,15,16,19) | statement piece qu3d | 2,2 | RBINS 16 353 367; RBINS 21 508 525 | CLOSED | 27 | 11 | 3 | not | 0 | 0 | no |  |
 | (7,15,16,19) | statement piece qwHH | 2,2 | RBINS 16 261 521; RBINS 21 261 521 | UNDECIDED | 177 | 67 | 17 | not | 0 | 0 | no |  |
 | (7,15,16,19) | statement piece qwHL | 2,2 | RBINS 16 261 521; RBINS 21 0 260 | UNDECIDED | 190 | 69 | 19 | not | 0 | 0 | no |  |
-| (7,15,16,19) | statement piece qy1a | 2,2 | RBINS 16 177 367; RBINS 21 0 109 | CLOSED | 127 | 51 | 13 | not | 0 | 0 | no |  |
+| (7,15,16,19) | statement piece qy1a | 2,2 | RBINS 16 177 367; RBINS 21 0 109 | CLOSED | 127 | 51 | 13 | ACCEPT | 13 | 13 | yes | aa4c04245b20f445 |
 | (7,15,16,19) | statement piece qy1b | 2,2 | RBINS 16 177 367; RBINS 21 110 176 | EXCLUDED | 1 | 1 | 0 | ACCEPT | 0 | 0 | yes | e80054eaae032f64 |
 | (7,15,16,19) | statement piece qy1c | 2,2 | RBINS 16 177 367; RBINS 21 177 367 | EXCLUDED | 1 | 1 | 0 | ACCEPT | 0 | 0 | yes | 06722620005ffc91 |
-| (7,15,16,19) | statement piece qy1d | 2,2 | RBINS 16 177 367; RBINS 21 368 525 | CLOSED | 91 | 36 | 10 | not | 0 | 0 | no |  |
+| (7,15,16,19) | statement piece qy1d | 2,2 | RBINS 16 177 367; RBINS 21 368 525 | CLOSED | 91 | 36 | 10 | ACCEPT | 10 | 10 | yes | 0e7e5881423e1179 |
 | (7,15,16,19) | statement piece qy2b | 2,2 | RBINS 16 368 525; RBINS 21 110 176 | EXCLUDED | 1 | 1 | 0 | ACCEPT | 0 | 0 | yes | d1b3d2c2eb84e74c |
 | (7,15,16,19) | statement piece qy2c | 2,2 | RBINS 16 368 525; RBINS 21 177 367 | EXCLUDED | 1 | 1 | 0 | ACCEPT | 0 | 0 | yes | 9219bce485d607d6 |
+| (7,15,16,19) | statement piece qy2d | 2,2 | RBINS 16 368 525; RBINS 21 368 525 | CLOSED | 151 | 48 | 28 | not | 0 | 0 | no |  |
 | (7,15,16,19) | statement piece qz1a | 2,2 | RBINS 16 177 241; RBINS 21 0 50 | EXCLUDED | 7 | 4 | 0 | ACCEPT | 0 | 0 | yes | cb7dff44e69febc7 |
 | (7,15,16,19) | statement piece qz1b | 2,2 | RBINS 16 177 241; RBINS 21 51 176 | EXCLUDED | 7 | 4 | 0 | ACCEPT | 0 | 0 | yes | 338a590b3e065b73 |
 | (7,15,16,19) | statement piece qz1c | 2,2 | RBINS 16 177 241; RBINS 21 177 474 | EXCLUDED | 9 | 5 | 0 | ACCEPT | 0 | 0 | yes | ccca08038834db88 |
@@ -229,9 +238,10 @@ Rules. The checker of record is `e1check2`. A certificate (one tree) is proved w
 | (7,15,16,19) | statement piece qz2b | 2,2 | RBINS 16 242 316; RBINS 21 51 176 | EXCLUDED | 7 | 4 | 0 | ACCEPT | 0 | 0 | yes | 60ea5ae5dec1364f |
 | (7,15,16,19) | statement piece qz2c | 2,2 | RBINS 16 242 316; RBINS 21 177 474 | EXCLUDED | 9 | 5 | 0 | ACCEPT | 0 | 0 | yes | cab8adf7183b59c9 |
 | (7,15,16,19) | statement piece qz2d | 2,2 | RBINS 16 242 316; RBINS 21 475 525 | EXCLUDED | 7 | 4 | 0 | ACCEPT | 0 | 0 | yes | 31a3a2341b83e00c |
+| (7,15,16,19) | statement piece qz3a | 2,2 | RBINS 16 317 367; RBINS 21 0 50 | CLOSED | 163 | 64 | 18 | not | 0 | 0 | no |  |
 | (7,15,16,19) | statement piece qz3b | 2,2 | RBINS 16 317 367; RBINS 21 51 176 | EXCLUDED | 7 | 4 | 0 | ACCEPT | 0 | 0 | yes | c14b3ddf412c1959 |
 | (7,15,16,19) | statement piece qz3c | 2,2 | RBINS 16 317 367; RBINS 21 177 474 | CLOSED | 27 | 13 | 1 | ACCEPT | 1 | 1 | yes | 2f523a9349d433a1 |
-| (7,15,16,19) | statement piece qz3d | 2,2 | RBINS 16 317 367; RBINS 21 475 525 | CLOSED | 89 | 35 | 10 | not | 0 | 0 | no |  |
+| (7,15,16,19) | statement piece qz3d | 2,2 | RBINS 16 317 367; RBINS 21 475 525 | CLOSED | 89 | 35 | 10 | ACCEPT | 10 | 10 | yes | a956024fd10977ac |
 | (7,15,16,19) | statement piece qz4a | 2,2 | RBINS 16 368 418; RBINS 21 0 50 | CLOSED | 63 | 21 | 11 | ACCEPT | 11 | 11 | yes | c8523e37125be5f0 |
 | (7,15,16,19) | statement piece qz4b | 2,2 | RBINS 16 368 418; RBINS 21 51 176 | EXCLUDED | 7 | 4 | 0 | ACCEPT | 0 | 0 | yes | 2c0aa4d3b1096a99 |
 | (7,15,16,19) | statement piece qz4c | 2,2 | RBINS 16 368 418; RBINS 21 177 474 | CLOSED | 13 | 6 | 1 | ACCEPT | 1 | 1 | yes | 3a05771e863c8510 |
@@ -239,7 +249,7 @@ Rules. The checker of record is `e1check2`. A certificate (one tree) is proved w
 | (7,15,16,19) | statement piece qz5a | 2,2 | RBINS 16 419 525; RBINS 21 0 50 | CLOSED | 95 | 26 | 22 | ACCEPT | 22 | 22 | yes | ac3c6269ee21b1a4 |
 | (7,15,16,19) | statement piece qz5b | 2,2 | RBINS 16 419 525; RBINS 21 51 176 | CLOSED | 27 | 13 | 1 | ACCEPT | 1 | 1 | yes | be785ddc918bcb4f |
 | (7,15,16,19) | statement piece qz5c | 2,2 | RBINS 16 419 525; RBINS 21 177 474 | CLOSED | 45 | 15 | 8 | ACCEPT | 8 | 8 | yes | e392fedcb6feb358 |
-| (7,15,16,19) | statement piece qz5d | 2,2 | RBINS 16 419 525; RBINS 21 475 525 | CLOSED | 67 | 13 | 21 | not | 0 | 0 | no |  |
+| (7,15,16,19) | statement piece qz5d | 2,2 | RBINS 16 419 525; RBINS 21 475 525 | CLOSED | 67 | 13 | 21 | ACCEPT | 21 | 21 | yes | 9ff335e22b1f806a |
 | (8,13,15,16) | whole class | 0,1 | none | CLOSED | 1 | 0 | 1 | ACCEPT | 1 | 1 | yes | 0ab0e658dc842bee |
 | (8,13,15,16) | whole class | 0,2 | none | CLOSED | 1 | 0 | 1 | ACCEPT | 1 | 1 | yes | 0ab0e658dc842bee |
 | (8,13,15,16) | whole class | 1,1 | none | CLOSED | 5 | 0 | 3 | ACCEPT | 3 | 3 | yes | d16641411058be4e |

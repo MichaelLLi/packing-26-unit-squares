@@ -77,7 +77,14 @@ for src, pat in (('f1', os.path.join(E1, 'out', 'f1_*.jsonl')), ('f1', os.path.j
                          cert_sha256=sha, sha_in_producer_record=('yes' if sha in prod_sha else ('no' if sha else '')), chk=r.get('chk', ''),
                          engine_result=r.get('engine_result'), note='' if r.get('verdict') in ('ACCEPT', 'REJECT') else str(r.get('verdict'))))
 # ---- h1 (my run on the stored files)
-for f, r in jl(os.path.join(G, 'e2', 'h1', 'out', '*.jsonl')):
+def h1_records():
+    # my records of h1's stored files: those on the cluster, and those that h1 keeps only on this PC (forced\certs)
+    for pat in (os.path.join(G, 'e2', 'h1', 'out', '*.jsonl'), os.path.join(E2, 'local', 'h1', 'out', '*.jsonl')):
+        for f, r in jl(pat):
+            yield f, r
+
+
+for f, r in h1_records():
     if r.get('rec') != 'e2_chk_stored':
         continue
     c = counts(r.get('e1check2')); pr = prod_sha.get(r['sha256']) or prod_sha.get(r['sha256_lf']) or []
@@ -129,7 +136,7 @@ with open(os.path.join(E2, 'trees_e1check2.csv'), 'w', newline='') as f:
 # ---- leaf-domain files of f2 and h1: copy and manifest
 copied = 0; clash = []
 man = []
-for src, d in (('f2', os.path.join(G, 'e2', 'f2', 'chk_e1')), ('f2', os.path.join(E2, 'local', 'f2', 'chk_e1')), ('h1', os.path.join(G, 'e2', 'h1', 'chk_e1'))):
+for src, d in (('f2', os.path.join(G, 'e2', 'f2', 'chk_e1')), ('f2', os.path.join(E2, 'local', 'f2', 'chk_e1')), ('h1', os.path.join(G, 'e2', 'h1', 'chk_e1')), ('h1', os.path.join(E2, 'local', 'h1', 'chk_e1'))):
     byname = {r['chk']: r for r in rows if r['source'] == src}
     for f in sorted(glob.glob(os.path.join(d, '*.chk'))):
         b = os.path.basename(f); txt = open(f, newline='').read(); lines = txt.replace('\r\n', '\n').strip().split('\n'); last = lines[-1] if lines else ''

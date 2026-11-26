@@ -1,25 +1,24 @@
 {
- "refreshed_at": "2026-11-26 15:35 Eastern Standard Time",
+ "refreshed_at": "2026-11-26 15:49 Eastern Standard Time",
  "note": "counts read from the workspace at the time of the refresh; they are still moving",
  "independent_recheck_board_28107_5000": {
   "classes": 13755,
   "symmetries": 2,
   "groups": {
-   "excluded": 13679,
-   "neither": 23,
-   "trees": 52,
+   "excluded": 13703,
+   "trees": 51,
    "pieces": 1
   },
   "excluded_by_source_of_first_record": {
    "c1": 12788,
    "c4": 488,
-   "c5": 403
+   "c5": 427
   },
-  "excluded_with_splits": 381,
+  "excluded_with_splits": 404,
   "records": {
    "c1 ACCEPT": 12788,
    "c4 ACCEPT": 488,
-   "c5 ACCEPT": 702
+   "c5 ACCEPT": 756
   },
   "records_not_as_expected": [],
   "n_records_not_as_expected": 0,
@@ -29,21 +28,21 @@
    "c5": 757
   },
   "producers_hold_union": 13704,
-  "held_by_a_producer_and_not_yet_accepted_by_e1check_in_my_records": 25,
+  "held_by_a_producer_and_not_yet_accepted_by_e1check_in_my_records": 1,
   "held_not_yet_rechecked_by_producer": {
    "c1": 0,
    "c4": 0,
-   "c5": 25
+   "c5": 1
   },
   "neither_and_not_held_by_any_exclusion_producer": 0
  },
  "lean_exclusion_facts": {
-  "compiled": 2844,
+  "compiled": 2896,
   "submitted": 13704,
   "failed": 0,
   "source": "FACTS_STATUS.md"
  },
- "lean_final_L0Index_chunks": 10,
+ "lean_final_L0Index_chunks": 29,
  "record_zips": {
   "records/first_checker_s565.zip": 40,
   "records/first_checker_s558.zip": 30,
@@ -53,7 +52,7 @@
   "records/independent_checker_s560.zip": 101,
   "records/producers_L0.zip": 135,
   "records/independent_checker_L0.zip": 445,
-  "records/trees_L0.zip": 1040,
+  "records/trees_L0.zip": 1074,
   "records/split_certificates_lean.zip": 35
  },
  "sha256": {
@@ -64,14 +63,14 @@
   "records/independent_checker_s558.zip": "35e1a9ec37e80a4423fbcd39892407808912da7d1df800409a44d0e5e208298c",
   "records/independent_checker_s560.zip": "2b197b2303b5449dc8c82657982035962fbf21b80f5b10d7dd89326f248cca3f",
   "records/producers_L0.zip": "aa0eb31d3d0093329aff32cbc30358d802cb60b4ebae6406e009c15a0a2c205f",
-  "records/independent_checker_L0.zip": "d6f401c18ebc06defaabe537a7ac915888b78c2b36efe7d8f932b6ed2ec1802f",
-  "records/trees_L0.zip": "9a972cbb0b4787ac00ed8842b5d7a6ea06c9676523a6e8a55fb6f52b7cff2f03",
+  "records/independent_checker_L0.zip": "efdb0aa4f109025f8f088f8431d7c14864d47b2d2c4175710c965bdab833bd2e",
+  "records/trees_L0.zip": "9c0013959f706630c6ee526775d00d59cf5c8f7ae89fbc19da4b0ebfdb3dc8a3",
   "records/split_certificates_lean.zip": "d408579f2edcf0a8b8ed95778fe2201c8009b231f622402b97b1692479489004",
-  "data/boards.json": "0f3455361e7eca405c5d424f0eaf341fe9eb4d01497db74b568cdfc2746afd87",
+  "data/boards.json": "de245852a097135279822c322b92e4708234bd5e3a3b44a5c26c74396a57e0f3",
   "data/cases_1113_200.csv": "1586c37c869777c4e969620387dfd0eb5c94d8aaf88f4d7db7f1ebed5c76c90f",
   "data/cases_279_50.csv": "0647e5825e6ff20702ae1068b97a3e0dc98aebc28e8a10bdb267155127eaeb8d",
-  "data/cases_28107_5000.csv": "e7ae1baa5a707d25264f4852f940bc8593ca77dd832bff7992b56b74ec667f9e",
-  "data/cases_28107_5000_status.csv": "4595f81c20322da3dfa29e47bbefb6b545d122490f7b0ffb9b6f71f7dce9447f",
+  "data/cases_28107_5000.csv": "0bfdc3b36936e57ca609500156989d6a3e5fca05ea18862966a62754b70c5c2f",
+  "data/cases_28107_5000_status.csv": "470bbdb3bc22f1380714abace2be2b0921db8d4e19e954297cb2b8fc9294ef23",
   "data/cases_28_5.csv": "471ead0eb3e0b84bfa545b9a0e11fc081ccee00d65a086a7043cefc08b15ed95",
   "data/recount.py": "a053f0eb8f6a81db707ab447f29b2b3d83cf3f2cdd4b8879248a73bb4d0356dc"
  }

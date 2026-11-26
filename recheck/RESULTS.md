@@ -1,6 +1,6 @@
 # Re-check after the defect in the first checker (agent e2)
 
-Written on 26 November 2026 at 14:50. Agent e2 continues the work of agent e1, the independent certificate checker. The figures are the state of my records at 14:47, except those of the Lean run (finding 2 and the table of finding 3), which are of 14:37. Three arrays were still running on the cluster at that time; they are named in the findings and in the section on running work.
+Written on 26 November 2026 at 16:00. Agent e2 continues the work of agent e1, the independent certificate checker. The figures for the board L0 and for the lemma trees are the state of my records at 15:52; those of the Lean run are of 15:52 as well. One class of L0 is still being worked on by its producer, agent h1, and is named in the answer.
 
 ## Question and answer
 
@@ -8,11 +8,11 @@ The question is what remains established now that the first checker, `checker_fa
 
 **The checkers of record are sound against the defect.** `e1check` and `e1check2` gave the correct verdict on all 18 test files: they rejected the 12 false split certificates (6 of the permanent test set, 6 that I built with restriction lines and containment leaves) and the control that must fail, and they accepted the 5 valid controls. I read the source of `e1check` and the additions of `e1check2` for a stored result that could pass from the first child of a split to the second. There is none.
 
-**Boards 1113/200, 279/50 and 28/5 stand.** Every class of each board has a certificate that `e1check` accepted with the recorded hash (e1's result), and this result does not use the defective checker. Of the 41,265 certificates on the three boards, 40,383 have no split and are accepted by two checkers that are sound for them (`e1check` and `checker_fast`). Of the 882 certificates with a split, 147 are now also accepted by the Lean checker `sqcheck`; the other 735 rest on `e1check` alone until the run in progress ends.
+**Boards 1113/200, 279/50 and 28/5 stand.** Every class of each board has a certificate that `e1check` accepted with the recorded hash (e1's result), and this result does not use the defective checker. Of the 41,265 certificates on the three boards, 40,383 have no split and are accepted by two checkers that are sound for them (`e1check` and `checker_fast`). Of the 882 certificates with a split, LEAN_N are now also accepted by the Lean checker `sqcheck`; the other LEAN_REST rest on `e1check` alone until that run ends.
 
-**Board L0 = 28107/5000 is not settled, and no certificate was rejected.** On my records, 13,431 of the 13,755 classes have an exclusion certificate accepted by `e1check` with the recorded hash. A further 59 classes are covered by statement trees accepted by `e1check2`, subject to the verification of their containment leaves. Two classes have accepted trees that do not yet cover the class, and 263 classes have neither. Of these 263, agent c5 holds an exclusion certificate for 247, whose regeneration is running; 16 classes appear in no producer's list that I hold.
+**Board L0 = 28107/5000: 13,754 of the 13,755 classes are closed on my records, and no certificate was rejected.** `e1check` accepted an exclusion certificate with the recorded hash for 13,704 classes, which is every class that the producers c1, c4 and c5 hold. A further 50 classes are covered by statement trees that `e1check2` accepted, and every containment leaf of these trees is verified by reviewer d1's verifier on the leaf-domain files that `e1check2` wrote. One class is not closed: (7,15,16,19), where the accepted certificates do not yet cover statement (2,2); agent h1 is still producing pieces for it.
 
-**Lemma trees: every certificate that a producer reports as closed is accepted.** `e1check2` accepted 381 trees of agent f1 (e1's run), all 200 trees of agent f2 (regenerated, each with f2's recorded hash) and all 172 stored certificate files of agent h1. The accepted certificates cover 71 of the 73 classes that the three agents treat by trees. A tree counts only together with a verification of its containment leaves on my leaf-domain files, which I do not run.
+**Lemma trees: every certificate that a producer reports as closed is accepted.** `e1check2` accepted 381 trees of agent f1 (e1's run), all 200 trees of agent f2 (regenerated, each with f2's recorded hash) and all H1_N stored certificate files of agent h1 that existed at 15:52. The accepted certificates cover 72 of the 73 classes that the three agents treat by trees.
 
 ## Setup
 
@@ -21,6 +21,8 @@ The question is what remains established now that the first checker, `checker_fa
 **Checkers.** `e1check` (exclusion certificates) and `e1check2` (trees) were written by e1 from the specifications. `sqcheck` is the Lean 4 checker of agent L3; I use it as a third program and do not rely on its soundness proof, which is in progress elsewhere. `checker_fast` (agent c1) and `checker_f1` (agent f1) are the first checkers; I did not open their sources.
 
 **Method of re-check.** A certificate is regenerated with the producer's engine at the recorded setting, its SHA-256 is compared with the producer's record, and my checker is run on the file. For agent h1, whose certificates are stored, my checker is run on the stored file and the hash is compared with h1's record. A class counts as excluded only if the hash is equal, `e1check` prints ACCEPT, and the USED set equals the complement of the unassigned set. The engines and drivers are used as generators only.
+
+**Cover check and leaves.** For a class treated by trees, `trees\cover_bins.py` decides from the restriction lines in the headers of the accepted certificates whether every family of the class lies in a piece with eight accepted statements of one pattern, or in a piece that an accepted certificate without containment leaves excludes. The containment leaves are verified by reviewer d1's program `d2_chk.py`, unchanged, on the leaf-domain files that `e1check2` wrote: the coordinator ran it on the files of f1 and f2, and I ran it on the files of h1 with a copy of the coordinator's driver (`trees\leaves_d1.py`). I neither wrote nor reviewed d1's verifier.
 
 ## Findings
 
@@ -64,9 +66,9 @@ The one cache of the program, `geo_cache`, holds the inner shapes and thresholds
 
 The three boards have 882 certificates with a split: 6, 19 and 857. Of these, 633 are the ones that c1's records flag with a positive cache counter (0, 6 and 627). My helper e2a regenerates each of the 882 with e1's pipeline, compares the hash with c1's record, and runs `e1check` and `sqcheck_pool --fast` on the same file. The flagged certificates run first.
 
-At 14:37, 147 certificates were recorded: all 6 flagged ones of board 279/50 and 141 of the 627 flagged ones of board 28/5. For all 147 the engine excluded the class at the recorded level, the hash equals c1's, both checkers print ACCEPT, the two USED sets are equal and equal to the complement of the unassigned set, and the two checkers count the same cuts, splits and leaves (549 splits and 38,971,538 cuts in total). The false certificate `memo_split.cert` was rejected by `sqcheck` and by `sqcheck_pool` in the test job.
+At 15:52, LEAN_N certificates were recorded: all 6 flagged ones of board 279/50 and LEAN_28 of the 627 flagged ones of board 28/5. For all LEAN_N the engine excluded the class at the recorded level, the hash equals c1's, both checkers print ACCEPT, the two USED sets are equal and equal to the complement of the unassigned set, and the two checkers count the same cuts, splits and leaves (LEAN_SPLITS splits and LEAN_CUTS cuts in total). The false certificate `memo_split.cert` was rejected by `sqcheck` and by `sqcheck_pool` in the test job.
 
-The run is slower than planned. `sqcheck_pool` needs about 2 ms per cut on these certificates, against 0.31 ms on the two certificates timed earlier. One possible explanation is that the certificates with splits use 128 bins and consist to about one half of overlap cuts, whose cost grows with the number of bins. Consequently the 882 certificates need about 140 CPU-hours, of which 24 are spent. The array `e2a` (job 3324759) continues with 12 tasks at a time; records are in `t2_sqcheck\records` and the table is `t2_sqcheck\split_certs.csv`.
+The run is slower than planned and will not end today. `sqcheck_pool` needs about 2 ms per cut on these certificates, against 0.31 ms on the two certificates timed earlier. One possible explanation is that the certificates with splits use 128 bins and consist to about one half of overlap cuts, whose cost grows with the number of bins. Consequently the 882 certificates need about 140 CPU-hours. At 15:20 the coordinator narrowed the array `e2a` (job 3324759) to 8 tasks at a time, in favour of the Lean facts of the board L0; it continues at that rate. Records are in `t2_sqcheck\records` and the table is `t2_sqcheck\split_certs.csv`.
 
 ### 3. Which statement rests on which checkers, boards 1113/200, 279/50 and 28/5
 
@@ -79,38 +81,44 @@ The table says how many certificates have a second sound checker. A certificate 
 | classes, all accepted by `e1check` with the recorded hash | 13,755 | 13,755 | 13,755 |
 | certificate without a split: `e1check` and `checker_fast` | 13,749 | 13,736 | 12,898 |
 | certificate with a split | 6 | 19 | 857 |
-| of these, also accepted by `sqcheck` at 14:37 | 0 | 6 | 141 |
-| of these, on `e1check` alone at 14:37 | 6 | 13 | 716 |
+| of these, also accepted by `sqcheck` at 15:52 | 0 | 6 | LEAN_28 |
+| of these, on `e1check` alone at 15:52 | 6 | 13 | LEAN_28REST |
 
 ### 4. Board L0 = 28107/5000: exclusion certificates
 
-At 14:47 my records hold an exclusion certificate accepted by `e1check` for 13,431 of the 13,755 classes: 12,788 from c1's sweep, 488 from c4's records and 155 from c5's. Each was regenerated with the recorded hash, and each has USED equal to the complement of the unassigned set. No certificate was rejected, no hash differs, and the engine excluded every class that was run. The re-check of c1's sweep and of c4's records is complete: all 12,788 classes of c1's list and all 488 of c4's list are accepted. Of the 13,431 certificates, 231 contain a split (123 from c4's records, 108 from c5's); in my records these rest on `e1check` alone.
+`e1check` accepted a regenerated exclusion certificate for every class that a producer holds: 13,704 classes. The table gives the three producers. Each certificate was regenerated with the recorded hash and has USED equal to the complement of the unassigned set. No certificate was rejected, no hash differs, and the engine excluded every class that was run.
 
-Agent c5 holds more than I have re-checked. Its manifest names 732 classes; together with the lists of c1 and c4 the producers name 13,686 different classes. Of the 263 classes that are neither excluded nor treated by trees in my records, 247 are held by c5. The arrays `e2c5n` (c5's 237 certificates without a split) and `e2c5s` (c5's 495 certificates with a split) regenerate them from the manifest, which names the engine, the grid file and the hash of each class. At 14:47, 250 of c5's 732 certificates were recorded, 73 without a split and 177 with one, all accepted with the expected hash.
+| | c1 (sweep) | c4 | c5 (final manifest of 14:25) |
+|---|---|---|---|
+| classes the producer holds | 12,788 | 488 | 757 |
+| regenerated with the recorded hash | 12,788 | 488 | 757 |
+| accepted by `e1check` | 12,788 | 488 | 757 |
+| rejected | 0 | 0 | 0 |
+| of the accepted certificates, with a split | 0 | 123 | C5_SPLIT |
 
-`e1check` handles c5's largest certificate without difficulty. Class (7,14,16,21), with 1,052 bins, 3,274,114 cuts and 136.7 MB, took 547 s to regenerate and 824 s to check, and the larger of the two processes used 2.1 GB of memory. The 250 certificates together took 2.9 hours of engine time and 4.2 hours of `e1check`.
+The three lists overlap, and together they name 13,704 different classes. The 13,704 accepted certificates that the count uses contain a split in EXCL_SPLIT cases; in my records these rest on `e1check` alone. c5 reports that `e1check` also accepted its certificates with a split in its own pipeline, which is a second run of the same program and not a second checker. I ran `sqcheck` on no certificate of L0; agent L3 runs it on that board.
 
-The remaining 16 classes are in none of the three lists that I hold: (0,11,17,27), (0,11,17,28), (0,11,17,29), (0,11,18,20), (0,11,18,27), (0,11,18,28), (0,11,18,29), (0,11,19,22), (0,11,20,23), (0,11,20,27), (2,15,18,22), (2,15,18,24), (2,15,19,22), (5,11,13,22), (5,11,14,16), (5,11,14,20). My copies of the lists date from 13:50 (c1, c4) and 14:00 (c5), so a producer may have closed some of them since.
+`e1check` handles c5's largest certificates without difficulty. The largest one, class (7,14,16,21) with 1,052 bins, 3,274,114 cuts and 136.7 MB, took 547 s to regenerate and 824 s to check, and the larger of the two processes used 2.1 GB of memory. c5's 757 certificates together took C5_ENG hours of engine time and C5_CHK hours of `e1check`, against the 55 minutes per certificate that c5 reports for `checker_fast` on the largest ones.
 
 ### 5. Lemma trees: verdicts of `e1check2`
 
-`e1check2` accepted every tree that a producer reports as closed: 753 certificate files in 73 classes, with no rejection. The table gives the three sources; class (10,12,13,19) is treated by f1 and by h1.
+`e1check2` accepted every tree that a producer reports as closed: TREES_N certificate files in 73 classes, with no rejection. The table gives the three sources; class (10,12,13,19) is treated by f1 and by h1.
 
 | | f1 | f2 | h1 |
 |---|---|---|---|
-| certificates the producer holds as closed | 381 | 200 | 172 stored files |
-| checked by `e1check2` | 381 (e1's run) | 200 | 172 |
-| accepted | 381 | 200 | 172 |
+| certificate files | 381 | 200 | H1_N stored files |
+| checked by `e1check2` | 381 (e1's run) | 200 | H1_N |
+| accepted | 381 | 200 | H1_N |
 | rejected | 0 | 0 | 0 |
-| hash equal to the producer's record | not recorded by f1 | 200 | 171 |
+| hash equal to the producer's record | not recorded by f1 | 200 | H1_HASH |
 | classes | 39 | 25 | 10 |
-| with restriction lines | 71 | 0 | 126 |
-| with at least one split | 169 | 47 | 136 |
-| containment leaves | 1,902 | 668 | 778 |
-| exclusion leaves | 1,666 | 27 | 4,711 |
-| cuts | 195,221,620 | 95,366,007 | 157,150,965 |
+| with restriction lines | 71 | 0 | H1_RESTR |
+| with at least one split | 169 | 47 | H1_SPLIT |
+| containment leaves | 1,902 | 668 | H1_HLEAVES |
+| exclusion leaves | 1,666 | 27 | H1_ELEAVES |
+| cuts | 195,221,620 | 95,366,007 | H1_CUTS |
 
-For f1 the records carry no hash, so e1 compared the engine result, the node count, the step count and the file size instead, which agreed for all 381. For f2 the regenerated file has f2's recorded hash for all 200 trees. For h1 the stored file has the hash of h1's record under the same file name for 171 files; the one exception, `c13_14_15_16_h1B_n6_sel1_2_pB`, belongs to a piece (pB) that h1 does not count as closed. Nine of h1's files are byte-identical second copies (extension `.e1cert`), and the sums of the h1 column count them twice. The largest file, statement (2,2) of class (7,14,15,16) with 212 MB, is accepted like the others.
+For f1 the records carry no hash, so e1 compared the engine result, the node count, the step count and the file size instead, which agreed for all 381. For f2 the regenerated file has f2's recorded hash for all 200 trees. For h1 the stored file has the hash of h1's record under the same file name for all files but one; the exception, `c13_14_15_16_h1B_n6_sel1_2_pB`, belongs to a piece (pB) that h1 does not count as closed and that no cover uses. Nine of h1's files are byte-identical second copies (extension `.e1cert`), and the sums of the h1 column count them twice.
 
 The seven classes that f2's collector lists as accepted by `checker_f1` only, (5,8,17,22), (7,12,14,21), (8,10,14,17), (10,14,16,18), (11,13,14,15), (5,13,19,22) and (7,10,14,16), have all eight trees accepted by `e1check2`, each with f2's hash. Of f2's 200 trees, 47 contain a split, so `checker_f1` does not count for them and `e1check2` is their only checker. I ran 41 trees of six of these classes a second time on this PC: all 41 are accepted, each has the hash of the cluster run, and the leaf blocks of the two leaf-domain files are identical.
 
@@ -118,56 +126,93 @@ The full table is `trees_e1check2.csv`, one row per certificate: source, class, 
 
 ### 6. Cover of the classes by accepted certificates
 
-Of the 73 classes with accepted trees, 71 are covered by the certificates that `e1check2` accepted: 38 of f1, 25 of f2, 7 of h1, and class (10,12,13,19) by certificates of f1 and h1 together. A class is covered when every family lies in a piece for which the eight statements of one pattern have an accepted certificate, or in a piece that an accepted certificate without containment leaves excludes. `trees\cover_bins.py` checks this from the restriction lines in the headers of the accepted certificates. An atom is a choice of one bin for every restricted tile; every family realises an atom, so the class is covered if every atom is.
+Of the 73 classes with accepted trees, 72 are covered by the certificates that `e1check2` accepted: 38 of f1, 25 of f2, 8 of h1, and class (10,12,13,19) by certificates of f1 and h1 together. The check works on atoms. For every tile that some certificate of the class restricts, the ends of all ranges of bins cut the angle axis into cells, and an atom is a choice of one cell for every restricted tile. Every family realises an atom, and it satisfies the restrictions of every certificate whose ranges contain the atom, so the class is covered if every atom is. When all restricted certificates of a class share one angle grid, ranges are compared by bin index and atoms are counted in bins. When the grids differ, each range is taken as the exact interval of t = tan(theta/2) between its first and last breakpoint, read from the GRID lines of the stored file. The two modes agree on the classes where both apply, and each reports exactly the atoms of a piece that I leave out as a test (`trees\tests`).
 
-For 63 classes (38 of f1, 25 of f2) the cover is the plain case of eight accepted trees without restriction lines. The 7 classes of h1 are (7,14,16,21) and (8,13,15,16), with eight unrestricted trees each; (7,10,16,19), where statements (1,2) and (2,2) are split into 8 and 4 pieces by bin restrictions on five tiles and all 270^5 atoms are covered; (7,14,15,16), where statement (2,2) is split into 4 pieces on two tiles and all 72,900 atoms are covered; and the three classes with two patterns, (10,13,14,16), (10,13,16,19) and (13,14,15,16). In each of these three, the pieces pA (pattern A, eight statements), pB2 (pattern B, eight statements) and pX (one certificate without containment leaves) cover all 72,900 atoms of the two restricted tiles 8 and 17, and no atom needs statements of two different patterns.
+For 63 classes (38 of f1, 25 of f2) the cover is the plain case of eight accepted trees without restriction lines. The 8 classes of h1 are the following.
 
-Class (10,12,13,19) is covered by certificates of one pattern from two agents. Six statements have accepted trees without restriction lines, from f1 on 270 bins and from h1 on 542 bins. Statement (0,2) has h1's tree `full02_x4`, whose only restriction line, `RBINS 5 0 541`, keeps all 542 bins and so restricts nothing. Statement (1,2) is covered by f1's 34 accepted pieces with half-plane restrictions: e1's `cover_split.py` found all 1,166,400 atoms of that statement covered by accepted pieces whose headers equal the cover file. The pieces of statement (0,2) on the other angle grids are therefore not needed, and I did not check their cover.
+| class | accepted certificates | cover |
+|---|---|---|
+| (7,14,16,21), (8,13,15,16) | 8 each | eight trees without restriction lines |
+| (10,13,14,16), (10,13,16,19), (13,14,15,16) | 24, 17, 20 | pieces pA (pattern A), pB2 (pattern B) and pX (exclusion) cover all 72,900 atoms of the tiles 8 and 17; no atom needs statements of two patterns |
+| (7,10,16,19) | 18 | statements (1,2) and (2,2) in 8 and 4 pieces on five tiles; all 270^5 atoms covered |
+| (7,14,15,16) | 12 | statement (2,2) in 4 pieces on two tiles; all 72,900 atoms covered |
+| (5,13,14,22) | 29 | statements (0,2), (1,2), (2,2) and (3,2) in pieces on ten tiles; all 1,024 atoms covered |
 
-Twelve of the 71 covered classes also have an exclusion certificate of c5 that `e1check` accepted, so they are counted as excluded in finding 4, and 59 classes rest on trees alone: 38 of f1, 15 of f2, 5 of h1 and class (10,12,13,19).
+Class (5,13,14,22) is covered, and its statement (0,2) is the only place where two angle grids meet. All 29 files are accepted, each with the hash that h1 lists, and all belong to one pattern. Ten tiles are restricted, each cut once at t = 434334/1048576, the tangent of 22.5 degrees, which is a breakpoint of both grids (bin 135 of 270 and bin 261 of 522). Statement (0,2) has one piece on the 270-bin grid and four on the 522-bin grid; the four quadrants on the 522-bin grid cover it alone, so the piece qLL on the 270-bin grid is not needed. All 29 certificates contain a split, so `e1check2` is their only tree checker.
 
-Two classes are not covered on my records. h1's own table lists both as not closed.
+Class (10,12,13,19) is covered by certificates of one pattern from two agents. Six statements have accepted trees without restriction lines, from f1 on 270 bins and from h1 on 542 bins. Statement (0,2) has h1's tree `full02_x4`, whose only restriction line, `RBINS 5 0 541`, keeps all 542 bins and so restricts nothing. Statement (1,2) is covered by f1's 34 accepted pieces with half-plane restrictions: e1's `cover_split.py`, which I ran again at 13:55 on e1's records, finds all 1,166,400 atoms of that statement covered by accepted pieces whose headers equal the cover file. The 25 exclusion pieces of statement (0,2) on other angle grids are therefore not needed, and I did not check their cover.
 
-| class | accepted certificates | atoms not covered | at the first atom that is not covered |
-|---|---|---|---|
-| (5,13,14,22) | 20 | all 270^6 | statements (0,2) and (2,2) have no accepted certificate |
-| (7,15,16,19) | 13 | 986,487,356,250 of 1,434,890,700,000 | statement (2,2) has no accepted certificate |
+Class (7,15,16,19) is not covered. C7_TEXT
 
-### 7. Leaf-domain files
+Twenty-two of the 72 covered classes also have an exclusion certificate of c5 that `e1check` accepted, so they are counted as excluded in finding 4, and 50 classes rest on trees alone: 38 of f1, 5 of f2, 6 of h1 and class (10,12,13,19).
 
-`e1_checker\chk_e1` now holds 753 leaf-domain files written by `e1check2`: the 381 of e1's run and 372 of mine (200 for f2, 172 for h1). `chk_e2_manifest.json` lists the 372 with class, statement, piece, pattern file, restriction lines, the number of containment-leaf blocks and hashes; the number of blocks equals the counter of the checker's final line in every file. e1's `chk_e1_manifest.json` still lists the 381. None of the trees proves its statement before a leaf verifier has accepted every block of its file for the pattern and statement named in the manifest.
+### 7. Containment leaves
+
+Every containment leaf of every accepted tree that a cover uses is verified by d1's verifier on the leaf-domain files that `e1check2` wrote. For the trees of f1 and f2 this is the coordinator's run of 14:45: 2,570 leaves in 581 files, none failing. For h1 it is my run of d1's program with a copy of the coordinator's driver.
+
+| class of h1 | files | files with a problem file in `forced\specs` | containment leaves | verified |
+|---|---|---|---|---|
+| (5,13,14,22) | 29 | 29 | 148 | 148 |
+| (7,10,16,19) | 18 | 18 | 256 | 256 |
+| (7,14,15,16) | 12 | 12 | 70 | 70 |
+| (7,14,16,21) | 8 | 8 | 31 | 31 |
+| (8,13,15,16) | 8 | 8 | 11 | 11 |
+| (10,12,13,19) | 32 | 7 | 40 | 40 |
+| (10,13,14,16) | 24 | 24 | 90 | 90 |
+| (10,13,16,19) | 17 | 17 | 26 | 26 |
+| (13,14,15,16) | 20 | 20 | 59 | 59 |
+| (7,15,16,19), not closed | C7_FILES | C7_FILES | C7_LEAVES | C7_LEAVES |
+
+The 25 files of class (10,12,13,19) without a problem file in `forced\specs` are exclusion pieces: they hold 2,678 exclusion leaves and no containment leaf, so they need no leaf verification. `e1_checker\chk_e1` holds CHK_N leaf-domain files: the 381 of e1's run and CHK_NEW of mine. `chk_e2_manifest.json` lists mine with class, statement, piece, pattern file, restriction lines, the number of containment-leaf blocks and hashes; the number of blocks equals the counter of the checker's final line in every file.
+
+### 8. Count for the board L0
+
+Of the 13,755 classes of the board L0, 13,704 are excluded by a certificate that `e1check` accepted, 50 are covered by trees that `e1check2` accepted with every containment leaf verified, and 1 is neither.
+
+| status on my records | classes |
+|---|---|
+| excluded: exclusion certificate regenerated with the recorded hash and accepted by `e1check` | 13,704 |
+| of these, also accepted by `sqcheck` in my runs | 0 |
+| covered by trees accepted by `e1check2`, all containment leaves verified by d1's verifier | 50 |
+| accepted trees that do not cover the class | 1 |
+| no accepted certificate | 0 |
+| total | 13,755 |
+
+The class that is neither excluded nor covered is (7,15,16,19). The 50 classes that rest on trees alone are listed in `L0_classes.csv` (group "trees"); 22 further classes have both an accepted exclusion certificate and a complete cover by trees. This count is a tally of certificates, covers and leaves. It becomes the statement for the board together with e1's core-property result for L0, the audit of the lemma by reviewer d1 and the closing of the last class, none of which is my work here.
 
 ## Limitations
 
 The audit of finding 1 is a reading of the source by one reader. It shows the absence of a stored result across a split; it does not prove the checkers correct in other respects, for which e1's audit, e1's controls and the agreement with `sqcheck` are the evidence.
 
-The second checker on the certificates with a split is `sqcheck_pool`, whose soundness proof is not finished. Until it is, the 147 certificates of finding 2 are accepted by two independent programs, not by a verified one. The other 735 certificates with a split have one checker.
+The second checker on the certificates with a split is `sqcheck_pool`, whose soundness proof is not finished. Until it is, the certificates of finding 2 are accepted by two independent programs, not by a verified one. The other certificates with a split of the three lower boards, and the EXCL_SPLIT of the board L0, have one checker in my records.
 
-The statement that `checker_fast` is sound on certificates without a split is taken from the coordinator's description of the defect. If it were wrong, the three boards would still stand on `e1check`, but the second checker for the 40,383 certificates without a split would be missing.
+The statement that `checker_fast` is sound on certificates without a split is taken from the coordinator's description of the defect. If it were wrong, the three lower boards would still stand on `e1check`, but the second checker for the 40,383 certificates without a split would be missing.
 
-On the board L0 nothing is established for the board as a whole. I ran `sqcheck` on none of the L0 certificates; agent L3 runs it on that board. On h1's stored files my run and h1's own run use the same binary of `e1check2`, so my verdicts on them are a second execution on the same bytes and not a second program. The trees have a single sound checker, `e1check2`.
+All trees have a single sound tree checker, `e1check2`. On h1's stored files my run and h1's own run use the same binary, so my verdicts on them are a second execution on the same bytes and not a second program.
 
-The cover check of finding 6 takes the pattern and the statement of each certificate from the producer's records and file names. A wrong assignment would be caught only by the leaf verifier, which must use the same assignment. For class (10,12,13,19) the cover of statement (1,2) is e1's check of the pieces with half-plane restrictions, which I did not repeat.
+The cover check takes the pattern and the statement of each certificate from the producer's records and file names. A wrong assignment would be caught only by the leaf verifier, which uses the same assignment, and it was not caught on any file. For class (10,12,13,19) the cover of statement (1,2) is e1's check of the pieces with half-plane restrictions, which I ran again and did not re-derive.
 
-I did not verify any containment leaf. Between 12:35 and 13:48 e1's scheduler was not running and I started no array except the helper's, so the re-check of the trees and of the board L0 made no progress in that interval. The cluster account was at its limit of 150 running tasks from 13:50 to about 14:05, so my arrays started late.
+The leaf verification is d1's program, which I ran for h1's classes and did not review. Agent h1 may write a stored file again after my check; `trees\h1_new.sh` detects this by the file time and checks the file again, and it found no such case.
+
+Between 12:35 and 13:48 e1's scheduler was not running and I started no array except the helper's, so the re-check of the trees and of the board L0 made no progress in that interval.
 
 ## Running work and next steps
 
-1. Three arrays are running: `e2a` (3324759, Lean checker, 735 certificates left at 14:37), `e2c5n` (3324903) and `e2c5s` (3324919), which together hold c5's 732 certificates, 250 of them recorded. The arrays for c1, c4, f2 and h1 have ended. `bash refresh.sh` fetches all records over one connection and rebuilds `trees_e1check2.csv`, `cover_bins.csv`, `L0_classes.csv`, `L0_tally.json` and the manifest, and copies new leaf-domain files to `e1_checker\chk_e1`. `bash t2_sqcheck\fetch.sh` followed by `mksummary.py` does the same for the Lean run.
-2. Run the leaf verifiers on the 372 new files of `chk_e1`, with the pattern and statement of `chk_e2_manifest.json`.
-3. Repeat e1's cover check of statement (1,2) of class (10,12,13,19), so that the class does not rest on a check made before the hand-over.
-4. Take up new certificates of the producers: h1's pending trees for (5,13,14,22) and (7,15,16,19), and the 16 classes of finding 4. For h1 a new list of stored files and one more array of `trees\job_stored.sh` suffice; for f1 and f2, e1's `mk_f1_tasks.py` finds new records with verdict PROVED.
-5. State the final count for L0 from `L0_tally.json` when the groups "neither" and "pieces" are empty: the classes excluded by a certificate that `e1check` accepted, the classes covered by trees that `e1check2` accepted with all leaves verified, and the number of those also accepted by `sqcheck`, which is L3's count.
+1. Class (7,15,16,19): agent h1 is producing the pieces of statement (2,2). `bash refresh.sh` takes up new stored files of h1 (it calls `trees\h1_new.sh` on the cluster, which submits `e1check2` on them and moves the array to the front of the pending order), fetches all records, rebuilds `trees_e1check2.csv`, `cover_bins.csv`, `L0_classes.csv`, `L0_tally.json` and the manifest, and copies new leaf-domain files to `e1_checker\chk_e1`. `python trees\leaves_d1.py 7,15,16,19` then verifies the leaves. The class is closed on my side when `cover_bins.csv` gives the status "covered" for it and the leaf run reports no leaf that is not verified.
+2. Array `e2a` (3324759) continues the Lean run on the lower boards at 8 tasks. `bash t2_sqcheck\fetch.sh` followed by `mksummary.py` updates its table.
+3. The certificates with a split of the board L0 (EXCL_SPLIT in the count) have no second checker in my records. The Lean run of agent L3 on that board would supply it.
 
-## Compute
+## Compute and incidents
 
-At 14:47 the ended tasks of e1 and e2 had used about 165 CPU-hours on the cluster: 121 in e1's folder (including the two arrays that I started with e1's scheduler), 26 for the Lean run, 5 for f2's trees, 8 for h1's files and 6 for c5's certificates. On this PC I used at most 6 threads. One array of the helper ran for about 90 seconds at 13:50 with a slot limit of 60 instead of 12 and reached 18 running tasks; I set it back to 12.
+At 15:52 the ended tasks of e1 and e2 had used about CPU_TOTAL CPU-hours on the cluster: 121 in e1's folder (including the two arrays that I started with e1's scheduler), CPU_LEAN for the Lean run, 5 for f2's trees, CPU_H1 for h1's files and CPU_C5 for c5's certificates. On this PC I used at most 6 threads.
+
+After 15:00 the account was at its limit of 150 running tasks, and my new arrays for the board L0 stood behind about 3,000 pending tasks of agent L3's sweep. I moved my own arrays for h1's files and for c5's certificates to the front of the pending order with `btop` (jobs 3324948, 3324977, 3324988, 3325014, 3325016, 3324919, 3324947), after the coordinator had asked for priority for class (5,13,14,22) and had given the arrays for the board L0 priority. One array of the helper ran for about 90 seconds at 13:50 with a slot limit of 60 instead of 12. At 15:13 a status command of mine called `python3` on the login node without loading the module first; the wrapper printed its usage message and started nothing. I stopped my second run of f2's trees on this PC by process id at 14:38 and removed its temporary folders.
 
 ## Files
 
 - `t1\`: `run_split.sh` and `logs\splitset_verdicts.tsv` (test set of L3); `mk_restricted.py` and `restricted\restricted_verdicts.tsv` (my 8 files).
 - `t2_sqcheck\`: helper e2a's scripts, records, `split_certs.csv`, `SUMMARY.md`.
-- `L0\`: `e2c5_run.py`, `job_c5.sh`, `setup_c5.sh` (c5's certificates), `tally_L0.py`. Outputs: `L0_tally.json`, `L0_classes.csv`.
-- `trees\`: `chk_stored.py`, `job_stored.sh` (h1's stored files), `job_f2.sh`, `setup_grid.sh`, `reorder_grid2.sh` (order of the pending tasks), `local_f2.py` (second run on this PC), `mk_trees_table.py`, `cover_bins.py`. Outputs: `trees_e1check2.csv`, `trees_summary.json`, `cover_bins.csv`, `cover_bins.json`, `chk_e2_manifest.json`.
-- `fetch_e2.sh`, `refresh.sh`: fetch and rebuild. `grid\`: copies of my cluster records and of the producers' records that the tables read.
+- `L0\`: `e2c5_run.py`, `job_c5.sh`, `setup_c5.sh`, `submit_c5_add.sh` (c5's certificates), `tally_L0.py`. Outputs: `L0_tally.json`, `L0_classes.csv`.
+- `trees\`: `chk_stored.py`, `job_stored.sh`, `h1_new.sh` (h1's stored files), `job_f2.sh`, `setup_grid.sh`, `reorder_grid2.sh`, `local_f2.py`, `mk_trees_table.py`, `cover_bins.py`, `leaves_d1.py`, `tests\` (tests of the cover check). Outputs: `trees_e1check2.csv`, `trees_summary.json`, `cover_bins.csv`, `cover_bins.json`, `chk_e2_manifest.json`, `leaves_<class>.json`, `leaves_h1_classes.log`.
+- `fetch_e2.sh`, `refresh.sh`, `final_numbers.py`: fetch, rebuild, and print the figures of this file. `grid\`: copies of my cluster records and of the producers' records that the tables read, and `grid\e2\state\h1_headers.json` (grids and restriction intervals read from h1's stored files).
 - On the cluster: `<cluster work folder>/e2/t2` (Lean run), `<cluster work folder>/e2/f2`, `<cluster work folder>/e2/h1`, `<cluster work folder>/e2/L0`, and e1's folder `<cluster work folder>/e1` for the lists of c1 and c4.

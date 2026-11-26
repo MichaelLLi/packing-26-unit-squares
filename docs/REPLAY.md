@@ -20,7 +20,7 @@ The CPU-hours of the three lower boards are sums of the engine and checker times
 The commands that are cheap and need no build of the Lean project are the following.
 
 - `python data/recount.py` recounts the sets, the cases and the cover from the plain data in seconds.
-- `python tests/negative_control.py --sqcheck <built sqcheck>` runs the checkers of record on one accepted certificate, one accepted variant and seven false certificates; its measured output is `tests/negative_control_output.txt`.
+- `python tests/negative_control.py --sqcheck <built sqcheck>` runs the checkers of record on one accepted certificate, one accepted variant and six false certificates (four single-change mutants and two false certificates with a split); its measured output is `tests/negative_control_output.txt`.
 - `python tests/private_strings.py` counts private strings in the tree and the history.
 
 For the board of side 28107/5000, the components are the re-check driver in `recheck/` (exclusion certificates of the producers c1, c4 and c5, regenerated from `exclusion_L0/c5/recheck_manifest.csv` and the records in `records/producers_L0.zip`), `e1check2` with the leaf verifiers for the trees (`recheck/trees/`), and the Lean build described in `lean/LEAN_README.md`. A single driver for this claim waits for the final count.

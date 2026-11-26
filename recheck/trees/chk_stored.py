@@ -11,6 +11,9 @@ import hashlib, json, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHECK = os.path.join(HERE, 'e1check2')
 CFG = os.path.join(HERE, 'cfg', 'n26master_56214_10000.txt')
+if os.name == 'nt':      # on the PC: e1's Windows build of the same source and e1's board file
+    CHECK = os.path.join('D:' + os.sep, 'square_packing', 'sq26', 'e1_checker', 'e1check2.exe')
+    CFG = os.path.join('D:' + os.sep, 'square_packing', 'sq26', 'e1_checker', 'cfg', 'n26master_56214_10000.txt')
 lst = [l.strip() for l in open(sys.argv[1]) if l.strip()]
 outdir, chkdir, idx = sys.argv[2], sys.argv[3], int(sys.argv[4])
 path = lst[idx - 1]

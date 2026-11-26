@@ -4,12 +4,15 @@ Usage:  python tests/negative_control.py [--e1check PATH] [--sqcheck PATH] [--ch
 
 Certificates (all in tests/certificates, hashes in tests/certificates/TABLE.md):
   accepted  mutants/base_class_6_8_16_22.cert.gz   case (6,8,16,22) of board 1113/200, recorded SHA-256 e6f2a318...
-  mutants   mutants/d01, d05, d10, d13, d17         single changes of the accepted certificate (mutants/damaged.txt)
+  mutants   mutants/d01, d10, d13, d17              single changes of the accepted certificate (mutants/damaged.txt)
             splitset/memo_split.cert, k0_false.cert false certificates with a split (splitset/EXPECTED.txt)
             mutants/d23 is a valid variant (control against refusing too much) and must be accepted.
+            mutants/d04 and d05 lower one cut constant by one unit; the engine leaves a margin of about 108 units, so both
+            are still valid certificates (lean/checker_author_NOTES.md, Section 7.2); they are not used as mutants here.
 Checkers:
   checker.py   exclusion/checker.py, the reference checker (pure Python, exact rationals)
-  e1check      the independent checker, built from independent_check/e1check.cpp (path by --e1check or build/bin)
+  e1check      the independent checker, built from independent_check/e1check.cpp (path by --e1check or build/bin);
+               a binary that does not start (missing library) is reported as NOT STARTED
   sqcheck      the Lean checker (SqCheck/ in lean/); used only if a built binary is given by --sqcheck or SQCHECK
   checker_fast run for information only: it is not a checker of record for certificates with a split
 The test exits with 0 only if every checker of record gives the expected verdict on every file.
@@ -26,7 +29,6 @@ FILES = [  # (stored path, unowned set, expected verdict)
     ('mutants/base_class_6_8_16_22.cert.gz', '6,8,16,22', 'ACCEPT'),
     ('mutants/d23_empty_piece_valid.cert.gz', '6,8,16,22', 'ACCEPT'),
     ('mutants/d01_core_C_minus1024.cert.gz', '6,8,16,22', 'REJECT'),
-    ('mutants/d05_near_C_minus1.cert.gz', '6,8,16,22', 'REJECT'),
     ('mutants/d10_leaf_deleted.cert.gz', '6,8,16,22', 'REJECT'),
     ('mutants/d13_pair_partner_changed.cert.gz', '6,8,16,22', 'REJECT'),
     ('mutants/d17_rho_half.cert.gz', '6,8,16,22', 'REJECT'),
@@ -47,6 +49,8 @@ def run(cmd, timeout=3600):
     t0 = time.time()
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        if (r.returncode & 0xffffffff) >= 0xC0000000:
+            return 'NONE', 'NOT STARTED (Windows status 0x%08x)' % (r.returncode & 0xffffffff), time.time() - t0
         lines = [l for l in (r.stdout + '\n' + r.stderr).strip().splitlines() if l.strip()]
         out = [l for l in lines if l.startswith(('ACCEPT', 'REJECT'))]
         last = out[-1] if out else (lines[-1] if lines else '(no output)')

@@ -33,6 +33,10 @@ FORCE_T = os.environ.get('COVER_FORCE_T') == '1'; DROP = set((os.environ.get('CO
 rows = [r for r in rows if r['chk'] not in DROP]
 hp = os.path.join(E2, 'grid', 'e2', 'state', 'h1_headers.json')
 HDR = json.load(open(hp)) if os.path.exists(hp) else {}
+hl = os.path.join(E2, 'local', 'h1', 'headers.json')        # h1's files that are stored only on this PC
+if os.path.exists(hl):
+    for k_, v_ in json.load(open(hl)).items():
+        HDR.setdefault(k_, v_)
 bycls = collections.defaultdict(list)
 for r in rows:
     bycls[r['cls']].append(r)
