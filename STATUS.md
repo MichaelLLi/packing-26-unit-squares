@@ -6,6 +6,10 @@ The copied files date from the last run of `scripts/refresh_from_workspace.py`; 
 
 The claims and what is missing for each are in `claims.yaml`. In brief, the bounds s(26) > 1113/200, 279/50 and 28/5 are complete on the independent checker; the exact value is not complete. The list of what is not done is in `docs/ISSUE_DRAFT.md`, Section 6, and in `REVIEW_GUIDE.md`.
 
+## Plan for review and filing
+
+The owner's plan is the following. A reviewer of another model family reads this local repository only after every case is closed. If that review passes, the owner creates the public repository and opens the tracker issue while the Lean facts are still compiling. At that point the cases are closed by exact checkers, the independent re-check is complete, and the Lean facts are in progress, with their counts filled in at filing. `docs/ISSUE_DRAFT.md` is written for that state; its square brackets mark the numbers to be filled in.
+
 ## Test of the reproduction scripts (26 November, 09:48 to 09:50)
 
 I ran `scripts\reproduce_board.ps1 s565 --classes 5 --threads 2` on the project's Windows 10 PC (g++ 13.2.0 of MinGW-w64 with GMP, Python 3.9.4). The test covered five cases of board 1113/200 only (case indices 0 to 4). All five were closed at level 0 by the first pipeline; the independent pipeline regenerated all five certificates, each with the recorded SHA-256 after converting line endings to Unix, and `e1check` accepted all five. One case cost about 12.7 CPU-seconds in the first pipeline and about 7.0 CPU-seconds in the independent pipeline on this PC. On Windows the hash written into the first pipeline's own records differs from the recorded one because the certificate file has Windows line endings.

@@ -1,0 +1,10 @@
+Copyright (c) 2026 Michael Lingzhi Li
+
+The documents and data of this repository are licensed under the Creative Commons Attribution 4.0
+International licence (SPDX identifier: CC-BY-4.0). The licence text is at
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+This covers the specifications, proofs, reports and reviews (docs/, REVIEW_GUIDE.md, the RESULTS.md and other
+Markdown and text reports in every folder), the records (records/), the data tables (data/*.json, data/*.csv) and
+the test certificates (tests/certificates/). Program code (source files of checkers, engines, scripts and the Lean
+sources) is licensed under the MIT licence in LICENSE.

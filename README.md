@@ -39,7 +39,7 @@ The measured output of the negative-control test is `tests/negative_control_outp
 
 ## Layout
 
-- `REVIEW_GUIDE.md`, `claims.yaml`, `RELEASE_CHECKLIST.md`, `STATUS.md`, `SUBMISSION_NOTES.md`, `LICENSE` (placeholder).
+- `REVIEW_GUIDE.md`, `claims.yaml`, `RELEASE_CHECKLIST.md`, `STATUS.md`, `SUBMISSION_NOTES.md`, `LICENSE` (MIT, code), `LICENSE-docs` (CC BY 4.0, documents and data).
 - `docs/`: specifications (`SPEC.md`, `LEAF_SPEC.md`, `LEMMA.md`), `REPORT_2026-11-26.md`, `PROOF_OVERVIEW.md`, `EXACT_VALUE.md`, `PREMISES.md`, `INDEPENDENCE.md`, `REPLAY.md`, `ISSUE_DRAFT.md`.
 - `data/`: mark coordinates of the four boards, one table of cases per board, `recount.py`.
 - `exclusion/`: engine, first and reference checkers, pipeline, mark-property verifier, configurations, results (agent c1).
@@ -53,6 +53,12 @@ The measured output of the negative-control test is `tests/negative_control_outp
 - `tests/`: test certificates with expected verdicts (`tests/certificates/TABLE.md`), negative-control test and its output, private-string test.
 - `search/`: exact coordinates of the known packings and the searches for better ones.
 - `scripts/`: reproduction scripts and `refresh_from_workspace.py`, which repeats the copy and scrub in one command.
+
+## Credit and licences
+
+Credit: Michael Lingzhi Li, Harvard Business School. The work was carried out by Claude models (Anthropic) working as agents under his direction; the AI-assistance statement is drafted in `docs/AI_ASSISTANCE_DRAFT.md`.
+
+Program code is licensed under the MIT licence (`LICENSE`): the source files of the checkers, engines and scripts in `exclusion/`, `exclusion_L0/`, `independent_check/`, `recheck/`, `endgame/`, `trees_f2/`, `open_case/`, `lemma/`, `search/`, `scripts/`, `tests/*.py`, `data/recount.py`, and the Lean sources in `lean/`. Documents and data are licensed under CC BY 4.0 (`LICENSE-docs`): `docs/`, `REVIEW_GUIDE.md`, the reports and reviews in every folder, `records/`, the tables in `data/` and the test certificates in `tests/certificates/`.
 
 ## Limitations
 

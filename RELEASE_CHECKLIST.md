@@ -16,8 +16,8 @@ One line per item of `SUBMISSION_NOTES.md`, Section 7, and per item of the relea
 | Machine-readable claim metadata | done; digests of the records are written by the refresh | `claims.yaml`, `records/STATE_AT_REFRESH.json` |
 | Separation of strict and non-strict statements | done | `README.md`, `claims.yaml` |
 | Exact-value claim: handling of the irrational side | done as a description; the claim itself waits for the final count (case (7,15,16,19), re-check of board 28107/5000, Lean facts) | `docs/EXACT_VALUE.md`, `claims.yaml` |
-| Licence | owner's decision; placeholder file | `LICENSE` |
-| Credit and AI-assistance text | draft done; name, affiliation, licence and final wording are the owner's decision | `docs/ISSUE_DRAFT.md` |
+| Licence | done: MIT for code, CC BY 4.0 for documents and data; set by coordinator, owner may change to MIT only. The MIT text was written from memory and should be compared with the canonical text before filing | `LICENSE`, `LICENSE-docs`, `README.md` |
+| Credit and AI-assistance text | done: credit Michael Lingzhi Li, Harvard Business School (owner's decision); AI-assistance statement copied from the coordinator's draft, with bracketed items to confirm at filing | `README.md`, `docs/ISSUE_DRAFT.md`, `docs/AI_ASSISTANCE_DRAFT.md` |
 | Plain list of what is not done | done | `docs/ISSUE_DRAFT.md` (Section 6), `claims.yaml` (missing), `REVIEW_GUIDE.md` |
 | Paper or explanatory note for the exact value | owner's decision; a reader's overview exists | `docs/PROOF_OVERVIEW.md` |
 
@@ -37,8 +37,9 @@ One line per item of `SUBMISSION_NOTES.md`, Section 7, and per item of the relea
 
 ## Decisions for the owner
 
-- Licence (code, documentation and data may take different licences).
-- Credit name, affiliation and the final AI-assistance statement.
+- Whether to keep the licence split set by the coordinator (MIT for code, CC BY 4.0 for documents and data) or use MIT only.
+- The final wording of the AI-assistance statement and its bracketed items (review sentence, Lean counts, model names).
+- Further lineage: whether to cite Stromquist's packing of 1984 and other sources named in the search reports.
 - Whether and where to publish (host, tag, DOI), and whether to ship certificates as a data release.
 - Whether to cite the project's own packing with a Witness/v2 file.
 - Whether to file the three lower bounds before the exact value is complete.
