@@ -1,0 +1,92 @@
+# Measured output of scripts/reproduce_exact_value.py on the PC of the project, 26 November 2026.
+# Command (the workspace folder is written <workspace>; Python 3.9 with python-flint for the leaf verifier):
+#   python scripts/reproduce_exact_value.py --sample 36 --seed 26 --per-stream 3 --max-checker-seconds 60 --trees-sample (5,8,11,17);(10,13,16,19) --bin build/rbin --jobs 5 --f1-dir <workspace>/f1_endgame --h1-dir <workspace>/h1_open_piece/forced --certs <workspace>/h1_open_piece/forced/certs --json tests/replay_sample_summary.json
+# Binaries in build/rbin: the Windows builds that already exist in the agents' folders (engine_v1, engine_v2,
+# engine_c5v1, engine_c5v3 of agent c5; e1check and e1check2 of agent e1). Started at 18:28 EST.
+replay of the board of side 28107/5000: 36 excluded cases, 2 classes of the side argument, 5 processes
+accepted (1,2,6,16)       c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.5 checker_s=4.0 
+accepted (5,6,8,9)        c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.4 checker_s=4.1 
+accepted (7,11,12,20)     c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.5 checker_s=4.1 
+accepted (6,7,19,20)      c5manifest engine_c5v3 engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=19.0 checker_s=19.6 
+accepted (0,13,20,22)     c4         engine_v1   engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=17.6 checker_s=41.0 
+accepted (7,8,9,13)       c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.0 checker_s=3.7 
+accepted (0,10,22,24)     c5manifest engine_c5v3 engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=31.7 checker_s=27.5 
+accepted (6,11,16,17)     c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.1 checker_s=3.6 
+accepted (2,11,18,20)     c4         engine_v1   engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=22.5 checker_s=48.6 
+accepted (0,14,22,26)     c5manifest engine_c5v3 engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=14.5 checker_s=17.9 
+accepted (4,16,21,24)     c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.3 checker_s=4.5 
+accepted (2,11,13,27)     c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=5.2 checker_s=13.4 
+accepted (5,8,9,20)       c4         engine_v1   engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=26.1 checker_s=55.1 
+accepted (4,6,7,12)       c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.3 checker_s=4.2 
+accepted (0,12,15,25)     c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.6 checker_s=5.0 
+accepted (4,7,9,25)       c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.1 checker_s=4.4 
+accepted (5,13,15,18)     c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=7.9 checker_s=16.9 
+accepted (2,6,11,17)      c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.3 checker_s=4.4 
+accepted (1,3,14,19)      c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.4 checker_s=4.8 
+accepted (2,16,23,25)     c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=5.0 checker_s=12.4 
+accepted (6,8,10,21)      c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.5 checker_s=4.3 
+accepted (2,4,19,27)      c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.3 checker_s=4.6 
+accepted (5,10,11,23)     c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.5 checker_s=4.7 
+accepted (7,10,11,16)     c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.2 checker_s=3.8 
+accepted (0,18,22,23)     c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.7 checker_s=4.6 
+accepted (0,2,6,25)       c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.1 checker_s=4.1 
+accepted (4,11,16,17)     c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.0 checker_s=3.8 
+accepted (1,2,12,17)      c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.2 checker_s=4.2 
+accepted (1,2,7,13)       c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.2 checker_s=3.7 
+accepted (0,9,14,15)      c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.6 checker_s=5.3 
+accepted (0,8,10,22)      c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=2.4 checker_s=6.0 
+accepted (2,12,14,19)     c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.2 checker_s=4.7 
+accepted (6,11,18,20)     c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=1.4 checker_s=4.9 
+accepted (5,6,13,18)      c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=6.9 checker_s=15.4 
+accepted (0,2,19,29)      c4         engine_v1   engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=20.3 checker_s=44.4 
+accepted (3,13,21,22)     c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=6.4 checker_s=12.3 
+accepted (5,8,11,17)      f1  c5_8_11_17_family_ext_n6_sel2_1.chk           digest_equal=True e1check2=ACCEPT leaves=1 verified=1 checker_s=45.5 
+accepted (5,8,11,17)      f1  c5_8_11_17_family_ext_n6_sel0_1.chk           digest_equal=True e1check2=ACCEPT leaves=1 verified=1 checker_s=45.5 
+accepted (5,8,11,17)      f1  c5_8_11_17_family_ext_n6_sel1_1.chk           digest_equal=True e1check2=ACCEPT leaves=3 verified=3 checker_s=45.3 
+accepted (5,8,11,17)      f1  c5_8_11_17_family_ext_n6_sel0_2.chk           digest_equal=True e1check2=ACCEPT leaves=1 verified=1 checker_s=45.6 
+accepted (5,8,11,17)      f1  c5_8_11_17_family_ext_n6_sel1_2.chk           digest_equal=True e1check2=ACCEPT leaves=30 verified=30 checker_s=47.4 
+accepted (10,13,16,19)    h1  c10_13_16_19_h1A_n6_sel0_1_pA.chk             digest_equal=True e1check2=ACCEPT leaves=3 verified=3 checker_s=51.2 
+accepted (10,13,16,19)    h1  c10_13_16_19_h1A_n6_sel0_2_pA.chk             digest_equal=True e1check2=ACCEPT leaves=1 verified=1 checker_s=50.4 
+accepted (5,8,11,17)      f1  c5_8_11_17_family_ext_n6_sel3_1.chk           digest_equal=True e1check2=ACCEPT leaves=1 verified=1 checker_s=48.2 
+accepted (5,8,11,17)      f1  c5_8_11_17_family_ext_n6_sel2_2.chk           digest_equal=True e1check2=ACCEPT leaves=1 verified=1 checker_s=48.2 
+accepted (5,8,11,17)      f1  c5_8_11_17_family_ext_n6_sel3_2.chk           digest_equal=True e1check2=ACCEPT leaves=1 verified=1 checker_s=48.3 
+accepted (10,13,16,19)    h1  c10_13_16_19_h1A_n6_sel1_1_pA.chk             digest_equal=True e1check2=ACCEPT leaves=1 verified=1 checker_s=48.0 
+accepted (10,13,16,19)    h1  c10_13_16_19_h1A_n6_sel1_2_pA.chk             digest_equal=True e1check2=ACCEPT leaves=1 verified=1 checker_s=48.1 
+accepted (10,13,16,19)    h1  c10_13_16_19_h1A_n6_sel2_1_pA.chk             digest_equal=True e1check2=ACCEPT leaves=2 verified=2 checker_s=47.6 
+accepted (10,13,16,19)    h1  c10_13_16_19_h1A_n6_sel2_2_pA.chk             digest_equal=True e1check2=ACCEPT leaves=1 verified=1 checker_s=47.6 
+accepted (10,13,16,19)    h1  c10_13_16_19_h1A_n6_sel3_1_pA.chk             digest_equal=True e1check2=ACCEPT leaves=3 verified=3 checker_s=47.6 
+accepted (10,13,16,19)    h1  c10_13_16_19_h1A_n6_sel3_2_pA.chk             digest_equal=True e1check2=ACCEPT leaves=1 verified=1 checker_s=49.0 
+accepted (10,13,16,19)    h1  c10_13_16_19_h1B_n6_sel0_2_pB2.chk            digest_equal=True e1check2=ACCEPT leaves=1 verified=1 checker_s=53.0 
+accepted (10,13,16,19)    h1  c10_13_16_19_h1B_n6_sel0_1_pB2.chk            digest_equal=True e1check2=ACCEPT leaves=2 verified=2 checker_s=53.4 
+accepted (10,13,16,19)    h1  c10_13_16_19_h1B_n6_sel1_1_pB2.chk            digest_equal=True e1check2=ACCEPT leaves=3 verified=3 checker_s=53.2 
+accepted (10,13,16,19)    h1  c10_13_16_19_h1B_n6_sel1_2_pB2.chk            digest_equal=True e1check2=ACCEPT leaves=1 verified=1 checker_s=52.4 
+accepted (10,13,16,19)    h1  c10_13_16_19_h1B_n6_sel0_1_pB.chk             digest_equal=True e1check2=ACCEPT leaves=5 verified=5 checker_s=100.8 
+skipped  (10,13,16,19)    h1  c10_13_16_19_h1B_n6_sel0_1_pX.chk             digest_equal=None e1check2=None leaves=None verified=None checker_s=None stored certificate absent
+accepted (10,13,16,19)    h1  c10_13_16_19_h1B_n6_sel2_1_pB2.chk            digest_equal=True e1check2=ACCEPT leaves=3 verified=3 checker_s=52.5 
+accepted (10,13,16,19)    h1  c10_13_16_19_h1B_n6_sel2_2_pB2.chk            digest_equal=True e1check2=ACCEPT leaves=1 verified=1 checker_s=52.3 
+accepted (10,13,16,19)    h1  c10_13_16_19_h1B_n6_sel3_1_pB2.chk            digest_equal=True e1check2=ACCEPT leaves=1 verified=1 checker_s=51.8 
+accepted (10,13,16,19)    h1  c10_13_16_19_h1B_n6_sel3_2_pB2.chk            digest_equal=True e1check2=ACCEPT leaves=1 verified=1 checker_s=46.9 
+class (5,8,11,17)      accepted {"status": "covered", "atoms": 1, "atoms_not_covered": 0, "first_atom_not_covered": null}
+class (10,13,16,19)    skipped 1 of 18 trees could not be replayed (stored certificate absent)
+VERDICT: PASS FOR THE CASES REPLAYED (some cases skipped)
+counts: {"cases_selected": 38, "excluded": {"replayed": 36, "accepted": 36, "digest_equal": 36, "failed": 0, "skipped": 0}, "trees": {"replayed": 25, "accepted": 25, "digest_equal": 25, "failed": 0, "skipped": 1}, "classes_of_side_argument": {"accepted": 1, "failed": 0, "skipped": 1}}
+wall time 457 s, CPU time 20 s (this process and its children; on Windows os.times() does not report the children, see the JSON)
+not replayed: class (10,13,16,19): 1 of 18 trees could not be replayed (stored certificate absent)
+summary written to tests/replay_sample_summary.json
+# exit code 0; finished at 18:36 EST
+
+# Second run: one case of each engine and grid family that the seeded sample did not draw (engine_c5v1, engine_v1 in the c5 manifest, a refined grid class_*.txt, grid b3, level 1 of the c1 sweep and of c4), the cheapest by recorded time, and case (6,8,13,16), one of the sixteen cases whose table digest is that of the c5 certificate. Started at 18:36 EST.
+#   python scripts/reproduce_exact_value.py 7-9-12-21 7-13-15-22 6-12-19-21 9-10-13-16 5-8-18-23 3-12-13-22 6-8-13-16 --bin build/rbin --jobs 5 --json tests/replay_sample_summary_2.json
+replay of the board of side 28107/5000: 7 excluded cases, 0 classes of the side argument, 5 processes
+accepted (5,8,18,23)      c1         engine (engine_v1 source) engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=2.9 checker_s=8.8 
+accepted (7,9,12,21)      c5manifest engine_c5v1 engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=18.9 checker_s=40.9 
+accepted (7,13,15,22)     c5manifest engine_v1   engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=23.9 checker_s=47.1 
+accepted (9,10,13,16)     c5manifest engine_c5v3 engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=28.4 checker_s=59.7 
+accepted (3,12,13,22)     c4         engine_v1   engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=34.8 checker_s=48.2 
+accepted (6,12,19,21)     c5manifest engine_c5v1 engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=32.2 checker_s=66.2 
+accepted (6,8,13,16)      c5manifest engine_c5v1 engine EXCLUDED digest_equal=True e1check=ACCEPT used_disjoint=True engine_s=17.1 checker_s=35.2 
+VERDICT: PASS
+counts: {"cases_selected": 7, "excluded": {"replayed": 7, "accepted": 7, "digest_equal": 7, "failed": 0, "skipped": 0}, "trees": {"replayed": 0, "accepted": 0, "digest_equal": 0, "failed": 0, "skipped": 0}, "classes_of_side_argument": {"accepted": 0, "failed": 0, "skipped": 0}}
+wall time 112 s, CPU time 4 s (this process and its children; on Windows os.times() does not report the children, see the JSON)
+summary written to tests/replay_sample_summary_2.json
+# exit code 0; finished at 18:38 EST

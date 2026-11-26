@@ -72,7 +72,15 @@ claims:
       - {name: e1check2, source: independent_check/e1check2.cpp, for: "trees of the side argument, together with a leaf verifier"}
       - {name: "leafcheck.py and the leaf reviewer's d2_chk.py", for: "containment leaves (endgame/leafcheck.py, endgame/review/)"}
       - {name: sqcheck and the Lean tree checker, for: "facts compiled in Lean (native_decide)"}
-    replay: "no single command yet; see docs/REPLAY.md"
+    replay: "python scripts/reproduce_exact_value.py --all --bin DIR --jobs 8 --f1-dir F1 --f2-dir F2 --h1-dir H1 --certs CERTS (docs/REPLAY.md); the folders of agents f1, f2 and h1 and the stored h1 certificates are not in this repository"
+    replay_tables: [recheck/exact_value_tasks.csv, recheck/exact_value_tree_tasks.csv]
+    replay_test:
+      output: tests/replay_sample_output.txt
+      summaries: [tests/replay_sample_summary.json, tests/replay_sample_summary_2.json]
+      excluded_cases: "43 replayed (36 by seed 26, 29 of the c1 sweep, 4 of c4, 3 of the c5 manifest; 7 chosen to cover every engine and grid family): 43 accepted, 43 with equal digest"
+      side_argument: "class (5,8,11,17) of f1 complete (8 trees, 39 leaves, cover holds); class (10,13,16,19) of h1: 17 of 18 trees accepted with equal digest and verified leaves, not replayed as a class because one stored file is absent on the PC"
+      measured_cost: {wall_seconds: 570, sum_of_case_seconds: 2596, processes: 5, source: "the two JSON summaries; Windows PC of the project, 26 November 18:28 to 18:38"}
+    replay_cost_cpu_hours: {excluded_cases: 52.8, trees: 29.4, total: 82, source: "sum of recorded engine and checker seconds in the re-check records (recheck/exact_value_tasks.csv for the excluded cases; e2_recheck and e1_checker tree records for the trees, docs/REPLAY.md); leaf verifier time for f1 and f2 not recorded and not included"}
 
 shared_facts:
   marks_and_boards: data/boards.json

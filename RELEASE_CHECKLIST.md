@@ -9,7 +9,7 @@ One line per item of `SUBMISSION_NOTES.md`, Section 7, and per item of the relea
 | Witness/v2 file for the best known packing | owner's decision (needed only if the release cites its own packing; the tracker already verifies Friedman's packing over Q(sqrt 2)); exact coordinates exist | `search/a1_local/` |
 | Pinned public release (host, tag, DOI) | owner's decision | none |
 | Retrievable certificates | done as a statement: certificates are regenerated deterministically and compared by SHA-256, not shipped (about 50 GB per board, figure from the README of 09:46, not measured) | `docs/REPLAY.md`, `claims.yaml`, `data/cases_<board>.csv` |
-| One replay command per claim with its cost | done for the three lower bounds (costs summed from the records); waits for the final count for the exact value | `docs/REPLAY.md` |
+| One replay command per claim with its cost | done for the three lower bounds (costs summed from the records); for the exact value `scripts/reproduce_exact_value.py`, tested on 43 excluded cases and two classes of the side argument (one complete, one with a stored file absent on the PC), about 82 CPU-hours for `--all` from the records; a complete replay needs the folders of agents f1, f2 and h1, which are not in the repository | `docs/REPLAY.md`, `tests/replay_sample_output.txt` |
 | Negative controls held in a test | done; run on 26 November, output stored | `tests/negative_control.py`, `tests/negative_control_output.txt` |
 | Independence record | done | `docs/INDEPENDENCE.md` |
 | Premise checklist in the tracker's four headings | done | `docs/PREMISES.md` |
