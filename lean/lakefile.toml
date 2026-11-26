@@ -1,0 +1,53 @@
+name = "sq26_lean"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Sq26Lean"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Sq26Lean"
+
+[[lean_lib]]
+name = "SqCheck"
+
+[[lean_lib]]
+name = "SqCli"
+
+[[lean_lib]]
+name = "SqClass"
+
+# Per-class facts of form (i), written by tools/gen_fact.py (agent L3); see LEAN_README.md.
+[[lean_lib]]
+name = "Classes_rows560"
+
+[[lean_lib]]
+name = "Classes_master"
+
+[[lean_lib]]
+name = "Classes_rows565"
+
+# The tree checker of agent L5 without Mathlib: parser and executable (see LEAN_README.md).
+[[lean_lib]]
+name = "SqTreeCli"
+
+[[lean_exe]]
+name = "sqtree"
+root = "TreeMain"
+
+# The checker for a class closed by lemma trees as an executable (helper H23; no Mathlib).
+[[lean_lib]]
+name = "SqClassTree"
+
+[[lean_exe]]
+name = "sqclasstree"
+root = "ClassTreeMain"

@@ -1,0 +1,5838 @@
+{
+ "note": "Cover of the two split statement trees of class (10,12,13,19), version of agent h1. Format of cover_10_12_13_19.json of agent f1 (LEAF_SPEC.md Section 7) with two additions: the keys h1_status and h1_subpieces of the level-4 pieces h1_bin092 to h1_bin107, and the table \"h1_subpieces\". Level 4 replaces the level-3 pieces w02_a0_r04_0, w02_a0_r04_1 and w02_a0_r04_2 (bins 92 to 107 of the inner square, tile 5) by one piece per angle bin of the K = 270 grid; w02_a0_r04_3 (bins 108 to 113) stays a final piece. A piece h1_bin<a> imposes constraint 0 (corner square inside its angle window) and bin a of tile 5; it is proved by the sub-pieces listed for it, whose tile-5 restriction is a closed interval of t = tan(theta/2) with exact end points (a bin or sub-bin of the refined grid named in \"grid\") and whose tile-0 restriction is a set of K = 270 bins. h1_cover.py checks both levels.",
+ "class_unassigned": [
+  10,
+  12,
+  13,
+  19
+ ],
+ "K": 270,
+ "constraints": {
+  "0": {
+   "desc": "angle of role 0 (A, mark 0) within delta of 0 mod pi/2",
+   "tile": 0,
+   "inside": {
+    "BINS": [
+     [
+      0,
+      0,
+      5
+     ],
+     [
+      0,
+      264,
+      269
+     ]
+    ]
+   },
+   "outside": {
+    "BINS": [
+     [
+      0,
+      6,
+      263
+     ]
+    ]
+   }
+  },
+  "5": {
+   "desc": "angle of role 1 (B, mark 5) within delta of 0 mod pi/2",
+   "tile": 5,
+   "inside": {
+    "BINS": [
+     [
+      5,
+      0,
+      5
+     ],
+     [
+      5,
+      264,
+      269
+     ]
+    ]
+   },
+   "outside": {
+    "BINS": [
+     [
+      5,
+      6,
+      263
+     ]
+    ]
+   }
+  },
+  "6": {
+   "desc": "centre of role 1 (B, mark 5): 0 x + -1 y <= -1501/1024",
+   "tile": 5,
+   "inside": {
+    "HALF": [
+     [
+      5,
+      0,
+      -1,
+      -1.4658203125
+     ]
+    ]
+   },
+   "outside": {
+    "HALF": [
+     [
+      5,
+      0,
+      1,
+      1.4658203125
+     ]
+    ]
+   }
+  },
+  "7": {
+   "desc": "centre of role 1 (B, mark 5): 1 x + 0 y <= 547/1024",
+   "tile": 5,
+   "inside": {
+    "HALF": [
+     [
+      5,
+      1,
+      0,
+      0.5341796875
+     ]
+    ]
+   },
+   "outside": {
+    "HALF": [
+     [
+      5,
+      -1,
+      0,
+      -0.5341796875
+     ]
+    ]
+   }
+  },
+  "8": {
+   "desc": "centre of role 1 (B, mark 5): 0 x + 1 y <= 1571/1024",
+   "tile": 5,
+   "inside": {
+    "HALF": [
+     [
+      5,
+      0,
+      1,
+      1.5341796875
+     ]
+    ]
+   },
+   "outside": {
+    "HALF": [
+     [
+      5,
+      0,
+      -1,
+      -1.5341796875
+     ]
+    ]
+   }
+  },
+  "9": {
+   "desc": "centre of role 1 (B, mark 5): -1 x + 0 y <= -477/1024",
+   "tile": 5,
+   "inside": {
+    "HALF": [
+     [
+      5,
+      -1,
+      0,
+      -0.4658203125
+     ]
+    ]
+   },
+   "outside": {
+    "HALF": [
+     [
+      5,
+      1,
+      0,
+      0.4658203125
+     ]
+    ]
+   }
+  },
+  "10": {
+   "desc": "angle of role 3 (A, mark 3) within delta of 0 mod pi/2",
+   "tile": 3,
+   "inside": {
+    "BINS": [
+     [
+      3,
+      0,
+      5
+     ],
+     [
+      3,
+      264,
+      269
+     ]
+    ]
+   },
+   "outside": {
+    "BINS": [
+     [
+      3,
+      6,
+      263
+     ]
+    ]
+   }
+  },
+  "15": {
+   "desc": "angle of role 4 (B, mark 8) within delta of 0 mod pi/2",
+   "tile": 8,
+   "inside": {
+    "BINS": [
+     [
+      8,
+      0,
+      5
+     ],
+     [
+      8,
+      264,
+      269
+     ]
+    ]
+   },
+   "outside": {
+    "BINS": [
+     [
+      8,
+      6,
+      263
+     ]
+    ]
+   }
+  },
+  "16": {
+   "desc": "centre of role 4 (B, mark 8): 0 x + -1 y <= -1501/1024",
+   "tile": 8,
+   "inside": {
+    "HALF": [
+     [
+      8,
+      0,
+      -1,
+      -1.4658203125
+     ]
+    ]
+   },
+   "outside": {
+    "HALF": [
+     [
+      8,
+      0,
+      1,
+      1.4658203125
+     ]
+    ]
+   }
+  },
+  "17": {
+   "desc": "centre of role 4 (B, mark 8): 1 x + 0 y <= 4256/1024",
+   "tile": 8,
+   "inside": {
+    "HALF": [
+     [
+      8,
+      1,
+      0,
+      4.15625
+     ]
+    ]
+   },
+   "outside": {
+    "HALF": [
+     [
+      8,
+      -1,
+      0,
+      -4.15625
+     ]
+    ]
+   }
+  },
+  "18": {
+   "desc": "centre of role 4 (B, mark 8): 0 x + 1 y <= 1571/1024",
+   "tile": 8,
+   "inside": {
+    "HALF": [
+     [
+      8,
+      0,
+      1,
+      1.5341796875
+     ]
+    ]
+   },
+   "outside": {
+    "HALF": [
+     [
+      8,
+      0,
+      -1,
+      -1.5341796875
+     ]
+    ]
+   }
+  },
+  "19": {
+   "desc": "centre of role 4 (B, mark 8): -1 x + 0 y <= -4185/1024",
+   "tile": 8,
+   "inside": {
+    "HALF": [
+     [
+      8,
+      -1,
+      0,
+      -4.0869140625
+     ]
+    ]
+   },
+   "outside": {
+    "HALF": [
+     [
+      8,
+      1,
+      0,
+      4.0869140625
+     ]
+    ]
+   }
+  }
+ },
+ "pieces": [
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a0_b0",
+   "inside": [
+    0,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "violated": [],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a0_b1",
+   "inside": [
+    0
+   ],
+   "violated": [
+    5
+   ],
+   "bins": null,
+   "f1_record_verdict": null,
+   "e1check2_record_verdict": null
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a0_b2",
+   "inside": [
+    0,
+    5
+   ],
+   "violated": [
+    6
+   ],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a0_b3",
+   "inside": [
+    0,
+    5,
+    6
+   ],
+   "violated": [
+    7
+   ],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a0_b4",
+   "inside": [
+    0,
+    5,
+    6,
+    7
+   ],
+   "violated": [
+    8
+   ],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a0_b5",
+   "inside": [
+    0,
+    5,
+    6,
+    7,
+    8
+   ],
+   "violated": [
+    9
+   ],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a1_b0",
+   "inside": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "violated": [
+    0
+   ],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a1_b1",
+   "inside": [],
+   "violated": [
+    0,
+    5
+   ],
+   "bins": null,
+   "f1_record_verdict": null,
+   "e1check2_record_verdict": null
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a1_b2",
+   "inside": [
+    5
+   ],
+   "violated": [
+    0,
+    6
+   ],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a1_b3",
+   "inside": [
+    5,
+    6
+   ],
+   "violated": [
+    0,
+    7
+   ],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a1_b4",
+   "inside": [
+    5,
+    6,
+    7
+   ],
+   "violated": [
+    0,
+    8
+   ],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a1_b5",
+   "inside": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "violated": [
+    0,
+    9
+   ],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a0_b0",
+   "inside": [
+    10,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "violated": [],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a0_b1",
+   "inside": [
+    10
+   ],
+   "violated": [
+    15
+   ],
+   "bins": null,
+   "f1_record_verdict": null,
+   "e1check2_record_verdict": null
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a0_b2",
+   "inside": [
+    10,
+    15
+   ],
+   "violated": [
+    16
+   ],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a0_b3",
+   "inside": [
+    10,
+    15,
+    16
+   ],
+   "violated": [
+    17
+   ],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a0_b4",
+   "inside": [
+    10,
+    15,
+    16,
+    17
+   ],
+   "violated": [
+    18
+   ],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a0_b5",
+   "inside": [
+    10,
+    15,
+    16,
+    17,
+    18
+   ],
+   "violated": [
+    19
+   ],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a1_b0",
+   "inside": [
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "violated": [
+    10
+   ],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a1_b1",
+   "inside": [],
+   "violated": [
+    10,
+    15
+   ],
+   "bins": null,
+   "f1_record_verdict": null,
+   "e1check2_record_verdict": null
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a1_b2",
+   "inside": [
+    15
+   ],
+   "violated": [
+    10,
+    16
+   ],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a1_b3",
+   "inside": [
+    15,
+    16
+   ],
+   "violated": [
+    10,
+    17
+   ],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a1_b4",
+   "inside": [
+    15,
+    16,
+    17
+   ],
+   "violated": [
+    10,
+    18
+   ],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a1_b5",
+   "inside": [
+    15,
+    16,
+    17,
+    18
+   ],
+   "violated": [
+    10,
+    19
+   ],
+   "bins": null,
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r00",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    6,
+    27
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r01",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    28,
+    48
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r02",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    49,
+    69
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r03",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    70,
+    91
+   ],
+   "f1_record_verdict": null,
+   "e1check2_record_verdict": null
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r04",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    92,
+    113
+   ],
+   "f1_record_verdict": null,
+   "e1check2_record_verdict": null
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r05",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    114,
+    134
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r06",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    135,
+    155
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r07",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    156,
+    177
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r08",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    178,
+    199
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r09",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    200,
+    220
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r10",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    221,
+    241
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r11",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    242,
+    263
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r00",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    6,
+    27
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r01",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    28,
+    48
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r02",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    49,
+    69
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r03",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    70,
+    91
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r04",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    92,
+    113
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r05",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    114,
+    134
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r06",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    135,
+    155
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r07",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    156,
+    177
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r08",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    178,
+    199
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r09",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    200,
+    220
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r10",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    221,
+    241
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r11",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    242,
+    263
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r00",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    6,
+    27
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r01",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    28,
+    48
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r02",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    49,
+    69
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r03",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    70,
+    91
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r04",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    92,
+    113
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r05",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    114,
+    134
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r06",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    135,
+    155
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r07",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    156,
+    177
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r08",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    178,
+    199
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r09",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    200,
+    220
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r10",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    221,
+    241
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r11",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    242,
+    263
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r00",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    6,
+    27
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r01",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    28,
+    48
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r02",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    49,
+    69
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r03",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    70,
+    91
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r04",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    92,
+    113
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r05",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    114,
+    134
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r06",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    135,
+    155
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r07",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    156,
+    177
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r08",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    178,
+    199
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r09",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    200,
+    220
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r10",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    221,
+    241
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r11",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    242,
+    263
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 3,
+   "tree": "0,2",
+   "piece": "w02_a0_r03_0",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    70,
+    75
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 3,
+   "tree": "0,2",
+   "piece": "w02_a0_r03_1",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    76,
+    80
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 3,
+   "tree": "0,2",
+   "piece": "w02_a0_r03_2",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    81,
+    85
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 3,
+   "tree": "0,2",
+   "piece": "w02_a0_r03_3",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    86,
+    91
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 3,
+   "tree": "0,2",
+   "piece": "w02_a0_r04_0",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    92,
+    97
+   ],
+   "f1_record_verdict": "engine did not close",
+   "e1check2_record_verdict": null
+  },
+  {
+   "level": 3,
+   "tree": "0,2",
+   "piece": "w02_a0_r04_1",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    98,
+    102
+   ],
+   "f1_record_verdict": "engine did not close",
+   "e1check2_record_verdict": null
+  },
+  {
+   "level": 3,
+   "tree": "0,2",
+   "piece": "w02_a0_r04_2",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    103,
+    107
+   ],
+   "f1_record_verdict": "engine did not close",
+   "e1check2_record_verdict": null
+  },
+  {
+   "level": 3,
+   "tree": "0,2",
+   "piece": "w02_a0_r04_3",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    108,
+    113
+   ],
+   "f1_record_verdict": "PROVED",
+   "e1check2_record_verdict": "ACCEPT"
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "h1_bin092",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    92,
+    92
+   ],
+   "h1_status": "PROVED by sub-pieces (checker_f1 and e1check2)",
+   "h1_subpieces": [
+    "x3_092_107"
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "h1_bin093",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    93,
+    93
+   ],
+   "h1_status": "PROVED by sub-pieces (checker_f1 and e1check2)",
+   "h1_subpieces": [
+    "x3_092_107"
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "h1_bin094",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    94,
+    94
+   ],
+   "h1_status": "PROVED by sub-pieces (checker_f1 and e1check2)",
+   "h1_subpieces": [
+    "x3_092_107"
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "h1_bin095",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    95,
+    95
+   ],
+   "h1_status": "PROVED by sub-pieces (checker_f1 and e1check2)",
+   "h1_subpieces": [
+    "x3_092_107"
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "h1_bin096",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    96,
+    96
+   ],
+   "h1_status": "PROVED by sub-pieces (checker_f1 and e1check2)",
+   "h1_subpieces": [
+    "x3_092_107"
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "h1_bin097",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    97,
+    97
+   ],
+   "h1_status": "PROVED by sub-pieces (checker_f1 and e1check2)",
+   "h1_subpieces": [
+    "x3_092_107"
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "h1_bin098",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    98,
+    98
+   ],
+   "h1_status": "PROVED by sub-pieces (checker_f1 and e1check2)",
+   "h1_subpieces": [
+    "x3_092_107"
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "h1_bin099",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    99,
+    99
+   ],
+   "h1_status": "PROVED by sub-pieces (checker_f1 and e1check2)",
+   "h1_subpieces": [
+    "x3_092_107"
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "h1_bin100",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    100,
+    100
+   ],
+   "h1_status": "PROVED by sub-pieces (checker_f1 and e1check2)",
+   "h1_subpieces": [
+    "x3_092_107"
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "h1_bin101",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    101,
+    101
+   ],
+   "h1_status": "PROVED by sub-pieces (checker_f1 and e1check2)",
+   "h1_subpieces": [
+    "x3_092_107"
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "h1_bin102",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    102,
+    102
+   ],
+   "h1_status": "PROVED by sub-pieces (checker_f1 and e1check2)",
+   "h1_subpieces": [
+    "x3_092_107"
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "h1_bin103",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    103,
+    103
+   ],
+   "h1_status": "PROVED by sub-pieces (checker_f1 and e1check2)",
+   "h1_subpieces": [
+    "x3_092_107"
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "h1_bin104",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    104,
+    104
+   ],
+   "h1_status": "PROVED by sub-pieces (checker_f1 and e1check2)",
+   "h1_subpieces": [
+    "x3_092_107"
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "h1_bin105",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    105,
+    105
+   ],
+   "h1_status": "PROVED by sub-pieces (checker_f1 and e1check2)",
+   "h1_subpieces": [
+    "x3_092_107"
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "h1_bin106",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    106,
+    106
+   ],
+   "h1_status": "PROVED by sub-pieces (checker_f1 and e1check2)",
+   "h1_subpieces": [
+    "x3_092_107"
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "h1_bin107",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    107,
+    107
+   ],
+   "h1_status": "PROVED by sub-pieces (checker_f1 and e1check2)",
+   "h1_subpieces": [
+    "x3_092_107"
+   ]
+  }
+ ],
+ "replaced": [
+  "piece_a0_b1",
+  "piece_a1_b1",
+  "piece12_a0_b1",
+  "piece12_a1_b1",
+  "q02_a0_r03",
+  "q02_a0_r04",
+  "w02_a0_r04_0",
+  "w02_a0_r04_1",
+  "w02_a0_r04_2"
+ ],
+ "h1_subpieces": {
+  "b092_m1_na": {
+   "tag": "b092_m1_na",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    92,
+    92
+   ],
+   "t_interval": [
+    "287436/1048576",
+    "290715/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "PROVED",
+   "engine_result": "EXCLUDED",
+   "nodes": 119,
+   "exc": 60,
+   "cont": 0,
+   "engine_time": 446.31,
+   "checker_time": 1273.1,
+   "checker": "ACCEPT <HOME>/<USER>/sq26/h1/certs/b092_m1_na.cert cuts=965266 memo=0 pair=657562 ban=0 gsteps=0 leaves=60 splits=59 hleaves=0 rhalf=0 rbins=3 tiles=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29,",
+   "cert_sha256": "43f295e2f095feb92e7254888ccc9a8c981a2bbeb84fec0f0d5ffc486102ae8f",
+   "e1check2": "ACCEPT <HOME>/<USER>/sq26/h1/certs/b092_m1_na.e1cert U=10,12,13,19 used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, cuts=965266 r0=24311 r1=40537 r2=242856 r4=657562 noop=0 splits=59 leaves=60 hleaves=0 rhalf=0 rbins=3 filt=3185919024 exact=0 K=270",
+   "e1check2_time": 134.5,
+   "e1_cert_sha256": "43f295e2f095feb92e7254888ccc9a8c981a2bbeb84fec0f0d5ffc486102ae8f",
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": true,
+   "header_restriction_lines": [
+    "RBINS 0 0 5",
+    "RBINS 0 264 269",
+    "RBINS 5 92 92"
+   ],
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       92,
+       92
+      ]
+     ]
+    }
+   ]
+  },
+  "b092_m2_s0": {
+   "tag": "b092_m2_s0",
+   "grid": "c10_12_13_19_r2.json",
+   "M": 2,
+   "K": 286,
+   "tile5_bins": [
+    92,
+    92
+   ],
+   "t_interval": [
+    "574872/2097152",
+    "578151/2097152"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "engine closed (floating point), check pending",
+   "engine_result": "EXCLUDED",
+   "nodes": 135,
+   "exc": 68,
+   "cont": 0,
+   "engine_time": 1104.72,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "nodes\\b092_m2_s0.jsonl",
+   "host": "BLD",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       280,
+       285
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       92,
+       92
+      ]
+     ]
+    }
+   ]
+  },
+  "b094_m2_s0": {
+   "tag": "b094_m2_s0",
+   "grid": "c10_12_13_19_r2.json",
+   "M": 2,
+   "K": 286,
+   "tile5_bins": [
+    96,
+    96
+   ],
+   "t_interval": [
+    "587998/2097152",
+    "591288/2097152"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "engine closed (floating point), check pending",
+   "engine_result": "EXCLUDED",
+   "nodes": 135,
+   "exc": 68,
+   "cont": 0,
+   "engine_time": 740.75,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "nodes\\b094_m2_s0.jsonl",
+   "host": "BLD",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       280,
+       285
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       96,
+       96
+      ]
+     ]
+    }
+   ]
+  },
+  "b095_m2_s0": {
+   "tag": "b095_m2_s0",
+   "grid": "c10_12_13_19_r2.json",
+   "M": 2,
+   "K": 286,
+   "tile5_bins": [
+    98,
+    98
+   ],
+   "t_interval": [
+    "594578/2097152",
+    "597873/2097152"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "PROVED",
+   "engine_result": "EXCLUDED",
+   "nodes": 143,
+   "exc": 72,
+   "cont": 0,
+   "engine_time": 539.31,
+   "checker_time": 1338.9,
+   "checker": "ACCEPT <HOME>/<USER>/sq26/h1/certs/b095_m2_s0.cert cuts=1126689 memo=0 pair=797003 ban=0 gsteps=0 leaves=72 splits=71 hleaves=0 rhalf=0 rbins=3 tiles=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29,",
+   "cert_sha256": "9b81daed4f6154781a0e5e301f0414777c07fa5b84f508f33cbd3f99d0ee369b",
+   "e1check2": "ACCEPT <HOME>/<USER>/sq26/h1/certs/b095_m2_s0.e1cert U=10,12,13,19 used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, cuts=1126689 r0=25786 r1=42343 r2=261557 r4=797003 noop=0 splits=71 leaves=72 hleaves=0 rhalf=0 rbins=3 filt=4038282792 exact=0 K=286",
+   "e1check2_time": 171.6,
+   "e1_cert_sha256": "9b81daed4f6154781a0e5e301f0414777c07fa5b84f508f33cbd3f99d0ee369b",
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": true,
+   "header_restriction_lines": [
+    "RBINS 0 0 5",
+    "RBINS 0 280 285",
+    "RBINS 5 98 98"
+   ],
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       0,
+       280,
+       285
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       98,
+       98
+      ]
+     ]
+    }
+   ]
+  },
+  "b095_m2_s1": {
+   "tag": "b095_m2_s1",
+   "grid": "c10_12_13_19_r2.json",
+   "M": 2,
+   "K": 286,
+   "tile5_bins": [
+    99,
+    99
+   ],
+   "t_interval": [
+    "597873/2097152",
+    "601168/2097152"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "PROVED",
+   "engine_result": "EXCLUDED",
+   "nodes": 143,
+   "exc": 72,
+   "cont": 0,
+   "engine_time": 552.09,
+   "checker_time": 1356.2,
+   "checker": "ACCEPT <HOME>/<USER>/sq26/h1/certs/b095_m2_s1.cert cuts=1139819 memo=0 pair=810201 ban=0 gsteps=0 leaves=72 splits=71 hleaves=0 rhalf=0 rbins=3 tiles=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29,",
+   "cert_sha256": "d6e0e83300b48aaaaeb06ab99c918989c3edba23222501f18d292dcbcb07845f",
+   "e1check2": "ACCEPT <HOME>/<USER>/sq26/h1/certs/b095_m2_s1.e1cert U=10,12,13,19 used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, cuts=1139819 r0=25786 r1=42270 r2=261562 r4=810201 noop=0 splits=71 leaves=72 hleaves=0 rhalf=0 rbins=3 filt=4141397064 exact=0 K=286",
+   "e1check2_time": 174.1,
+   "e1_cert_sha256": "d6e0e83300b48aaaaeb06ab99c918989c3edba23222501f18d292dcbcb07845f",
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": true,
+   "header_restriction_lines": [
+    "RBINS 0 0 5",
+    "RBINS 0 280 285",
+    "RBINS 5 99 99"
+   ],
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       0,
+       280,
+       285
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       99,
+       99
+      ]
+     ]
+    }
+   ]
+  },
+  "b096_m2_s0_na": {
+   "tag": "b096_m2_s0_na",
+   "grid": "c10_12_13_19_r2.json",
+   "M": 2,
+   "K": 286,
+   "tile5_bins": [
+    100,
+    100
+   ],
+   "t_interval": [
+    "601168/2097152",
+    "604468/2097152"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "engine closed (floating point), check pending",
+   "engine_result": "EXCLUDED",
+   "nodes": 91,
+   "exc": 46,
+   "cont": 0,
+   "engine_time": 620.91,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "nodes\\b096_m2_s0_na.jsonl",
+   "host": "BLD",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       280,
+       285
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       100,
+       100
+      ]
+     ]
+    }
+   ]
+  },
+  "b100_m2_s0": {
+   "tag": "b100_m2_s0",
+   "grid": "c10_12_13_19_r2.json",
+   "M": 2,
+   "K": 286,
+   "tile5_bins": [
+    108,
+    108
+   ],
+   "t_interval": [
+    "627638/2097152",
+    "630961/2097152"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "PROVED",
+   "engine_result": "EXCLUDED",
+   "nodes": 213,
+   "exc": 107,
+   "cont": 0,
+   "engine_time": 594.05,
+   "checker_time": 1345.7,
+   "checker": "ACCEPT <HOME>/<USER>/sq26/h1/certs/b100_m2_s0.cert cuts=1197266 memo=0 pair=867457 ban=0 gsteps=0 leaves=107 splits=106 hleaves=0 rhalf=0 rbins=3 tiles=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29,",
+   "cert_sha256": "6d4784e5f4ec209253ea25f0d36f68fcae1db324b60bd4e349c4901c42139cdf",
+   "e1check2": "ACCEPT <HOME>/<USER>/sq26/h1/certs/b100_m2_s0.e1cert U=10,12,13,19 used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, cuts=1197266 r0=25786 r1=42113 r2=261910 r4=867457 noop=0 splits=106 leaves=107 hleaves=0 rhalf=0 rbins=3 filt=4123112304 exact=0 K=286",
+   "e1check2_time": 172.9,
+   "e1_cert_sha256": "6d4784e5f4ec209253ea25f0d36f68fcae1db324b60bd4e349c4901c42139cdf",
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": true,
+   "header_restriction_lines": [
+    "RBINS 0 0 5",
+    "RBINS 0 280 285",
+    "RBINS 5 108 108"
+   ],
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       0,
+       280,
+       285
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       108,
+       108
+      ]
+     ]
+    }
+   ]
+  },
+  "b100_m2_s1": {
+   "tag": "b100_m2_s1",
+   "grid": "c10_12_13_19_r2.json",
+   "M": 2,
+   "K": 286,
+   "tile5_bins": [
+    109,
+    109
+   ],
+   "t_interval": [
+    "630961/2097152",
+    "634284/2097152"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "PROVED",
+   "engine_result": "EXCLUDED",
+   "nodes": 213,
+   "exc": 107,
+   "cont": 0,
+   "engine_time": 580.06,
+   "checker_time": 1354.9,
+   "checker": "ACCEPT <HOME>/<USER>/sq26/h1/certs/b100_m2_s1.cert cuts=1206350 memo=0 pair=876509 ban=0 gsteps=0 leaves=107 splits=106 hleaves=0 rhalf=0 rbins=3 tiles=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29,",
+   "cert_sha256": "2306f5204e8d7cc2a5940d24976cb9ee89d864fb45dcc37d4c7ac91d165210cc",
+   "e1check2": "ACCEPT <HOME>/<USER>/sq26/h1/certs/b100_m2_s1.e1cert U=10,12,13,19 used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, cuts=1206350 r0=25786 r1=42148 r2=261907 r4=876509 noop=0 splits=106 leaves=107 hleaves=0 rhalf=0 rbins=3 filt=4178429160 exact=0 K=286",
+   "e1check2_time": 174.3,
+   "e1_cert_sha256": "2306f5204e8d7cc2a5940d24976cb9ee89d864fb45dcc37d4c7ac91d165210cc",
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": true,
+   "header_restriction_lines": [
+    "RBINS 0 0 5",
+    "RBINS 0 280 285",
+    "RBINS 5 109 109"
+   ],
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       0,
+       280,
+       285
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       109,
+       109
+      ]
+     ]
+    }
+   ]
+  },
+  "b101_m2_s0": {
+   "tag": "b101_m2_s0",
+   "grid": "c10_12_13_19_r2.json",
+   "M": 2,
+   "K": 286,
+   "tile5_bins": [
+    110,
+    110
+   ],
+   "t_interval": [
+    "634284/2097152",
+    "637613/2097152"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "PROVED",
+   "engine_result": "EXCLUDED",
+   "nodes": 373,
+   "exc": 187,
+   "cont": 0,
+   "engine_time": 817.47,
+   "checker_time": 2133.3,
+   "checker": "ACCEPT <HOME>/<USER>/sq26/h1/certs/b101_m2_s0.cert cuts=1690605 memo=0 pair=1360494 ban=0 gsteps=0 leaves=187 splits=186 hleaves=0 rhalf=0 rbins=3 tiles=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29,",
+   "cert_sha256": "0d367d1f4ebc4f875c747793653e2b33330df4b151363498ba883062b9724590",
+   "e1check2": "ACCEPT <HOME>/<USER>/sq26/h1/certs/b101_m2_s0.e1cert U=10,12,13,19 used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, cuts=1690605 r0=25786 r1=42188 r2=262137 r4=1360494 noop=0 splits=186 leaves=187 hleaves=0 rhalf=0 rbins=3 filt=6416485032 exact=0 K=286",
+   "e1check2_time": 268.9,
+   "e1_cert_sha256": "0d367d1f4ebc4f875c747793653e2b33330df4b151363498ba883062b9724590",
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": true,
+   "header_restriction_lines": [
+    "RBINS 0 0 5",
+    "RBINS 0 280 285",
+    "RBINS 5 110 110"
+   ],
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       0,
+       280,
+       285
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       110,
+       110
+      ]
+     ]
+    }
+   ]
+  },
+  "b101_m2_s1": {
+   "tag": "b101_m2_s1",
+   "grid": "c10_12_13_19_r2.json",
+   "M": 2,
+   "K": 286,
+   "tile5_bins": [
+    111,
+    111
+   ],
+   "t_interval": [
+    "637613/2097152",
+    "640942/2097152"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "PROVED",
+   "engine_result": "EXCLUDED",
+   "nodes": 375,
+   "exc": 188,
+   "cont": 0,
+   "engine_time": 810.12,
+   "checker_time": 2117.1,
+   "checker": "ACCEPT <HOME>/<USER>/sq26/h1/certs/b101_m2_s1.cert cuts=1674516 memo=0 pair=1344368 ban=0 gsteps=0 leaves=188 splits=187 hleaves=0 rhalf=0 rbins=3 tiles=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29,",
+   "cert_sha256": "cd98db51cf3cbba1b02812804494f50092421375d8f42f2c857465c674dafc68",
+   "e1check2": "ACCEPT <HOME>/<USER>/sq26/h1/certs/b101_m2_s1.e1cert U=10,12,13,19 used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, cuts=1674516 r0=25786 r1=42224 r2=262138 r4=1344368 noop=0 splits=187 leaves=188 hleaves=0 rhalf=0 rbins=3 filt=6299409600 exact=0 K=286",
+   "e1check2_time": 262.9,
+   "e1_cert_sha256": "cd98db51cf3cbba1b02812804494f50092421375d8f42f2c857465c674dafc68",
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": true,
+   "header_restriction_lines": [
+    "RBINS 0 0 5",
+    "RBINS 0 280 285",
+    "RBINS 5 111 111"
+   ],
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       0,
+       280,
+       285
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       111,
+       111
+      ]
+     ]
+    }
+   ]
+  },
+  "b102_m2_s0": {
+   "tag": "b102_m2_s0",
+   "grid": "c10_12_13_19_r2.json",
+   "M": 2,
+   "K": 286,
+   "tile5_bins": [
+    112,
+    112
+   ],
+   "t_interval": [
+    "640942/2097152",
+    "644277/2097152"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "e1check2: ACCEPT; checker_f1 pending",
+   "engine_result": "EXCLUDED",
+   "nodes": 487,
+   "exc": 244,
+   "cont": 0,
+   "engine_time": 900.52,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": "6cee825c29639a0d01ebe801733ea9700251ebc2d3f70057ad15c69ab5a7c941",
+   "e1check2": "ACCEPT <HOME>/<USER>/sq26/h1/certs/b102_m2_s0.e1cert U=10,12,13,19 used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, cuts=1877393 r0=25786 r1=42215 r2=262599 r4=1546793 noop=0 splits=243 leaves=244 hleaves=0 rhalf=0 rbins=3 filt=6827184648 exact=0 K=286",
+   "e1check2_time": 279.5,
+   "e1_cert_sha256": "6cee825c29639a0d01ebe801733ea9700251ebc2d3f70057ad15c69ab5a7c941",
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": true,
+   "header_restriction_lines": [
+    "RBINS 0 0 5",
+    "RBINS 0 280 285",
+    "RBINS 5 112 112"
+   ],
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       0,
+       280,
+       285
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       112,
+       112
+      ]
+     ]
+    }
+   ]
+  },
+  "b102_m2_s0_nah": {
+   "tag": "b102_m2_s0_nah",
+   "grid": "c10_12_13_19_r2.json",
+   "M": 2,
+   "K": 286,
+   "tile5_bins": [
+    112,
+    112
+   ],
+   "t_interval": [
+    "640942/2097152",
+    "644277/2097152"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "PROVED",
+   "engine_result": "EXCLUDED",
+   "nodes": 121,
+   "exc": 61,
+   "cont": 0,
+   "engine_time": 352.07,
+   "checker_time": 854.5,
+   "checker": "ACCEPT <HOME>/<USER>/sq26/h1/certs/b102_m2_s0_nah.cert cuts=875854 memo=0 pair=546647 ban=0 gsteps=0 leaves=61 splits=60 hleaves=0 rhalf=0 rbins=3 tiles=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29,",
+   "cert_sha256": "8ec86f4e317b6386076a767912c5b2c838bcbffcb58359a6f7d745232a0f8b6a",
+   "e1check2": "ACCEPT <HOME>/<USER>/sq26/h1/certs/b102_m2_s0_nah.cert U=10,12,13,19 used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, cuts=875854 r0=25786 r1=41716 r2=261705 r4=546647 noop=0 splits=60 leaves=61 hleaves=0 rhalf=0 rbins=3 filt=2632669056 exact=0 K=286",
+   "e1check2_time": 115.0,
+   "e1_cert_sha256": "8ec86f4e317b6386076a767912c5b2c838bcbffcb58359a6f7d745232a0f8b6a",
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": true,
+   "header_restriction_lines": [
+    "RBINS 0 0 5",
+    "RBINS 0 280 285",
+    "RBINS 5 112 112"
+   ],
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       0,
+       280,
+       285
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       112,
+       112
+      ]
+     ]
+    }
+   ]
+  },
+  "b102_m2_s1": {
+   "tag": "b102_m2_s1",
+   "grid": "c10_12_13_19_r2.json",
+   "M": 2,
+   "K": 286,
+   "tile5_bins": [
+    113,
+    113
+   ],
+   "t_interval": [
+    "644277/2097152",
+    "647612/2097152"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "e1check2: ACCEPT; checker_f1 pending",
+   "engine_result": "EXCLUDED",
+   "nodes": 509,
+   "exc": 255,
+   "cont": 0,
+   "engine_time": 987.72,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": "029f82a743d4300aa8be7613ebd5c77917a1fc84fbf874c8facb49e789c49c2b",
+   "e1check2": "ACCEPT <HOME>/<USER>/sq26/h1/certs/b102_m2_s1.e1cert U=10,12,13,19 used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, cuts=1917670 r0=25786 r1=42046 r2=262598 r4=1587240 noop=0 splits=254 leaves=255 hleaves=0 rhalf=0 rbins=3 filt=6986706576 exact=0 K=286",
+   "e1check2_time": 301.9,
+   "e1_cert_sha256": "029f82a743d4300aa8be7613ebd5c77917a1fc84fbf874c8facb49e789c49c2b",
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": true,
+   "header_restriction_lines": [
+    "RBINS 0 0 5",
+    "RBINS 0 280 285",
+    "RBINS 5 113 113"
+   ],
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       0,
+       280,
+       285
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       113,
+       113
+      ]
+     ]
+    }
+   ]
+  },
+  "band_y1_100_103": {
+   "tag": "band_y1_100_103",
+   "grid": "c10_12_13_19_y1.json",
+   "M": 1,
+   "K": 306,
+   "tile5_bins": [
+    118,
+    129
+   ],
+   "t_interval": [
+    "941457/3145728",
+    "981441/3145728"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "engine closed (floating point), not checked",
+   "engine_result": "EXCLUDED",
+   "nodes": 337,
+   "exc": 169,
+   "cont": 0,
+   "engine_time": 934.19,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       300,
+       305
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       118,
+       129
+      ]
+     ]
+    }
+   ]
+  },
+  "band_y2_100_103": {
+   "tag": "band_y2_100_103",
+   "grid": "c10_12_13_19_y2.json",
+   "M": 1,
+   "K": 454,
+   "tile5_bins": [
+    118,
+    129
+   ],
+   "t_interval": [
+    "941457/3145728",
+    "981441/3145728"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "engine did not close",
+   "engine_result": "UNDECIDED",
+   "nodes": 123,
+   "exc": 50,
+   "cont": 0,
+   "engine_time": 1513.51,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       448,
+       453
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       118,
+       129
+      ]
+     ]
+    }
+   ]
+  },
+  "band_y3_100_103": {
+   "tag": "band_y3_100_103",
+   "grid": "c10_12_13_19_y3.json",
+   "M": 1,
+   "K": 406,
+   "tile5_bins": [
+    132,
+    143
+   ],
+   "t_interval": [
+    "941457/3145728",
+    "981441/3145728"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "engine closed (floating point), not checked",
+   "engine_result": "EXCLUDED",
+   "nodes": 3,
+   "exc": 2,
+   "cont": 0,
+   "engine_time": 203.02,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       17
+      ],
+      [
+       0,
+       388,
+       405
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       132,
+       143
+      ]
+     ]
+    }
+   ]
+  },
+  "band_y4_100_103": {
+   "tag": "band_y4_100_103",
+   "grid": "c10_12_13_19_y4.json",
+   "M": 1,
+   "K": 410,
+   "tile5_bins": [
+    132,
+    143
+   ],
+   "t_interval": [
+    "941457/3145728",
+    "981441/3145728"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "engine closed (floating point), not checked",
+   "engine_result": "EXCLUDED",
+   "nodes": 3,
+   "exc": 2,
+   "cont": 0,
+   "engine_time": 187.0,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       17
+      ],
+      [
+       0,
+       392,
+       409
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       132,
+       143
+      ]
+     ]
+    }
+   ]
+  },
+  "band_y5_100_103": {
+   "tag": "band_y5_100_103",
+   "grid": "c10_12_13_19_y5.json",
+   "M": 1,
+   "K": 334,
+   "tile5_bins": [
+    132,
+    143
+   ],
+   "t_interval": [
+    "941457/3145728",
+    "981441/3145728"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "engine closed (floating point), not checked",
+   "engine_result": "EXCLUDED",
+   "nodes": 3,
+   "exc": 2,
+   "cont": 0,
+   "engine_time": 124.72,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       17
+      ],
+      [
+       0,
+       316,
+       333
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       132,
+       143
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin092": {
+   "tag": "f1x_bin092",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    92,
+    92
+   ],
+   "t_interval": [
+    "287436/1048576",
+    "290715/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 199,
+   "exc": 100,
+   "cont": 0,
+   "engine_time": 589.65,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       92,
+       92
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin093": {
+   "tag": "f1x_bin093",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    93,
+    93
+   ],
+   "t_interval": [
+    "290715/1048576",
+    "293999/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 405,
+   "exc": 203,
+   "cont": 0,
+   "engine_time": 1078.55,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       93,
+       93
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin094": {
+   "tag": "f1x_bin094",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    94,
+    94
+   ],
+   "t_interval": [
+    "293999/1048576",
+    "297289/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 631,
+   "exc": 316,
+   "cont": 0,
+   "engine_time": 1411.18,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       94,
+       94
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin095": {
+   "tag": "f1x_bin095",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    95,
+    95
+   ],
+   "t_interval": [
+    "297289/1048576",
+    "300584/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 821,
+   "exc": 411,
+   "cont": 0,
+   "engine_time": 2202.73,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       95,
+       95
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin096": {
+   "tag": "f1x_bin096",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    96,
+    96
+   ],
+   "t_interval": [
+    "300584/1048576",
+    "303884/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 801,
+   "exc": 401,
+   "cont": 0,
+   "engine_time": 1848.52,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       96,
+       96
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin097": {
+   "tag": "f1x_bin097",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    97,
+    97
+   ],
+   "t_interval": [
+    "303884/1048576",
+    "307190/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 825,
+   "exc": 413,
+   "cont": 0,
+   "engine_time": 2066.54,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       97,
+       97
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin098": {
+   "tag": "f1x_bin098",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    98,
+    98
+   ],
+   "t_interval": [
+    "307190/1048576",
+    "310502/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 1031,
+   "exc": 516,
+   "cont": 0,
+   "engine_time": 2202.48,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       98,
+       98
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin099": {
+   "tag": "f1x_bin099",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    99,
+    99
+   ],
+   "t_interval": [
+    "310502/1048576",
+    "313819/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 1149,
+   "exc": 575,
+   "cont": 0,
+   "engine_time": 2462.46,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       99,
+       99
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin100": {
+   "tag": "f1x_bin100",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    100,
+    100
+   ],
+   "t_interval": [
+    "313819/1048576",
+    "317142/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 1147,
+   "exc": 574,
+   "cont": 0,
+   "engine_time": 2850.09,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       100,
+       100
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin101": {
+   "tag": "f1x_bin101",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    101,
+    101
+   ],
+   "t_interval": [
+    "317142/1048576",
+    "320471/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "UNDECIDED",
+   "nodes": 886,
+   "exc": 431,
+   "cont": 0,
+   "engine_time": 3000.21,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       101,
+       101
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin102": {
+   "tag": "f1x_bin102",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    102,
+    102
+   ],
+   "t_interval": [
+    "320471/1048576",
+    "323806/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "UNDECIDED",
+   "nodes": 1408,
+   "exc": 701,
+   "cont": 0,
+   "engine_time": 3000.74,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       102,
+       102
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin103": {
+   "tag": "f1x_bin103",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    103,
+    103
+   ],
+   "t_interval": [
+    "323806/1048576",
+    "327147/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 1151,
+   "exc": 576,
+   "cont": 0,
+   "engine_time": 2220.29,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       103,
+       103
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin104": {
+   "tag": "f1x_bin104",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    104,
+    104
+   ],
+   "t_interval": [
+    "327147/1048576",
+    "330494/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 1045,
+   "exc": 523,
+   "cont": 0,
+   "engine_time": 1870.93,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       104,
+       104
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin105": {
+   "tag": "f1x_bin105",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    105,
+    105
+   ],
+   "t_interval": [
+    "330494/1048576",
+    "333847/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 971,
+   "exc": 486,
+   "cont": 0,
+   "engine_time": 1663.82,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       105,
+       105
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin106": {
+   "tag": "f1x_bin106",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    106,
+    106
+   ],
+   "t_interval": [
+    "333847/1048576",
+    "337206/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 547,
+   "exc": 274,
+   "cont": 0,
+   "engine_time": 1254.56,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       106,
+       106
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin107": {
+   "tag": "f1x_bin107",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    107,
+    107
+   ],
+   "t_interval": [
+    "337206/1048576",
+    "340572/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 399,
+   "exc": 200,
+   "cont": 0,
+   "engine_time": 1159.98,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       107,
+       107
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin108": {
+   "tag": "f1x_bin108",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    108,
+    108
+   ],
+   "t_interval": [
+    "340572/1048576",
+    "343943/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 397,
+   "exc": 199,
+   "cont": 0,
+   "engine_time": 786.31,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       108,
+       108
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin109": {
+   "tag": "f1x_bin109",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    109,
+    109
+   ],
+   "t_interval": [
+    "343943/1048576",
+    "347322/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 373,
+   "exc": 187,
+   "cont": 0,
+   "engine_time": 878.33,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       109,
+       109
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin110": {
+   "tag": "f1x_bin110",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    110,
+    110
+   ],
+   "t_interval": [
+    "347322/1048576",
+    "350707/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 369,
+   "exc": 185,
+   "cont": 0,
+   "engine_time": 726.49,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       110,
+       110
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin111": {
+   "tag": "f1x_bin111",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    111,
+    111
+   ],
+   "t_interval": [
+    "350707/1048576",
+    "354098/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 221,
+   "exc": 111,
+   "cont": 0,
+   "engine_time": 757.57,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       111,
+       111
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin112": {
+   "tag": "f1x_bin112",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    112,
+    112
+   ],
+   "t_interval": [
+    "354098/1048576",
+    "357496/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 3,
+   "exc": 2,
+   "cont": 0,
+   "engine_time": 50.11,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       112,
+       112
+      ]
+     ]
+    }
+   ]
+  },
+  "f1x_bin113": {
+   "tag": "f1x_bin113",
+   "grid": "c10_12_13_19_r1.json",
+   "M": 1,
+   "K": 270,
+   "tile5_bins": [
+    113,
+    113
+   ],
+   "t_interval": [
+    "357496/1048576",
+    "360901/1048576"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "run of agent f1, engine only (floating point), no certificate",
+   "engine_result": "EXCLUDED",
+   "nodes": 3,
+   "exc": 2,
+   "cont": 0,
+   "engine_time": 49.18,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_hard4\\x02_a0_bin_all.jsonl",
+   "host": "the cluster (f1x)",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       264,
+       269
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       113,
+       113
+      ]
+     ]
+    }
+   ]
+  },
+  "t101_na": {
+   "tag": "t101_na",
+   "grid": "c10_12_13_19_r2.json",
+   "M": 2,
+   "K": 286,
+   "tile5_bins": [
+    110,
+    110
+   ],
+   "t_interval": [
+    "634284/2097152",
+    "637613/2097152"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "engine closed (floating point), not checked",
+   "engine_result": "EXCLUDED",
+   "nodes": 225,
+   "exc": 113,
+   "cont": 0,
+   "engine_time": 556.77,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       280,
+       285
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       110,
+       110
+      ]
+     ]
+    }
+   ]
+  },
+  "t101_na_h05b": {
+   "tag": "t101_na_h05b",
+   "grid": "c10_12_13_19_r2.json",
+   "M": 2,
+   "K": 286,
+   "tile5_bins": [
+    110,
+    110
+   ],
+   "t_interval": [
+    "634284/2097152",
+    "637613/2097152"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "engine closed (floating point), not checked",
+   "engine_result": "EXCLUDED",
+   "nodes": 117,
+   "exc": 59,
+   "cont": 0,
+   "engine_time": 352.53,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       280,
+       285
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       110,
+       110
+      ]
+     ]
+    }
+   ]
+  },
+  "t101_u2": {
+   "tag": "t101_u2",
+   "grid": "c10_12_13_19_u2.json",
+   "M": 1,
+   "K": 540,
+   "tile5_bins": [
+    202,
+    202
+   ],
+   "t_interval": [
+    "634284/2097152",
+    "637613/2097152"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "engine closed (floating point), not checked",
+   "engine_result": "EXCLUDED",
+   "nodes": 3,
+   "exc": 2,
+   "cont": 0,
+   "engine_time": 365.44,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       11
+      ],
+      [
+       0,
+       528,
+       539
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       202,
+       202
+      ]
+     ]
+    }
+   ]
+  },
+  "t101_x1": {
+   "tag": "t101_x1",
+   "grid": "c10_12_13_19_x1.json",
+   "M": 1,
+   "K": 462,
+   "tile5_bins": [
+    124,
+    124
+   ],
+   "t_interval": [
+    "634284/2097152",
+    "637613/2097152"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "engine closed (floating point), not checked",
+   "engine_result": "EXCLUDED",
+   "nodes": 3,
+   "exc": 2,
+   "cont": 0,
+   "engine_time": 203.09,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       17
+      ],
+      [
+       0,
+       444,
+       461
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       124,
+       124
+      ]
+     ]
+    }
+   ]
+  },
+  "t101_x3w": {
+   "tag": "t101_x3w",
+   "grid": "c10_12_13_19_x3.json",
+   "M": 1,
+   "K": 482,
+   "tile5_bins": [
+    135,
+    137
+   ],
+   "t_interval": [
+    "951426/3145728",
+    "961413/3145728"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "engine closed (floating point), not checked",
+   "engine_result": "EXCLUDED",
+   "nodes": 3,
+   "exc": 2,
+   "cont": 0,
+   "engine_time": 223.32,
+   "checker_time": null,
+   "checker": null,
+   "cert_sha256": null,
+   "e1check2": null,
+   "e1check2_time": null,
+   "e1_cert_sha256": null,
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": false,
+   "header_restriction_lines": null,
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       17
+      ],
+      [
+       0,
+       464,
+       481
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       135,
+       137
+      ]
+     ]
+    }
+   ]
+  },
+  "x3_092_095": {
+   "tag": "x3_092_095",
+   "grid": "c10_12_13_19_x3.json",
+   "M": 1,
+   "K": 482,
+   "tile5_bins": [
+    108,
+    119
+   ],
+   "t_interval": [
+    "862308/3145728",
+    "901752/3145728"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "PROVED",
+   "engine_result": "EXCLUDED",
+   "nodes": 3,
+   "exc": 2,
+   "cont": 0,
+   "engine_time": 251.38,
+   "checker_time": 1179.7,
+   "checker": "ACCEPT <HOME>/<USER>/sq26/h1/certs/x3_092_095.cert cuts=839377 memo=0 pair=298753 ban=0 gsteps=0 leaves=2 splits=1 hleaves=0 rhalf=0 rbins=3 tiles=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29,",
+   "cert_sha256": "4b5878494c4ef0e0227f0919bed788af808dcba855897aad553a94220c93d991",
+   "e1check2": "ACCEPT <HOME>/<USER>/sq26/h1/certs/x3_092_095.cert U=10,12,13,19 used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, cuts=839377 r0=42893 r1=63014 r2=434717 r4=298753 noop=0 splits=1 leaves=2 hleaves=0 rhalf=0 rbins=3 filt=3085483632 exact=0 K=482",
+   "e1check2_time": 171.4,
+   "e1_cert_sha256": "4b5878494c4ef0e0227f0919bed788af808dcba855897aad553a94220c93d991",
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": true,
+   "header_restriction_lines": [
+    "RBINS 0 0 17",
+    "RBINS 0 464 481",
+    "RBINS 5 108 119"
+   ],
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       17
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       0,
+       464,
+       481
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       108,
+       119
+      ]
+     ]
+    }
+   ]
+  },
+  "x3_092_107": {
+   "tag": "x3_092_107",
+   "grid": "c10_12_13_19_x3.json",
+   "M": 1,
+   "K": 482,
+   "tile5_bins": [
+    108,
+    155
+   ],
+   "t_interval": [
+    "862308/3145728",
+    "1021716/3145728"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "PROVED",
+   "engine_result": "EXCLUDED",
+   "nodes": 25,
+   "exc": 13,
+   "cont": 0,
+   "engine_time": 556.08,
+   "checker_time": 1468.9,
+   "checker": "ACCEPT <HOME>/<USER>/sq26/h1/certs/x3_092_107.cert cuts=1000181 memo=0 pair=458188 ban=0 gsteps=0 leaves=13 splits=12 hleaves=0 rhalf=0 rbins=3 tiles=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29,",
+   "cert_sha256": "a5c41e28815bd510fc990d20ded6a53e9ce1dac6f94d9aa17518623d75e9a0fe",
+   "e1check2": "ACCEPT <HOME>/<USER>/sq26/h1/certs/x3_092_107.cert U=10,12,13,19 used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, cuts=1000181 r0=43037 r1=63476 r2=435480 r4=458188 noop=0 splits=12 leaves=13 hleaves=0 rhalf=0 rbins=3 filt=4386128856 exact=0 K=482",
+   "e1check2_time": 208.6,
+   "e1_cert_sha256": "a5c41e28815bd510fc990d20ded6a53e9ce1dac6f94d9aa17518623d75e9a0fe",
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": true,
+   "header_restriction_lines": [
+    "RBINS 0 0 17",
+    "RBINS 0 464 481",
+    "RBINS 5 108 155"
+   ],
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       17
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       0,
+       464,
+       481
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       108,
+       155
+      ]
+     ]
+    }
+   ]
+  },
+  "x3_096_099": {
+   "tag": "x3_096_099",
+   "grid": "c10_12_13_19_x3.json",
+   "M": 1,
+   "K": 482,
+   "tile5_bins": [
+    120,
+    131
+   ],
+   "t_interval": [
+    "901752/3145728",
+    "941457/3145728"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "PROVED",
+   "engine_result": "EXCLUDED",
+   "nodes": 3,
+   "exc": 2,
+   "cont": 0,
+   "engine_time": 219.36,
+   "checker_time": 984.1,
+   "checker": "ACCEPT <HOME>/<USER>/sq26/h1/certs/x3_096_099.cert cuts=837481 memo=0 pair=296938 ban=0 gsteps=0 leaves=2 splits=1 hleaves=0 rhalf=0 rbins=3 tiles=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29,",
+   "cert_sha256": "8266c5cbef79cefb79286d6201641e45fdc53ddcee4c0cf093e5665d48fbe507",
+   "e1check2": "ACCEPT <HOME>/<USER>/sq26/h1/certs/x3_096_099.cert U=10,12,13,19 used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, cuts=837481 r0=42893 r1=62942 r2=434708 r4=296938 noop=0 splits=1 leaves=2 hleaves=0 rhalf=0 rbins=3 filt=3072266088 exact=0 K=482",
+   "e1check2_time": 154.7,
+   "e1_cert_sha256": "8266c5cbef79cefb79286d6201641e45fdc53ddcee4c0cf093e5665d48fbe507",
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": true,
+   "header_restriction_lines": [
+    "RBINS 0 0 17",
+    "RBINS 0 464 481",
+    "RBINS 5 120 131"
+   ],
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       17
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       0,
+       464,
+       481
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       120,
+       131
+      ]
+     ]
+    }
+   ]
+  },
+  "x3_100_103": {
+   "tag": "x3_100_103",
+   "grid": "c10_12_13_19_x3.json",
+   "M": 1,
+   "K": 482,
+   "tile5_bins": [
+    132,
+    143
+   ],
+   "t_interval": [
+    "941457/3145728",
+    "981441/3145728"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "PROVED",
+   "engine_result": "EXCLUDED",
+   "nodes": 3,
+   "exc": 2,
+   "cont": 0,
+   "engine_time": 220.04,
+   "checker_time": 970.4,
+   "checker": "ACCEPT <HOME>/<USER>/sq26/h1/certs/x3_100_103.cert cuts=834265 memo=0 pair=293840 ban=0 gsteps=0 leaves=2 splits=1 hleaves=0 rhalf=0 rbins=3 tiles=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29,",
+   "cert_sha256": "f0d6e7488c73bdab36c39393e1bb60cf909ff442f82c77681d4e02858c2d56d5",
+   "e1check2": "ACCEPT <HOME>/<USER>/sq26/h1/certs/x3_100_103.cert U=10,12,13,19 used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, cuts=834265 r0=42893 r1=62843 r2=434689 r4=293840 noop=0 splits=1 leaves=2 hleaves=0 rhalf=0 rbins=3 filt=3036929760 exact=0 K=482",
+   "e1check2_time": 150.4,
+   "e1_cert_sha256": "f0d6e7488c73bdab36c39393e1bb60cf909ff442f82c77681d4e02858c2d56d5",
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": true,
+   "header_restriction_lines": [
+    "RBINS 0 0 17",
+    "RBINS 0 464 481",
+    "RBINS 5 132 143"
+   ],
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       17
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       0,
+       464,
+       481
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       132,
+       143
+      ]
+     ]
+    }
+   ]
+  },
+  "x3_104_107": {
+   "tag": "x3_104_107",
+   "grid": "c10_12_13_19_x3.json",
+   "M": 1,
+   "K": 482,
+   "tile5_bins": [
+    144,
+    155
+   ],
+   "t_interval": [
+    "981441/3145728",
+    "1021716/3145728"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "PROVED",
+   "engine_result": "EXCLUDED",
+   "nodes": 23,
+   "exc": 12,
+   "cont": 0,
+   "engine_time": 528.46,
+   "checker_time": 1625.9,
+   "checker": "ACCEPT <HOME>/<USER>/sq26/h1/certs/x3_104_107.cert cuts=974935 memo=0 pair=434340 ban=0 gsteps=0 leaves=12 splits=11 hleaves=0 rhalf=0 rbins=3 tiles=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29,",
+   "cert_sha256": "34bc5c56311fabff22aafbcfc4fdf5a846def71d6165b57bb4c1e5ade1fbd7df",
+   "e1check2": "ACCEPT <HOME>/<USER>/sq26/h1/certs/x3_104_107.cert U=10,12,13,19 used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, cuts=974935 r0=42893 r1=63138 r2=434564 r4=434340 noop=0 splits=11 leaves=12 hleaves=0 rhalf=0 rbins=3 filt=4148285472 exact=0 K=482",
+   "e1check2_time": 224.1,
+   "e1_cert_sha256": "34bc5c56311fabff22aafbcfc4fdf5a846def71d6165b57bb4c1e5ade1fbd7df",
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": true,
+   "header_restriction_lines": [
+    "RBINS 0 0 17",
+    "RBINS 0 464 481",
+    "RBINS 5 144 155"
+   ],
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       17
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       0,
+       464,
+       481
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       144,
+       155
+      ]
+     ]
+    }
+   ]
+  },
+  "z3_108_113": {
+   "tag": "z3_108_113",
+   "grid": "c10_12_13_19_z3.json",
+   "M": 1,
+   "K": 346,
+   "tile5_bins": [
+    156,
+    173
+   ],
+   "t_interval": [
+    "1021716/3145728",
+    "1082703/3145728"
+   ],
+   "tile0_old_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+   ],
+   "verdict": "PROVED",
+   "engine_result": "EXCLUDED",
+   "nodes": 3,
+   "exc": 2,
+   "cont": 0,
+   "engine_time": 90.12,
+   "checker_time": 540.9,
+   "checker": "ACCEPT <HOME>/<USER>/sq26/h1/certs/z3_108_113.cert cuts=651297 memo=0 pair=188486 ban=0 gsteps=0 leaves=2 splits=1 hleaves=0 rhalf=0 rbins=3 tiles=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29,",
+   "cert_sha256": "b6b098cbf26e812b08fc69acb61d7245f735b24d9f376ea33d8e2b03e341dcfd",
+   "e1check2": "ACCEPT <HOME>/<USER>/sq26/h1/certs/z3_108_113.cert U=10,12,13,19 used=0,1,2,3,4,5,6,7,8,9,11,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, cuts=651297 r0=31018 r1=46639 r2=385154 r4=188486 noop=0 splits=1 leaves=2 hleaves=0 rhalf=0 rbins=3 filt=1402600896 exact=0 K=346",
+   "e1check2_time": 80.3,
+   "e1_cert_sha256": "b6b098cbf26e812b08fc69acb61d7245f735b24d9f376ea33d8e2b03e341dcfd",
+   "record": "grid_nodes\\all.jsonl",
+   "host": "<CLUSTER>",
+   "header_checked": true,
+   "header_restriction_lines": [
+    "RBINS 0 0 17",
+    "RBINS 0 328 345",
+    "RBINS 5 156 173"
+   ],
+   "restrictions": [
+    {
+     "BINS": [
+      [
+       0,
+       0,
+       17
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       0,
+       328,
+       345
+      ]
+     ]
+    },
+    {
+     "BINS": [
+      [
+       5,
+       156,
+       173
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "h1_bins": {
+  "92": {
+   "proved": true,
+   "proved_by_both_checkers": true,
+   "accepted_by_a_checker": true,
+   "engine_closed": true,
+   "subpieces": [
+    "x3_092_107"
+   ]
+  },
+  "93": {
+   "proved": true,
+   "proved_by_both_checkers": true,
+   "accepted_by_a_checker": true,
+   "engine_closed": true,
+   "subpieces": [
+    "x3_092_107"
+   ]
+  },
+  "94": {
+   "proved": true,
+   "proved_by_both_checkers": true,
+   "accepted_by_a_checker": true,
+   "engine_closed": true,
+   "subpieces": [
+    "x3_092_107"
+   ]
+  },
+  "95": {
+   "proved": true,
+   "proved_by_both_checkers": true,
+   "accepted_by_a_checker": true,
+   "engine_closed": true,
+   "subpieces": [
+    "x3_092_107"
+   ]
+  },
+  "96": {
+   "proved": true,
+   "proved_by_both_checkers": true,
+   "accepted_by_a_checker": true,
+   "engine_closed": true,
+   "subpieces": [
+    "x3_092_107"
+   ]
+  },
+  "97": {
+   "proved": true,
+   "proved_by_both_checkers": true,
+   "accepted_by_a_checker": true,
+   "engine_closed": true,
+   "subpieces": [
+    "x3_092_107"
+   ]
+  },
+  "98": {
+   "proved": true,
+   "proved_by_both_checkers": true,
+   "accepted_by_a_checker": true,
+   "engine_closed": true,
+   "subpieces": [
+    "x3_092_107"
+   ]
+  },
+  "99": {
+   "proved": true,
+   "proved_by_both_checkers": true,
+   "accepted_by_a_checker": true,
+   "engine_closed": true,
+   "subpieces": [
+    "x3_092_107"
+   ]
+  },
+  "100": {
+   "proved": true,
+   "proved_by_both_checkers": true,
+   "accepted_by_a_checker": true,
+   "engine_closed": true,
+   "subpieces": [
+    "x3_092_107"
+   ]
+  },
+  "101": {
+   "proved": true,
+   "proved_by_both_checkers": true,
+   "accepted_by_a_checker": true,
+   "engine_closed": true,
+   "subpieces": [
+    "x3_092_107"
+   ]
+  },
+  "102": {
+   "proved": true,
+   "proved_by_both_checkers": true,
+   "accepted_by_a_checker": true,
+   "engine_closed": true,
+   "subpieces": [
+    "x3_092_107"
+   ]
+  },
+  "103": {
+   "proved": true,
+   "proved_by_both_checkers": true,
+   "accepted_by_a_checker": true,
+   "engine_closed": true,
+   "subpieces": [
+    "x3_092_107"
+   ]
+  },
+  "104": {
+   "proved": true,
+   "proved_by_both_checkers": true,
+   "accepted_by_a_checker": true,
+   "engine_closed": true,
+   "subpieces": [
+    "x3_092_107"
+   ]
+  },
+  "105": {
+   "proved": true,
+   "proved_by_both_checkers": true,
+   "accepted_by_a_checker": true,
+   "engine_closed": true,
+   "subpieces": [
+    "x3_092_107"
+   ]
+  },
+  "106": {
+   "proved": true,
+   "proved_by_both_checkers": true,
+   "accepted_by_a_checker": true,
+   "engine_closed": true,
+   "subpieces": [
+    "x3_092_107"
+   ]
+  },
+  "107": {
+   "proved": true,
+   "proved_by_both_checkers": true,
+   "accepted_by_a_checker": true,
+   "engine_closed": true,
+   "subpieces": [
+    "x3_092_107"
+   ]
+  }
+ },
+ "f1_direct_trees": {
+  "direct_0_1": {
+   "verdict": "PROVED",
+   "sel": "0,1",
+   "nodes": 117
+  },
+  "direct_1_1": {
+   "verdict": "PROVED",
+   "sel": "1,1",
+   "nodes": 11
+  },
+  "direct_2_1": {
+   "verdict": "PROVED",
+   "sel": "2,1",
+   "nodes": 23
+  },
+  "direct_2_2": {
+   "verdict": "PROVED",
+   "sel": "2,2",
+   "nodes": 113
+  },
+  "direct_3_1": {
+   "verdict": "PROVED",
+   "sel": "3,1",
+   "nodes": 7
+  },
+  "direct_3_2": {
+   "verdict": "PROVED",
+   "sel": "3,2",
+   "nodes": 35
+  }
+ },
+ "f1_records_read": "verdicts of f1 (checker_f1 and leafcheck) read from <cluster work folder>/f1/nodes/certhard on the cluster at 11:21 on 26 November (grid_f1_certhard/verdicts.json)",
+ "e1_direct_trees": {
+  "0,1": "ACCEPT",
+  "1,1": "ACCEPT",
+  "2,1": "ACCEPT",
+  "2,2": "ACCEPT",
+  "3,1": "ACCEPT",
+  "3,2": "ACCEPT"
+ },
+ "e1_records_read": "verdicts of e1check2 read from e1_checker/grid_out/e1_f1/out_f1 on this PC at 12:35 on 26 November (newest file 12:12)",
+ "checker_of_record": "e1check2 (checker_f1 accepts a false certificate; see RESULTS.md Part 3)",
+ "h1_check": {
+  "signature_check": {
+   "0,2": {
+    "final_pieces": 53,
+    "signatures": 1166400,
+    "not_admitted": 0,
+    "example": null
+   },
+   "1,2": {
+    "final_pieces": 34,
+    "signatures": 1166400,
+    "not_admitted": 0,
+    "example": null
+   }
+  },
+  "bins_proved_checker_f1": [
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107
+  ],
+  "bins_proved_both_checkers": [
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107
+  ],
+  "bins_accepted_by_a_checker": [
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107
+  ],
+  "bins_engine_closed": [
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107
+  ],
+  "bins_open": [],
+  "f1_pieces": {
+   "0,2": {
+    "final_pieces_of_f1": 37,
+    "with_PROVED_record": 37,
+    "without": [],
+    "accepted_by_e1check2_in_e1_records": 37
+   },
+   "1,2": {
+    "final_pieces_of_f1": 34,
+    "with_PROVED_record": 34,
+    "without": [],
+    "accepted_by_e1check2_in_e1_records": 34
+   }
+  }
+ }
+}

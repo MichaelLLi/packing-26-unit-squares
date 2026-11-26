@@ -1,0 +1,114 @@
+<!-- Copied by scripts/refresh_from_workspace.py from the coordinator's guide; workspace paths are replaced by repository paths. Counts and times are those of the guide at the time of the refresh. -->
+# Guide for an independent review of the result on 26 unit squares
+
+Written by the coordinating agent on 26 November 2026, 15:20. Status lines carry their time; the counts are still moving.
+
+## Purpose
+
+This guide is for a reviewer who did not take part in the project and who should assume that any part of it may be wrong. It states what is claimed, what each claim rests on, where I would attack first, and what each kind of check costs. Every program and proof in the project was written by Claude models working as agents. No human and no other model family has reviewed any of it, so a review by a different model family is the first independent look.
+
+## What is claimed
+
+Let s(26) be the smallest side of a square that contains 26 unit squares with pairwise disjoint interiors, and let U = (7 + 3√2)/2 = 5.62132..., the side of Friedman's packing of 1997.
+
+| claim | status at 15:20 on 26 November |
+|---|---|
+| s(26) > 1113/200 = 5.565 | complete: 13,755 of 13,755 cases accepted by two exact checkers |
+| s(26) > 279/50 = 5.58 | complete: 13,755 of 13,755 accepted by the independent checker |
+| s(26) > 28/5 = 5.60 | complete: 13,755 of 13,755 accepted by the independent checker |
+| s(26) = U | not complete: 13,754 of 13,755 cases closed on the board of side 28107/5000; case (7,15,16,19) has one of eight statements unproved; the independent re-check of that board and the Lean facts are unfinished |
+
+The published bracket before this work was 1111/200 ≤ s(26) ≤ U.
+
+## The argument in seven steps
+
+Each step names the document that states it and the Lean theorem that proves it. Lean names are in the namespace `Sq26` of the Lean project in `lean/`.
+
+1. **The problem.** `Packs n L` says that n closed unit squares, each with a centre and an angle, lie in the board [0, L]² and have pairwise disjoint open interiors. File `lean/Sq26Lean/Defs.lean` (66 lines). The final statements are `packs_26_iff : ∀ L, Packs 26 L ↔ U ≤ L` and `s26 : sInf {L | Packs 26 L} = U` in `lean/Final/S26.lean`.
+2. **The known packing.** `packs_26_U : Packs 26 U`, an explicit packing.
+3. **The mark property.** Thirty marks on the board of side L0 = 28107/5000 are such that every unit square in the board has a mark at distance at most ρ = 99999/200000 from its centre, where distance is the larger of the two coordinates in the square's own frame. Document: `docs/SPEC.md`, Sections 1 and 7. Lean: `cp_master_L0`, proved by 40 kernel computations.
+4. **Cases.** In a packing each square owns the mark nearest to its centre. Because ρ < 1/2, that mark is an interior point of the square, so no two squares own the same mark and four marks are unowned. A case is the set of the four unowned marks up to the half turn of the board, which is the only board symmetry that preserves the marks. There are 13,755 cases. A packing in a smaller concentric board has the same case after translation. Document: `docs/SPEC.md`, Sections 1 and 8. Lean: `lean/Sq26Lean/Framework/`.
+5. **Exclusion.** For 13,704 cases a certificate proves that no packing of the case exists on the board of side L0, hence on no smaller concentric board. A certificate is a proof tree whose steps are specified in `docs/SPEC.md`, Sections 2 to 4 and 9. Lean: `checkCert_sound` proves that acceptance by the Lean checker implies the case is excluded.
+6. **The side argument.** For the other 51 cases, every packing of the case in a board of side L ≤ L0 has L ≥ U. This rests on a lemma about 15 named squares (`docs/LEMMA.md`; Lean `core_lemma`) and on trees whose leaves either exclude a region or verify the hypotheses of the lemma on a region (`docs/LEAF_SPEC.md`; Lean `treeCheck_sound`, `classTreesOK_sound`, `SideGE.of_pieces`).
+7. **Assembly.** Steps 2 to 6 give `Packs 26 L ↔ U ≤ L`. Lean: `packs_26_iff_of_facts`.
+
+## Two lines of support
+
+The claims rest on two lines of support that share the certificates but not the checking programs.
+
+The first line is exact checking outside Lean. An engine in floating point finds each certificate; nothing rests on the engine. The independent checker `e1check` (and `e1check2` for trees) was written from `docs/SPEC.md` and `docs/LEAF_SPEC.md` without reading the first checker's source; its author's account of what was read is in `independent_check/RESULTS.md`. The leaves of the side argument were verified by two programs, `endgame/leafcheck.py` and the lemma reviewer's `endgame/review/d2_chk.py`.
+
+The second line is Lean. All mathematical steps are proved on the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. What remains is one fact per case of the form "the Lean checker accepts this certificate text", proved by `native_decide`, which adds the Lean compiler to the trusted base. At 14:50, 2,435 of 13,704 exclusion facts were compiled and none had failed; no tree fact was compiled.
+
+## Where I would attack first
+
+The list is ordered by how much damage an error would do relative to how little the point has been examined.
+
+1. **The definitions.** If `lean/Sq26Lean/Defs.lean` does not state the intended problem, everything after it is beside the point. Check closedness of the squares, the meaning of disjoint interiors (`openSquare_eq_interior` is proved in `lean/Sq26Lean/Framework/Basic.lean`), the free angle, and that `sInf` is attained.
+2. **The hypotheses of the final theorem.** `lean/Final/S26.lean` carries three hypotheses that shrink as facts compile. Check that the lists `exRemaining`, `treeRemaining` and `openClasses` together with the compiled facts cover all 13,755 cases, and that no hypothesis is stronger than a checker run.
+3. **The pieces of the side argument.** A statement of a case is often proved in pieces, each restricted to a range of angle intervals by header lines, sometimes on two different angle grids. The check that the pieces cover the statement is the newest code in the project and the least reviewed. Statement 0,2 of case (5,13,14,22) is the hardest instance: one piece on a uniform grid and four on a banded grid.
+4. **Rule 4 of the exclusion certificates.** The overlap rule removes a piece of one square's polygon when the square would overlap another square in every remaining pose. Its soundness needs the invariant in the union form of `docs/SPEC.md`, Section 9; the earlier wording was wrong at interval endpoints and was repaired after the independent audit.
+5. **The patterns.** In the side argument a pattern maps the 15 roles of the lemma to marks, after a board symmetry. Check that the eight statements of a pattern give the hypotheses of the lemma (`EightStatements.patternClosed`) and that several patterns for one case cover the case.
+6. **The lemma.** `docs/LEMMA.md` is a hand proof; `core_lemma` is its Lean proof. The lemma is false for 15 squares alone at distance 0.098 from the known family, so its hypotheses matter; check that the Lean hypotheses `CoreInBoard`, `CoreDisjoint` and `CoreHyp` are what the leaves verify.
+7. **The cover of the cases.** Recount the 27,405 sets and 13,755 orbits from the mark coordinates, and check for every record that the set of marks the certificate used is disjoint from the unowned set.
+8. **`native_decide` and the unverified parser.** The parser of certificate text is not verified; the argument is that the fact only asserts that some certificate passes. Check that this is so in `classOKStr`.
+
+## Known defects and corrections
+
+- The first checker, `checker_fast`, accepts a false certificate after a split step because of a cache. The file `tests/certificates/splitset/memo_split.cert` in the test set is such a certificate: `checker_fast` accepts it, and `exclusion/checker.py`, `e1check` and the Lean checker reject it at step 58. `checker_fast` is sound on certificates without a split. It is not a checker of record for certificates with a split. All 882 certificates with a split on the three lower boards were accepted by `e1check`.
+- The invariant of `docs/SPEC.md`, Section 4, was wrong at interval endpoints; Section 9 replaces it.
+- An early list of special cases used a different order of the marks. All files now number the marks by increasing (y, x); `docs/SPEC.md`, Section 8, gives the map to the older order.
+- The certificates are not stored, because one board takes about 50 GB. Each is regenerated by the engine and compared by SHA-256 with the recorded hash before it is checked. Soundness does not depend on this: any accepted certificate proves its case. Reproducibility does.
+
+## What a reviewer can check, and at what cost
+
+| check | needs | cost |
+|---|---|---|
+| read the definitions and the final statements, print the axioms | `lean/Sq26Lean/Defs.lean`, `lean/Final/S26.lean` | minutes |
+| audit the rules for soundness; try to write a false certificate that the rules accept | `docs/SPEC.md` | hours of reading |
+| audit the lemma and the leaf format | `docs/LEMMA.md`, `docs/LEAF_SPEC.md` | hours of reading |
+| write a checker from the specification alone and run it on the test set with expected verdicts | `docs/SPEC.md`, test set | a checker of a few hundred lines; seconds per file |
+| recount cases and cover from the records | mark file, record tables | seconds |
+| replay a random sample of cases end to end | engine, a checker, records | a sweep case takes about 2 minutes of one core at the median; a fine-grid case up to an hour |
+| replay a whole board | the same | about 600 to 1,500 CPU-hours for the board of side L0 |
+| build the Lean project from scratch | Lean 4.36.0, Mathlib v4.36.0 | 49 minutes measured on 2 threads, without the facts |
+| search for a packing below U, in the open case or anywhere | nothing of ours | open-ended |
+
+A sample replay supports the records but does not establish a board. Only a complete replay or the complete set of Lean facts does.
+
+## What is not done
+
+- Case (7,15,16,19) is open. Until it closes, a packing below U inside it is not excluded.
+- The independent re-check of the board of side L0 is unfinished.
+- The Lean facts are incomplete, and the tree facts have not started compiling.
+- The build from scratch was measured on the sources of 13:07 and has not been repeated with the files added since.
+- The searches for a better packing are heuristic. They found nothing below U, and they do not prove that none exists.
+- No human has read any proof.
+
+## File map
+
+| item | repository location |
+|---|---|
+| specification of exclusion certificates | `docs/SPEC.md` |
+| lemma on 15 squares | `docs/LEMMA.md` |
+| tree and leaf format | `docs/LEAF_SPEC.md` |
+| first checker, reference checker, engine | `exclusion/` |
+| independent checker and its audit notes | `independent_check/` |
+| independent re-check and counts | `recheck/` |
+| reviews of the lemma and of the leaves | `lemma/review/`, `endgame/review/` |
+| last cases | `open_case/` |
+| Lean project | `lean/` (`lean/LEAN_README.md`) |
+| test certificates with expected verdicts | `tests/certificates/splitset/` |
+| report of the day | `docs/REPORT_2026-11-26.md` |
+| mark coordinates of the four boards | `data/boards.json` |
+| cases of each board with hashes and verdicts | `data/cases_<board>.csv` |
+| packed per-case records of every checker | `records/` |
+| test certificates, mutants, hashes and expected verdicts | `tests/certificates/TABLE.md` |
+
+## Working on this PC
+
+The reviewer reads this repository on the PC where the project runs. Three folders outside the repository are needed only for heavy checks: the built Lean project `D:\square_packing\lean_final` (Mathlib built in its `.lake` folder), the compiled exclusion facts `D:\square_packing\l0_facts`, and the tree facts `D:\square_packing\l5_facts`. The folders under `D:\square_packing` other than this repository belong to running jobs and must be read only: a reviewer should not write, move or delete anything in them, and should work in a folder of its own. Heavy computation on this PC slows the production of the Lean facts, which is expected to run until about 03:00 on 27 November 2026.
+
+## Plain data for recounting
+
+The mark coordinates, the side and the distance bound of each of the four boards are in `data/boards.json`. The cases of each board, one row per set of four unowned marks with the hash of its certificate and the verdicts of the checkers, are in `data/cases_<board>.csv`; `data/cases_28107_5000_status.csv` gives the state of every case of the board of side 28107/5000 at the time of the refresh. These files allow the count of 27,405 sets and 13,755 cases, and the cover, to be recomputed without any program of the project; `data/recount.py` is a short program that does so with the Python standard library only. The test certificates with their hashes and expected verdicts are listed in `tests/certificates/TABLE.md`.

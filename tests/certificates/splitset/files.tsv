@@ -1,0 +1,10 @@
+ctl_other_tile_accept.cert	ACCEPT	0	6,8,16,22	control, valid: split kind 2 of tile 5 at bin 20 and the whole proof of class_6_8_16_22 for each child; in the second copy every first run of tile 5 starts with an extra cut whose removed piece is empty, so that its text differs and only runs of other tiles are repeated verbatim
+ctl_other_tile_reject.cert	REJECT	113	6,8,16,22	control: split kind 2 of tile 0; valid cuts on tile 25 (x <= 3/4 removed) are repeated in the second child, where the polygons of tile 25 are again wall boxes; the last leaf fails because tile 0 is not empty
+ctl_valid_split_kind0.cert	ACCEPT	0	6,8,16,22	control, valid (copy of d14): split kind 0 of tile 0 at x = 2000/1024 and the whole proof of class_6_8_16_22 for each child
+ctl_valid_split_kind2.cert	ACCEPT	0	6,8,16,22	control, valid (copy of d15): split kind 2 of tile 5 at bin 20 and the whole proof of class_6_8_16_22 for each child
+k0_false.cert	REJECT	58	6,8,16,22	split kind 0 of tile 25 at x = 3/4; the 55 cuts are valid on the first side (verified there) and are repeated with the same text on the second side
+k0_vacuous_false.cert	REJECT	58	6,8,16,22	split kind 0 of tile 0 at x = -1: the first side is empty, so the 55 cuts are vacuous there; they are repeated on the second side
+k1_false.cert	REJECT	58	6,8,16,22	split kind 1 of tile 25 at y = 3/4; the 55 cuts are valid on the first side (verified there) and are repeated with the same text on the second side
+k1_vacuous_false.cert	REJECT	58	6,8,16,22	split kind 1 of tile 0 at y = -1: the first side is empty, so the 55 cuts are vacuous there; they are repeated on the second side
+memo_split.cert	REJECT	58	0,1,13,19	split kind 2 of tile 0 at bin 0 (header of class_0_1_13_19): the first child keeps no bin, so the 55 cuts are vacuous there; they are repeated in the second child
+nested_false.cert	REJECT	115	6,8,16,22	outer split of tile 25 at x = 3/2, inner split of its first child at x = 3/4; both inner children are closed by valid cuts; the run of the innermost first child is repeated in the outer second child

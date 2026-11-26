@@ -1,0 +1,9 @@
+file	expected_with_leaf	e1check2_leaf	e1check2_no_leaf	e1check	last_line_with_leaf
+r1_memo_rbins_other_tile.cert	REJECT	REJECT	REJECT	REJECT	REJECT U=0,1,13,19 line 152: reason 0 does not hold on the removed piece (tile 0, bin 0)
+r2_k0_rhalf_other_tile.cert	REJECT	REJECT	REJECT	REJECT	REJECT U=6,8,16,22 line 152: reason 0 does not hold on the removed piece (tile 25, bin 0)
+r3_k1_rbins_split_tile.cert	REJECT	REJECT	REJECT	REJECT	REJECT U=6,8,16,22 line 152: reason 0 does not hold on the removed piece (tile 25, bin 0)
+r4_k0_first_leaf_H.cert	REJECT	REJECT	REJECT	REJECT	REJECT U=6,8,16,22 line 151: reason 0 does not hold on the removed piece (tile 25, bin 0)
+r5_k0_second_leaf_H.cert	REJECT	REJECT	REJECT	REJECT	REJECT U=6,8,16,22 line 151: reason 0 does not hold on the removed piece (tile 25, bin 0)
+r6_memo_rbins_split_at_20.cert	REJECT	REJECT	REJECT	REJECT	REJECT U=0,1,13,19 line 172: reason 0 does not hold on the removed piece (tile 0, bin 20)
+r7_valid_kind2_restricted.cert	ACCEPT	ACCEPT	REJECT	REJECT	ACCEPT U=6,8,16,22 used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29, cuts=151444 r0=11117 r1=23218 r2=75721 r4=36989 noop=4399 splits=1 leaves=2 hleaves=0 rhalf=1 rbins=1 filt=45283176 exact=0 K=55
+r8_valid_kind0_two_H.cert	ACCEPT	ACCEPT	REJECT	REJECT	ACCEPT U=6,8,16,22 used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29, cuts=151444 r0=11279 r1=23651 r2=78191 r4=37359 noop=964 splits=1 leaves=0 hleaves=2 rhalf=0 rbins=0 filt=46382520 exact=0 K=55

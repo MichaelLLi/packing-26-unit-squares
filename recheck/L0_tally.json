@@ -1,0 +1,36 @@
+{
+ "classes": 13755,
+ "symmetries": 2,
+ "groups": {
+  "excluded": 13659,
+  "neither": 43,
+  "trees": 52,
+  "pieces": 1
+ },
+ "excluded_by_source_of_first_record": {
+  "c1": 12788,
+  "c4": 488,
+  "c5": 383
+ },
+ "excluded_with_splits": 361,
+ "records": {
+  "c1 ACCEPT": 12788,
+  "c4 ACCEPT": 488,
+  "c5 ACCEPT": 662
+ },
+ "records_not_as_expected": [],
+ "n_records_not_as_expected": 0,
+ "producers_hold": {
+  "c1": 12788,
+  "c4": 488,
+  "c5": 757
+ },
+ "producers_hold_union": 13704,
+ "held_by_a_producer_and_not_yet_accepted_by_e1check_in_my_records": 45,
+ "held_not_yet_rechecked_by_producer": {
+  "c1": 0,
+  "c4": 0,
+  "c5": 45
+ },
+ "neither_and_not_held_by_any_exclusion_producer": 0
+}

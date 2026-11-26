@@ -97,7 +97,7 @@ The half turn of the board L corresponds under the translation to the half turn 
 
 **Mark order.** In all my files the marks are indexed in increasing order of (y, x). The file `R30master_L5.637.json` lists the odd rows in decreasing x, so indices 5 to 9, 15 to 19 and 25 to 29 are reversed within each row relative to that file. The map from my index to the file index is [0,1,2,3,4,9,8,7,6,5,10,11,12,13,14,19,18,17,16,15,20,21,22,23,24,29,28,27,26,25]. A certificate file states its own marks explicitly, so a checker does not need this map; it matters only when unassigned sets are compared across agents.
 
-**Hashes.** The SHA-256 recorded for a class is that of the certificate file as written on the Grid (Unix line endings). A certificate regenerated on Windows has CR LF line endings; after replacing CR LF by LF its hash equals the recorded one (checked for classes 247 and 5959 of the board 1113/200).
+**Hashes.** The SHA-256 recorded for a class is that of the certificate file as written on the cluster (Unix line endings). A certificate regenerated on Windows has CR LF line endings; after replacing CR LF by LF its hash equals the recorded one (checked for classes 247 and 5959 of the board 1113/200).
 
 ## 9. Addendum (26 Nov, 08:50): repairs from the audit of agent e1
 

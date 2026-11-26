@@ -1,0 +1,1758 @@
+{
+ "note": "Pieces of the two split statement trees of class (10,12,13,19), problem file specs/c10_12_13_19_family_ext_n6.json (K = 270). A piece imposes the inside form of the constraints in \"inside\", the outside form of those in \"violated\" and, if \"bins\" = [tile, first, last], keeps only those angle bins of the tile. Level 1: 12 pieces per tree (two choices for the angle window of the corner square times a chain over the angle window and the four edges of the inner square). Level 2 replaces the two level-1 pieces that violate the angle window of the inner square (pieces *_b1) by 12 ranges of bins each. Level 3 replaces the level-2 pieces q02_a0_r03 (bins 70-91) and q02_a0_r04 (bins 92-113) by 4 ranges of bins each. Level 4 (queued at hand-back) replaces the four level-3 pieces w02_a0_r04_* (bins 92-113) by 22 single bins.",
+ "class_unassigned": [
+  10,
+  12,
+  13,
+  19
+ ],
+ "K": 270,
+ "constraints": {
+  "0": {
+   "desc": "angle of role 0 (A, mark 0) within delta of 0 mod pi/2",
+   "tile": 0,
+   "inside": {
+    "BINS": [
+     [
+      0,
+      0,
+      5
+     ],
+     [
+      0,
+      264,
+      269
+     ]
+    ]
+   },
+   "outside": {
+    "BINS": [
+     [
+      0,
+      6,
+      263
+     ]
+    ]
+   }
+  },
+  "5": {
+   "desc": "angle of role 1 (B, mark 5) within delta of 0 mod pi/2",
+   "tile": 5,
+   "inside": {
+    "BINS": [
+     [
+      5,
+      0,
+      5
+     ],
+     [
+      5,
+      264,
+      269
+     ]
+    ]
+   },
+   "outside": {
+    "BINS": [
+     [
+      5,
+      6,
+      263
+     ]
+    ]
+   }
+  },
+  "6": {
+   "desc": "centre of role 1 (B, mark 5): 0 x + -1 y <= -1501/1024",
+   "tile": 5,
+   "inside": {
+    "HALF": [
+     [
+      5,
+      0,
+      -1,
+      -1.4658203125
+     ]
+    ]
+   },
+   "outside": {
+    "HALF": [
+     [
+      5,
+      0,
+      1,
+      1.4658203125
+     ]
+    ]
+   }
+  },
+  "7": {
+   "desc": "centre of role 1 (B, mark 5): 1 x + 0 y <= 547/1024",
+   "tile": 5,
+   "inside": {
+    "HALF": [
+     [
+      5,
+      1,
+      0,
+      0.5341796875
+     ]
+    ]
+   },
+   "outside": {
+    "HALF": [
+     [
+      5,
+      -1,
+      0,
+      -0.5341796875
+     ]
+    ]
+   }
+  },
+  "8": {
+   "desc": "centre of role 1 (B, mark 5): 0 x + 1 y <= 1571/1024",
+   "tile": 5,
+   "inside": {
+    "HALF": [
+     [
+      5,
+      0,
+      1,
+      1.5341796875
+     ]
+    ]
+   },
+   "outside": {
+    "HALF": [
+     [
+      5,
+      0,
+      -1,
+      -1.5341796875
+     ]
+    ]
+   }
+  },
+  "9": {
+   "desc": "centre of role 1 (B, mark 5): -1 x + 0 y <= -477/1024",
+   "tile": 5,
+   "inside": {
+    "HALF": [
+     [
+      5,
+      -1,
+      0,
+      -0.4658203125
+     ]
+    ]
+   },
+   "outside": {
+    "HALF": [
+     [
+      5,
+      1,
+      0,
+      0.4658203125
+     ]
+    ]
+   }
+  },
+  "10": {
+   "desc": "angle of role 3 (A, mark 3) within delta of 0 mod pi/2",
+   "tile": 3,
+   "inside": {
+    "BINS": [
+     [
+      3,
+      0,
+      5
+     ],
+     [
+      3,
+      264,
+      269
+     ]
+    ]
+   },
+   "outside": {
+    "BINS": [
+     [
+      3,
+      6,
+      263
+     ]
+    ]
+   }
+  },
+  "15": {
+   "desc": "angle of role 4 (B, mark 8) within delta of 0 mod pi/2",
+   "tile": 8,
+   "inside": {
+    "BINS": [
+     [
+      8,
+      0,
+      5
+     ],
+     [
+      8,
+      264,
+      269
+     ]
+    ]
+   },
+   "outside": {
+    "BINS": [
+     [
+      8,
+      6,
+      263
+     ]
+    ]
+   }
+  },
+  "16": {
+   "desc": "centre of role 4 (B, mark 8): 0 x + -1 y <= -1501/1024",
+   "tile": 8,
+   "inside": {
+    "HALF": [
+     [
+      8,
+      0,
+      -1,
+      -1.4658203125
+     ]
+    ]
+   },
+   "outside": {
+    "HALF": [
+     [
+      8,
+      0,
+      1,
+      1.4658203125
+     ]
+    ]
+   }
+  },
+  "17": {
+   "desc": "centre of role 4 (B, mark 8): 1 x + 0 y <= 4256/1024",
+   "tile": 8,
+   "inside": {
+    "HALF": [
+     [
+      8,
+      1,
+      0,
+      4.15625
+     ]
+    ]
+   },
+   "outside": {
+    "HALF": [
+     [
+      8,
+      -1,
+      0,
+      -4.15625
+     ]
+    ]
+   }
+  },
+  "18": {
+   "desc": "centre of role 4 (B, mark 8): 0 x + 1 y <= 1571/1024",
+   "tile": 8,
+   "inside": {
+    "HALF": [
+     [
+      8,
+      0,
+      1,
+      1.5341796875
+     ]
+    ]
+   },
+   "outside": {
+    "HALF": [
+     [
+      8,
+      0,
+      -1,
+      -1.5341796875
+     ]
+    ]
+   }
+  },
+  "19": {
+   "desc": "centre of role 4 (B, mark 8): -1 x + 0 y <= -4185/1024",
+   "tile": 8,
+   "inside": {
+    "HALF": [
+     [
+      8,
+      -1,
+      0,
+      -4.0869140625
+     ]
+    ]
+   },
+   "outside": {
+    "HALF": [
+     [
+      8,
+      1,
+      0,
+      4.0869140625
+     ]
+    ]
+   }
+  }
+ },
+ "pieces": [
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a0_b0",
+   "inside": [
+    0,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "violated": [],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a0_b1",
+   "inside": [
+    0
+   ],
+   "violated": [
+    5
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a0_b2",
+   "inside": [
+    0,
+    5
+   ],
+   "violated": [
+    6
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a0_b3",
+   "inside": [
+    0,
+    5,
+    6
+   ],
+   "violated": [
+    7
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a0_b4",
+   "inside": [
+    0,
+    5,
+    6,
+    7
+   ],
+   "violated": [
+    8
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a0_b5",
+   "inside": [
+    0,
+    5,
+    6,
+    7,
+    8
+   ],
+   "violated": [
+    9
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a1_b0",
+   "inside": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "violated": [
+    0
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a1_b1",
+   "inside": [],
+   "violated": [
+    0,
+    5
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a1_b2",
+   "inside": [
+    5
+   ],
+   "violated": [
+    0,
+    6
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a1_b3",
+   "inside": [
+    5,
+    6
+   ],
+   "violated": [
+    0,
+    7
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a1_b4",
+   "inside": [
+    5,
+    6,
+    7
+   ],
+   "violated": [
+    0,
+    8
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "0,2",
+   "piece": "piece_a1_b5",
+   "inside": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "violated": [
+    0,
+    9
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a0_b0",
+   "inside": [
+    10,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "violated": [],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a0_b1",
+   "inside": [
+    10
+   ],
+   "violated": [
+    15
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a0_b2",
+   "inside": [
+    10,
+    15
+   ],
+   "violated": [
+    16
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a0_b3",
+   "inside": [
+    10,
+    15,
+    16
+   ],
+   "violated": [
+    17
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a0_b4",
+   "inside": [
+    10,
+    15,
+    16,
+    17
+   ],
+   "violated": [
+    18
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a0_b5",
+   "inside": [
+    10,
+    15,
+    16,
+    17,
+    18
+   ],
+   "violated": [
+    19
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a1_b0",
+   "inside": [
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "violated": [
+    10
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a1_b1",
+   "inside": [],
+   "violated": [
+    10,
+    15
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a1_b2",
+   "inside": [
+    15
+   ],
+   "violated": [
+    10,
+    16
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a1_b3",
+   "inside": [
+    15,
+    16
+   ],
+   "violated": [
+    10,
+    17
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a1_b4",
+   "inside": [
+    15,
+    16,
+    17
+   ],
+   "violated": [
+    10,
+    18
+   ],
+   "bins": null
+  },
+  {
+   "level": 1,
+   "tree": "1,2",
+   "piece": "piece12_a1_b5",
+   "inside": [
+    15,
+    16,
+    17,
+    18
+   ],
+   "violated": [
+    10,
+    19
+   ],
+   "bins": null
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r00",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    6,
+    27
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r01",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    28,
+    48
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r02",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    49,
+    69
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r03",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    70,
+    91
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r04",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    92,
+    113
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r05",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    114,
+    134
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r06",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    135,
+    155
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r07",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    156,
+    177
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r08",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    178,
+    199
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r09",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    200,
+    220
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r10",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    221,
+    241
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a0_r11",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    242,
+    263
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r00",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    6,
+    27
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r01",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    28,
+    48
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r02",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    49,
+    69
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r03",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    70,
+    91
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r04",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    92,
+    113
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r05",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    114,
+    134
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r06",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    135,
+    155
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r07",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    156,
+    177
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r08",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    178,
+    199
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r09",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    200,
+    220
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r10",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    221,
+    241
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "0,2",
+   "piece": "q02_a1_r11",
+   "inside": [],
+   "violated": [
+    0
+   ],
+   "bins": [
+    5,
+    242,
+    263
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r00",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    6,
+    27
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r01",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    28,
+    48
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r02",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    49,
+    69
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r03",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    70,
+    91
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r04",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    92,
+    113
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r05",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    114,
+    134
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r06",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    135,
+    155
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r07",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    156,
+    177
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r08",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    178,
+    199
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r09",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    200,
+    220
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r10",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    221,
+    241
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a0_r11",
+   "inside": [
+    10
+   ],
+   "violated": [],
+   "bins": [
+    8,
+    242,
+    263
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r00",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    6,
+    27
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r01",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    28,
+    48
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r02",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    49,
+    69
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r03",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    70,
+    91
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r04",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    92,
+    113
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r05",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    114,
+    134
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r06",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    135,
+    155
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r07",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    156,
+    177
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r08",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    178,
+    199
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r09",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    200,
+    220
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r10",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    221,
+    241
+   ]
+  },
+  {
+   "level": 2,
+   "tree": "1,2",
+   "piece": "q12_a1_r11",
+   "inside": [],
+   "violated": [
+    10
+   ],
+   "bins": [
+    8,
+    242,
+    263
+   ]
+  },
+  {
+   "level": 3,
+   "tree": "0,2",
+   "piece": "w02_a0_r03_0",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    70,
+    75
+   ]
+  },
+  {
+   "level": 3,
+   "tree": "0,2",
+   "piece": "w02_a0_r03_1",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    76,
+    80
+   ]
+  },
+  {
+   "level": 3,
+   "tree": "0,2",
+   "piece": "w02_a0_r03_2",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    81,
+    85
+   ]
+  },
+  {
+   "level": 3,
+   "tree": "0,2",
+   "piece": "w02_a0_r03_3",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    86,
+    91
+   ]
+  },
+  {
+   "level": 3,
+   "tree": "0,2",
+   "piece": "w02_a0_r04_0",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    92,
+    97
+   ]
+  },
+  {
+   "level": 3,
+   "tree": "0,2",
+   "piece": "w02_a0_r04_1",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    98,
+    102
+   ]
+  },
+  {
+   "level": 3,
+   "tree": "0,2",
+   "piece": "w02_a0_r04_2",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    103,
+    107
+   ]
+  },
+  {
+   "level": 3,
+   "tree": "0,2",
+   "piece": "w02_a0_r04_3",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    108,
+    113
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin092",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    92,
+    92
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin093",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    93,
+    93
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin094",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    94,
+    94
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin095",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    95,
+    95
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin096",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    96,
+    96
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin097",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    97,
+    97
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin098",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    98,
+    98
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin099",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    99,
+    99
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin100",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    100,
+    100
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin101",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    101,
+    101
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin102",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    102,
+    102
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin103",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    103,
+    103
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin104",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    104,
+    104
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin105",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    105,
+    105
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin106",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    106,
+    106
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin107",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    107,
+    107
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin108",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    108,
+    108
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin109",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    109,
+    109
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin110",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    110,
+    110
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin111",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    111,
+    111
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin112",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    112,
+    112
+   ]
+  },
+  {
+   "level": 4,
+   "tree": "0,2",
+   "piece": "x02_a0_bin113",
+   "inside": [
+    0
+   ],
+   "violated": [],
+   "bins": [
+    5,
+    113,
+    113
+   ]
+  }
+ ],
+ "replaced": [
+  "piece_a0_b1",
+  "piece_a1_b1",
+  "piece12_a0_b1",
+  "piece12_a1_b1",
+  "q02_a0_r03",
+  "q02_a0_r04",
+  "w02_a0_r04_0",
+  "w02_a0_r04_1",
+  "w02_a0_r04_2",
+  "w02_a0_r04_3"
+ ]
+}

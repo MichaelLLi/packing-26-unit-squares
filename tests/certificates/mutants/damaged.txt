@@ -1,0 +1,25 @@
+d01_core_C_minus1024	step 445 (reason 0): C lowered by 1024
+d02_avoid_C_minus1024	step 195 (reason 2): C lowered by 1024
+d03_pair_C_minus1024	step 60026 (reason 4): C lowered by 1024
+d04_pair_C_minus1	step 60026 (reason 4): C lowered by 1
+d05_near_C_minus1	step 732 (reason 1): C lowered by 1
+d06_reason_2_to_0	step 195: reason 2 changed to 0
+d07_reason_4_to_2	step 60026: reason 4 changed to 2
+d08_static_cut_deleted	step 10 (a static cut) deleted
+d09_pair_cut_deleted	step 64026 (a reason-4 cut) deleted
+d10_leaf_deleted	final leaf deleted
+d11_leaf_other_tile	leaf tile 19 changed to 20
+d12_trailing_line	one extra leaf line appended
+d13_pair_partner_changed	step 60026 (reason 4): partner tile changed
+d14_split_kind0	valid: split of tile 0 at x = 2000/1024, the whole proof for each child
+d15_split_kind2	valid: split of tile 5 at bin 20, the whole proof for each child
+d16_split_one_child	split with the proof of one child only
+d17_rho_half	header: RHO 1/2
+d18_rho_seed_rule	header: RHO = 1/2 - 2^-23 (violates rho + 2^-22 <= 1/2)
+d19_marks_equal	header: mark 1 made equal to mark 0
+d20_grid_swapped	header: two grid lines swapped
+d21_reason7_on_empty_piece	extra first cut with reason code 7 (step 1 with C raised by 102400; its removed piece is not empty)
+d22_reason3_on_empty_piece	extra first cut with reason code 3 (step 1 with C raised by 102400; its removed piece is not empty)
+d23_empty_piece_valid	valid: extra first cut (step 1 with C raised by 102400, reason 0), which removes a smaller piece first
+d24_zero_cut_C0	cut with A = B = 0 and C = 0 before the leaf
+d25_zero_cut_Cneg	cut with A = B = 0 and C = -1 on tile 0, bin 0 before the leaf (that polygon is not empty, so reason 0 would have to hold on all of it)

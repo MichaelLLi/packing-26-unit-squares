@@ -24,6 +24,9 @@ def make_grid(spec):
         return sqlib.angle_grid(spec[1])
     if spec[0] == 'adaptive':
         return sqlib.angle_grid_adaptive(spec[1], spec[2], spec[3])
+    if spec[0] in ('uniformq', 'bands', 'explicit'):
+        import c5lib                      # grid kinds of agent c5 (generator side; a copy of c5lib.py in gen/)
+        return c5lib.make_grid(spec)
     raise ValueError(spec)
 
 
@@ -76,7 +79,7 @@ def main():
             od = others_done()
             items = [c for c in todo[k:k + chunk] if c['idx'] not in od]; recs = []; bundles = []
             for c in items:
-                lev = cfg['levels'][c['level']]
+                lev = c['lev'] if 'lev' in c else cfg['levels'][c['level']]      # c5's records carry the level itself
                 gk = json.dumps(lev['grid'])
                 if gk not in grids:
                     grids[gk] = make_grid(lev['grid'])
@@ -84,9 +87,16 @@ def main():
                 U = list(c['U']); A = [i for i in range(len(marks)) if i not in U]
                 cf = os.path.join(work, 'proof_%d.txt' % c['idx'])
                 t0 = time.time()
+                kw = {}
+                if any(k in lev for k in ('engine', 'probe', 'maxdepth', 'probesweeps')):
+                    # levels of the later configurations name the engine binary and its probing options (as in c1's prove.py);
+                    # they need the later sqlib.py in gen/ and the named binary next to it
+                    kw = dict(engine=lev.get('engine'), probe=lev.get('probe', 0), maxdepth=lev.get('maxdepth', 80), probesweeps=lev.get('probesweeps', 40))
+                if 'maxsweeps' in lev:
+                    kw['maxsweeps'] = lev['maxsweeps']
                 r = sqlib.run_engine(L, rho, marks, A, A, K=len(grid) - 1, grid=grid, maxnodes=lev.get('maxnodes', 1), mindepth=lev.get('mindepth', 5e-4),
-                                     wtheta=lev.get('wtheta', 0.6), pairmode=lev.get('pairmode', 1), cert=cf, workdir=work, timeout=lev.get('timeout', 3600))
-                rec = dict(idx=c['idx'], U=U, level=c['level'], engine=r['result'], nodes=r.get('nodes'), steps=r.get('steps'), etime=round(time.time() - t0, 2))
+                                     wtheta=lev.get('wtheta', 0.6), pairmode=lev.get('pairmode', 1), cert=cf, workdir=work, timeout=lev.get('timeout', 3600), **kw)
+                rec = dict(idx=c['idx'], U=U, level=c.get('level'), name=c.get('name'), engine=r['result'], nodes=r.get('nodes'), steps=r.get('steps'), etime=round(time.time() - t0, 2))
                 if r['result'] == 'EXCLUDED':
                     b = os.path.join(work, 'class_%s.cert' % '_'.join(map(str, U)))
                     sqlib.write_bundle(b, L, rho, marks, A, A, grid, cf)

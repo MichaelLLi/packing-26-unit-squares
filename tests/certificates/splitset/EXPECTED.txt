@@ -1,0 +1,78 @@
+# Split test set.  Written by work\mk_expected.py on 26 Nov 2026.
+# Part 1: the verdict of a correct checker.  Fields: file, verdict, 1-based proof step of the
+# rejection (0 for ACCEPT), unassigned set of the header (the third argument of e1check).
+EXPECT ctl_other_tile_accept.cert ACCEPT 0 6,8,16,22
+EXPECT ctl_other_tile_reject.cert REJECT 113 6,8,16,22
+EXPECT ctl_valid_split_kind0.cert ACCEPT 0 6,8,16,22
+EXPECT ctl_valid_split_kind2.cert ACCEPT 0 6,8,16,22
+EXPECT k0_false.cert REJECT 58 6,8,16,22
+EXPECT k0_vacuous_false.cert REJECT 58 6,8,16,22
+EXPECT k1_false.cert REJECT 58 6,8,16,22
+EXPECT k1_vacuous_false.cert REJECT 58 6,8,16,22
+EXPECT memo_split.cert REJECT 58 0,1,13,19
+EXPECT nested_false.cert REJECT 115 6,8,16,22
+#
+# Part 2: what each file is.
+ABOUT ctl_other_tile_accept.cert: control, valid: split kind 2 of tile 5 at bin 20 and the whole proof of class_6_8_16_22 for each child; in the second copy every first run of tile 5 starts with an extra cut whose removed piece is empty, so that its text differs and only runs of other tiles are repeated verbatim
+ABOUT ctl_other_tile_reject.cert: control: split kind 2 of tile 0; valid cuts on tile 25 (x <= 3/4 removed) are repeated in the second child, where the polygons of tile 25 are again wall boxes; the last leaf fails because tile 0 is not empty
+ABOUT ctl_valid_split_kind0.cert: control, valid (copy of d14): split kind 0 of tile 0 at x = 2000/1024 and the whole proof of class_6_8_16_22 for each child
+ABOUT ctl_valid_split_kind2.cert: control, valid (copy of d15): split kind 2 of tile 5 at bin 20 and the whole proof of class_6_8_16_22 for each child
+ABOUT k0_false.cert: split kind 0 of tile 25 at x = 3/4; the 55 cuts are valid on the first side (verified there) and are repeated with the same text on the second side
+ABOUT k0_vacuous_false.cert: split kind 0 of tile 0 at x = -1: the first side is empty, so the 55 cuts are vacuous there; they are repeated on the second side
+ABOUT k1_false.cert: split kind 1 of tile 25 at y = 3/4; the 55 cuts are valid on the first side (verified there) and are repeated with the same text on the second side
+ABOUT k1_vacuous_false.cert: split kind 1 of tile 0 at y = -1: the first side is empty, so the 55 cuts are vacuous there; they are repeated on the second side
+ABOUT memo_split.cert: split kind 2 of tile 0 at bin 0 (header of class_0_1_13_19): the first child keeps no bin, so the 55 cuts are vacuous there; they are repeated in the second child
+ABOUT nested_false.cert: outer split of tile 25 at x = 3/2, inner split of its first child at x = 3/4; both inner children are closed by valid cuts; the run of the innermost first child is repeated in the outer second child
+#
+# Part 3: the last line printed by each program (cut at 230 characters) and its wall time.
+# sqcheck is <local path>
+OBSERVED ctl_other_tile_accept.cert | checker_fast.exe | 21.3 s | ACCEPT ctl_other_tile_accept.cert cuts=151499 memo=48230 pair=36989 ban=0 gsteps=0 leaves=2 splits=1 tiles=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29, used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,2
+OBSERVED ctl_other_tile_accept.cert | checker.py | 0.0 s | not run (the file takes more than two minutes)
+OBSERVED ctl_other_tile_accept.cert | e1check.exe | 7.2 s | ACCEPT ctl_other_tile_accept.cert U=6,8,16,22 used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29, cuts=151499 r0=11117 r1=23218 r2=75721 r4=36989 noop=4454 splits=1 leaves=2 filt=45283176 exact=0 K=55
+OBSERVED ctl_other_tile_accept.cert | sqcheck --ref | 198.2 s | ACCEPT ctl_other_tile_accept.cert steps=151502 cuts=151499 pair=37828 leaves=2 splits=1 tiles=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29 used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,
+OBSERVED ctl_other_tile_accept.cert | sqcheck | 54.3 s | ACCEPT ctl_other_tile_accept.cert steps=151502 cuts=151499 pair=37828 leaves=2 splits=1 tiles=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29 used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,
+OBSERVED ctl_other_tile_reject.cert | checker_fast.exe | 0.0 s | REJECT ctl_other_tile_reject.cert tile not empty at E (line 113)
+OBSERVED ctl_other_tile_reject.cert | checker.py | 0.4 s | REJECT ctl_other_tile_reject.cert: tile not empty at E time=0.0
+OBSERVED ctl_other_tile_reject.cert | e1check.exe | 0.4 s | REJECT ctl_other_tile_reject.cert U=6,8,16,22 line 206: leaf E but tile 0 has a non-empty polygon in bin 0
+OBSERVED ctl_other_tile_reject.cert | sqcheck --ref | 0.7 s | REJECT ctl_other_tile_reject.cert step 113: tile not empty at E [steps=113] parse_ms=2 ref_ms=545
+OBSERVED ctl_other_tile_reject.cert | sqcheck | 0.4 s | REJECT ctl_other_tile_reject.cert step 113: tile not empty at E [steps=113] parse_ms=1 fast_ms=403
+OBSERVED ctl_valid_split_kind0.cert | checker_fast.exe | 23.1 s | ACCEPT ctl_valid_split_kind0.cert cuts=151444 memo=51684 pair=37828 ban=0 gsteps=0 leaves=2 splits=1 tiles=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29, used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,2
+OBSERVED ctl_valid_split_kind0.cert | checker.py | 0.0 s | not run (the file takes more than two minutes)
+OBSERVED ctl_valid_split_kind0.cert | e1check.exe | 7.7 s | ACCEPT ctl_valid_split_kind0.cert U=6,8,16,22 used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29, cuts=151444 r0=11279 r1=23651 r2=78191 r4=37359 noop=964 splits=1 leaves=2 filt=46382520 exact=0 K=55
+OBSERVED ctl_valid_split_kind0.cert | sqcheck --ref | 238.2 s | ACCEPT ctl_valid_split_kind0.cert steps=151447 cuts=151444 pair=37828 leaves=2 splits=1 tiles=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29 used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,
+OBSERVED ctl_valid_split_kind0.cert | sqcheck | 70.8 s | ACCEPT ctl_valid_split_kind0.cert steps=151447 cuts=151444 pair=37828 leaves=2 splits=1 tiles=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29 used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,
+OBSERVED ctl_valid_split_kind2.cert | checker_fast.exe | 21.7 s | ACCEPT ctl_valid_split_kind2.cert cuts=151444 memo=51684 pair=36734 ban=0 gsteps=0 leaves=2 splits=1 tiles=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29, used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,2
+OBSERVED ctl_valid_split_kind2.cert | checker.py | 0.0 s | not run (the file takes more than two minutes)
+OBSERVED ctl_valid_split_kind2.cert | e1check.exe | 7.7 s | ACCEPT ctl_valid_split_kind2.cert U=6,8,16,22 used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29, cuts=151444 r0=11117 r1=23218 r2=75721 r4=36989 noop=4399 splits=1 leaves=2 filt=45283176 exact=0 K=55
+OBSERVED ctl_valid_split_kind2.cert | sqcheck --ref | 246.5 s | ACCEPT ctl_valid_split_kind2.cert steps=151447 cuts=151444 pair=37828 leaves=2 splits=1 tiles=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29 used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,
+OBSERVED ctl_valid_split_kind2.cert | sqcheck | 66.8 s | ACCEPT ctl_valid_split_kind2.cert steps=151447 cuts=151444 pair=37828 leaves=2 splits=1 tiles=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29 used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,
+OBSERVED k0_false.cert | checker_fast.exe | 0.0 s | ACCEPT k0_false.cert cuts=110 memo=55 pair=0 ban=0 gsteps=0 leaves=2 splits=1 tiles=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29, used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29,
+OBSERVED k0_false.cert | checker.py | 0.4 s | REJECT k0_false.cert: core cut time=0.0
+OBSERVED k0_false.cert | e1check.exe | 0.4 s | REJECT k0_false.cert U=6,8,16,22 line 151: reason 0 does not hold on the removed piece (tile 25, bin 0)
+OBSERVED k0_false.cert | sqcheck --ref | 0.7 s | REJECT k0_false.cert step 58: core cut [steps=113] parse_ms=1 ref_ms=627
+OBSERVED k0_false.cert | sqcheck | 0.6 s | REJECT k0_false.cert step 58: core cut [steps=113] parse_ms=0 fast_ms=521
+OBSERVED k0_vacuous_false.cert | checker_fast.exe | 0.0 s | ACCEPT k0_vacuous_false.cert cuts=110 memo=55 pair=0 ban=0 gsteps=0 leaves=2 splits=1 tiles=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29, used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,2
+OBSERVED k0_vacuous_false.cert | checker.py | 0.3 s | REJECT k0_vacuous_false.cert: core cut time=0.0
+OBSERVED k0_vacuous_false.cert | e1check.exe | 0.3 s | REJECT k0_vacuous_false.cert U=6,8,16,22 line 151: reason 0 does not hold on the removed piece (tile 0, bin 0)
+OBSERVED k0_vacuous_false.cert | sqcheck --ref | 0.5 s | REJECT k0_vacuous_false.cert step 58: core cut [steps=113] parse_ms=0 ref_ms=520
+OBSERVED k0_vacuous_false.cert | sqcheck | 0.5 s | REJECT k0_vacuous_false.cert step 58: core cut [steps=113] parse_ms=1 fast_ms=478
+OBSERVED k1_false.cert | checker_fast.exe | 0.0 s | ACCEPT k1_false.cert cuts=110 memo=55 pair=0 ban=0 gsteps=0 leaves=2 splits=1 tiles=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29, used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29,
+OBSERVED k1_false.cert | checker.py | 0.5 s | REJECT k1_false.cert: core cut time=0.0
+OBSERVED k1_false.cert | e1check.exe | 0.4 s | REJECT k1_false.cert U=6,8,16,22 line 151: reason 0 does not hold on the removed piece (tile 25, bin 0)
+OBSERVED k1_false.cert | sqcheck --ref | 0.6 s | REJECT k1_false.cert step 58: core cut [steps=113] parse_ms=0 ref_ms=618
+OBSERVED k1_false.cert | sqcheck | 0.6 s | REJECT k1_false.cert step 58: core cut [steps=113] parse_ms=1 fast_ms=606
+OBSERVED k1_vacuous_false.cert | checker_fast.exe | 0.0 s | ACCEPT k1_vacuous_false.cert cuts=110 memo=55 pair=0 ban=0 gsteps=0 leaves=2 splits=1 tiles=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29, used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,2
+OBSERVED k1_vacuous_false.cert | checker.py | 0.4 s | REJECT k1_vacuous_false.cert: core cut time=0.0
+OBSERVED k1_vacuous_false.cert | e1check.exe | 0.4 s | REJECT k1_vacuous_false.cert U=6,8,16,22 line 151: reason 0 does not hold on the removed piece (tile 0, bin 0)
+OBSERVED k1_vacuous_false.cert | sqcheck --ref | 0.5 s | REJECT k1_vacuous_false.cert step 58: core cut [steps=113] parse_ms=0 ref_ms=519
+OBSERVED k1_vacuous_false.cert | sqcheck | 0.5 s | REJECT k1_vacuous_false.cert step 58: core cut [steps=113] parse_ms=1 fast_ms=429
+OBSERVED memo_split.cert | checker_fast.exe | 0.0 s | ACCEPT memo_split.cert cuts=110 memo=55 pair=0 ban=0 gsteps=0 leaves=2 splits=1 tiles=2,3,4,5,6,7,8,9,10,11,12,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29, used=2,3,4,5,6,7,8,9,10,11,12,14,15,16,17,18,20,21,22,23,24,25,26,27,28,2
+OBSERVED memo_split.cert | checker.py | 0.3 s | REJECT memo_split.cert: core cut time=0.0
+OBSERVED memo_split.cert | e1check.exe | 0.3 s | REJECT memo_split.cert U=0,1,13,19 line 151: reason 0 does not hold on the removed piece (tile 0, bin 0)
+OBSERVED memo_split.cert | sqcheck --ref | 0.5 s | REJECT memo_split.cert step 58: core cut [steps=113] parse_ms=1 ref_ms=441
+OBSERVED memo_split.cert | sqcheck | 0.4 s | REJECT memo_split.cert step 58: core cut [steps=113] parse_ms=1 fast_ms=408
+OBSERVED nested_false.cert | checker_fast.exe | 0.0 s | ACCEPT nested_false.cert cuts=165 memo=55 pair=0 ban=0 gsteps=0 leaves=3 splits=2 tiles=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28,29, used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,20,21,23,24,25,26,27,28
+OBSERVED nested_false.cert | checker.py | 0.3 s | REJECT nested_false.cert: core cut time=0.0
+OBSERVED nested_false.cert | e1check.exe | 0.3 s | REJECT nested_false.cert U=6,8,16,22 line 208: reason 0 does not hold on the removed piece (tile 25, bin 0)
+OBSERVED nested_false.cert | sqcheck --ref | 0.5 s | REJECT nested_false.cert step 115: core cut [steps=170] parse_ms=1 ref_ms=458
+OBSERVED nested_false.cert | sqcheck | 0.5 s | REJECT nested_false.cert step 115: core cut [steps=170] parse_ms=1 fast_ms=427

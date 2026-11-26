@@ -1,0 +1,1874 @@
+[
+{
+"idx": 1170,
+"U": [
+0,
+4,
+10,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 5,
+"leaves": 3,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "cf5bea68801998cab0ef6ff8fc394fcfbe37c968a93afd7545841bccf084cc07",
+"checker": "cuts=632669 memo=0 pair=226187 ban=0 gsteps=0 leaves=3 splits=2 used=1,2,3,5,6,7,8,9,11,12,13,14,15,16,17,18,19,21,22,23",
+"record_file": "b1_7.jsonl",
+"e1check": null
+},
+{
+"idx": 1296,
+"U": [
+0,
+4,
+19,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "6415379bf2826c3acf4ca3e84fc6e01dcabf60b7de4ac2396068924c23dea2d9",
+"checker": "cuts=626316 memo=0 pair=230424 ban=0 gsteps=0 leaves=2 splits=1 used=1,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,21,22,23",
+"record_file": "b2_2.jsonl",
+"e1check": null
+},
+{
+"idx": 1298,
+"U": [
+0,
+4,
+19,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "552fec89f6f4e8a1ae4a06aa86dd5d56400881eb950a6beddc7420eb79607a79",
+"checker": "cuts=532182 memo=0 pair=178314 ban=0 gsteps=0 leaves=2 splits=1 used=1,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,23",
+"record_file": "b2_3.jsonl",
+"e1check": null
+},
+{
+"idx": 1423,
+"U": [
+0,
+5,
+9,
+19
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 23,
+"leaves": 12,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "2f9d513b5c8a56dbc4fa8faae6c7281fa7fdb434be0ec44c66c3ee473e9ac804",
+"checker": "cuts=770756 memo=0 pair=379927 ban=0 gsteps=0 leaves=12 splits=11 used=1,2,3,4,6,7,8,10,11,12,13,14,15,16,17,18,20,21,22",
+"record_file": "b1_10.jsonl",
+"e1check": null
+},
+{
+"idx": 1971,
+"U": [
+0,
+7,
+13,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "5b2d30f808e91d309fec36dd768e7d184a54f0583e200d5f7ac8490a6e71dcd1",
+"checker": "cuts=481266 memo=0 pair=182875 ban=0 gsteps=0 leaves=2 splits=1 used=1,2,3,4,5,6,8,9,10,11,12,14,15,16,17,18,19,20,21,23",
+"record_file": "b1_22.jsonl",
+"e1check": null
+},
+{
+"idx": 2013,
+"U": [
+0,
+7,
+16,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "f073651bb680d4a37ea16c7b807747be6bcd85cac9b570b16033e81d500b076f",
+"checker": "cuts=516845 memo=0 pair=214009 ban=0 gsteps=0 leaves=2 splits=1 used=1,2,3,4,5,6,8,9,10,11,12,13,14,15,17,18,19,20,21,23",
+"record_file": "b1_25.jsonl",
+"e1check": null
+},
+{
+"idx": 2074,
+"U": [
+0,
+7,
+22,
+26
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "a5dc5832c1841a3cc421f4428a737c906d5475ae1db4c7d535c3efd00da3a9c3",
+"checker": "cuts=485128 memo=0 pair=167120 ban=0 gsteps=0 leaves=2 splits=1 used=1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
+"record_file": "b1_37.jsonl",
+"e1check": null
+},
+{
+"idx": 2973,
+"U": [
+0,
+13,
+19,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "010b07df03b0c98d764555a81df17d2caf299c3a3ca9dbb99486464410438710",
+"checker": "cuts=525339 memo=0 pair=200825 ban=0 gsteps=0 leaves=2 splits=1 used=1,2,3,4,5,6,7,8,9,10,11,12,14,15,16,17,18,20,21,23,",
+"record_file": "b2_27.jsonl",
+"e1check": null
+},
+{
+"idx": 3287,
+"U": [
+0,
+17,
+22,
+24
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "6766ac41235973e53896bb959c9470383e798ec9b2c480a33f2ecf61f2d1b380",
+"checker": "cuts=496224 memo=0 pair=180300 ban=0 gsteps=0 leaves=2 splits=1 used=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,18,19,20,21,",
+"record_file": "b1_35.jsonl",
+"e1check": null
+},
+{
+"idx": 4210,
+"U": [
+1,
+4,
+10,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "c18296b5dd911b51bff0983353678b20c47bf747cac27efce5ccf6f1971d4088",
+"checker": "cuts=592604 memo=0 pair=204816 ban=0 gsteps=0 leaves=2 splits=1 used=0,2,3,5,6,7,8,9,11,12,13,14,15,16,17,18,19,21,22,23",
+"record_file": "b1_49.jsonl",
+"e1check": null
+},
+{
+"idx": 4442,
+"U": [
+1,
+5,
+9,
+19
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 5,
+"leaves": 3,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "da089dc1bed2ae0e01bfebd0a93b061f28c02a30bc971e4316c4b8e218b6a062",
+"checker": "cuts=638559 memo=0 pair=258115 ban=0 gsteps=0 leaves=3 splits=2 used=0,2,3,4,6,7,8,10,11,12,13,14,15,16,17,18,20,21,22,2",
+"record_file": "b1_52.jsonl",
+"e1check": null
+},
+{
+"idx": 5520,
+"U": [
+1,
+10,
+20,
+24
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 23,
+"leaves": 12,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "19ba0e36a52ae92805f849aae964d9a92b2572c3af547bba21186a4533abdb3e",
+"checker": "cuts=867426 memo=0 pair=483906 ban=0 gsteps=0 leaves=12 splits=11 used=0,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19,21,2",
+"record_file": "b1_3.jsonl",
+"e1check": null
+},
+{
+"idx": 5972,
+"U": [
+1,
+15,
+17,
+24
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "a122a51f9db49d7afa8f69a2759ea5914f46ae7f645608015cb29abe61255eb2",
+"checker": "cuts=510491 memo=0 pair=197988 ban=0 gsteps=0 leaves=2 splits=1 used=0,2,3,4,5,6,7,8,9,10,11,12,13,14,16,18,19,20,21,22,",
+"record_file": "b1_11.jsonl",
+"e1check": null
+},
+{
+"idx": 6096,
+"U": [
+1,
+17,
+20,
+24
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "5bba13df1d84873aee15807d23257211ef38c305d7cc514037ce0ecd0c7e0a40",
+"checker": "cuts=533923 memo=0 pair=203578 ban=0 gsteps=0 leaves=2 splits=1 used=0,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,18,19,21,22,",
+"record_file": "b2_28.jsonl",
+"e1check": null
+},
+{
+"idx": 6116,
+"U": [
+1,
+17,
+24,
+26
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "92ac99e5922b86dd8d1d56b29b36233e6fe3768b0610f3115446fe8b00affdfd",
+"checker": "cuts=520270 memo=45545 pair=207005 ban=0 gsteps=0 leaves=2 splits=1 used=0,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,18,19,20",
+"record_file": "b2_2.jsonl",
+"e1check": null
+},
+{
+"idx": 7383,
+"U": [
+2,
+7,
+22,
+26
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "5f6e4ac468e646dd46328d9b48cd4958a08b27439e44645bf12f71c5b1f1a729",
+"checker": "cuts=440863 memo=0 pair=135103 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
+"record_file": "b1_31.jsonl",
+"e1check": null
+},
+{
+"idx": 7804,
+"U": [
+2,
+10,
+19,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "e0b90b818143aad1dd3f8bcd01edb2ee9bbea8bdf3dec77146f17dde6849220f",
+"checker": "cuts=676055 memo=32763 pair=285768 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,21,22",
+"record_file": "b1_35.jsonl",
+"e1check": null
+},
+{
+"idx": 7805,
+"U": [
+2,
+10,
+19,
+21
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "5360c01cdc57c537545adebc66077052a6e11dfc867fedfdd342edb28d1293bf",
+"checker": "cuts=597528 memo=0 pair=242528 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,20,22,23,",
+"record_file": "b1_36.jsonl",
+"e1check": null
+},
+{
+"idx": 7815,
+"U": [
+2,
+10,
+20,
+24
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 13,
+"leaves": 7,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "695c997e6db1c98910a5d6dff44b4b70fe27ad77a97d6b97c1bc3f6c25f58022",
+"checker": "cuts=739701 memo=0 pair=365027 ban=0 gsteps=0 leaves=7 splits=6 used=0,1,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19,21,22,",
+"record_file": "b1_39.jsonl",
+"e1check": null
+},
+{
+"idx": 7936,
+"U": [
+2,
+11,
+22,
+24
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "0426e83d6ba747342a8447e1a25e5d4ec2cea2b80a85c5268d42e6a2ac3e757a",
+"checker": "cuts=482172 memo=0 pair=190060 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,3,4,5,6,7,8,9,10,12,13,14,15,16,17,18,19,20,21,",
+"record_file": "b2_17.jsonl",
+"e1check": null
+},
+{
+"idx": 8290,
+"U": [
+2,
+17,
+18,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "2a9bc00cc427b5b481d20eeb01078627239560a14b5b31ccd36d2696d9dc9e95",
+"checker": "cuts=491413 memo=0 pair=170029 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,3,4,5,6,7,8,9,10,11,12,13,14,15,16,19,21,22,23,",
+"record_file": "b1_42.jsonl",
+"e1check": null
+},
+{
+"idx": 8767,
+"U": [
+3,
+5,
+13,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "849e47429cd1822de4edecf85acdac5176e844a3ce4b7296aa5bbb619ffa2303",
+"checker": "cuts=471359 memo=0 pair=182740 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,4,6,7,8,9,10,11,12,14,15,16,17,18,19,20,21,23",
+"record_file": "b1_46.jsonl",
+"e1check": null
+},
+{
+"idx": 9188,
+"U": [
+3,
+7,
+20,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "00783df47eb3025ce92244df77dca87c5a14b18baee4eba192dac56b87636865",
+"checker": "cuts=462766 memo=0 pair=155191 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,21,23",
+"record_file": "b1_48.jsonl",
+"e1check": null
+},
+{
+"idx": 9705,
+"U": [
+3,
+12,
+13,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "924fb416e6f3c32f9fd571b9f36f65099c1ea1e79fa4ee0b58639a353d798f64",
+"checker": "cuts=428393 memo=39514 pair=153401 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,4,5,6,7,8,9,10,11,14,15,16,17,18,19,20,21",
+"record_file": "b1_52.jsonl",
+"e1check": null
+},
+{
+"idx": 9798,
+"U": [
+3,
+13,
+15,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "4c3626ccebed44efab8ddc3678dfeb31d2c6a83c3c2974fa15100217eb49c260",
+"checker": "cuts=458893 memo=0 pair=174939 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,4,5,6,7,8,9,10,11,12,14,16,17,18,19,20,21,23,",
+"record_file": "b2_22.jsonl",
+"e1check": null
+},
+{
+"idx": 9800,
+"U": [
+3,
+13,
+15,
+24
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "f8f9c521827c789b1cf3fa00c6fe736832ae20d3db61a65baf8868412b759d30",
+"checker": "cuts=477459 memo=0 pair=173780 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,4,5,6,7,8,9,10,11,12,14,16,17,18,19,20,21,22,",
+"record_file": "b2_24.jsonl",
+"e1check": null
+},
+{
+"idx": 9835,
+"U": [
+3,
+13,
+20,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 7,
+"leaves": 4,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "6f0ff9dc2c0a09f369fc95e75727164034cb91da102916db267072bfee85b486",
+"checker": "cuts=511349 memo=0 pair=214986 ban=0 gsteps=0 leaves=4 splits=3 used=0,1,2,4,5,6,7,8,9,10,11,12,14,15,16,17,18,19,21,23,",
+"record_file": "b2_25.jsonl",
+"e1check": null
+},
+{
+"idx": 9871,
+"U": [
+3,
+14,
+17,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "0ad9f0236bbf73aa4fcb1311a776cfbaa76d571336891dd90f2405041daaa81d",
+"checker": "cuts=512165 memo=0 pair=188066 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,4,5,6,7,8,9,10,11,12,13,15,16,18,19,21,22,23,",
+"record_file": "b2_1.jsonl",
+"e1check": null
+},
+{
+"idx": 9927,
+"U": [
+3,
+15,
+18,
+24
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "5cb2e8d453094cc8783471b63abcd85144171c6d5c4ad2acf08abfba6af22040",
+"checker": "cuts=511536 memo=0 pair=196548 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,4,5,6,7,8,9,10,11,12,13,14,16,17,19,20,21,22,",
+"record_file": "b3_11.jsonl",
+"e1check": null
+},
+{
+"idx": 10099,
+"U": [
+4,
+5,
+7,
+18
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "52c575c75ee637fa147c4aa7bf29955cf10bf579d2ebd576f49b65bbd9db82b5",
+"checker": "cuts=480951 memo=0 pair=180860 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,6,8,9,10,11,12,13,14,15,16,17,19,20,21,22,2",
+"record_file": "b1_53.jsonl",
+"e1check": null
+},
+{
+"idx": 10116,
+"U": [
+4,
+5,
+8,
+18
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 5,
+"leaves": 3,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "5213a261c68756bbd4666ef88d9bb1e8b5973c8d7664a1f5c894ad1a01652897",
+"checker": "cuts=489595 memo=0 pair=176600 ban=0 gsteps=0 leaves=3 splits=2 used=0,1,2,3,6,7,9,10,11,12,13,14,15,16,17,19,20,21,22,2",
+"record_file": "b1_54.jsonl",
+"e1check": null
+},
+{
+"idx": 10118,
+"U": [
+4,
+5,
+8,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "33cb9c269e5462612d0c1817fa1d6c7091d3d5d657bd4a6b3b71d3c0e8e9061e",
+"checker": "cuts=566454 memo=0 pair=214328 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,6,7,9,10,11,12,13,14,15,16,17,18,19,21,22,2",
+"record_file": "b1_55.jsonl",
+"e1check": null
+},
+{
+"idx": 10133,
+"U": [
+4,
+5,
+9,
+19
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 7,
+"leaves": 4,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "f9dc97f5b1d0d6d9e05edb885b0db3658bf218bdf56231b19ea96e2cc96c262f",
+"checker": "cuts=597732 memo=0 pair=227086 ban=0 gsteps=0 leaves=4 splits=3 used=0,1,2,3,6,7,8,10,11,12,13,14,15,16,17,18,20,21,22,2",
+"record_file": "b1_56.jsonl",
+"e1check": null
+},
+{
+"idx": 10606,
+"U": [
+4,
+8,
+10,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 7,
+"leaves": 4,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "90939d1371ee7457c8e071d61d5efe8d4444a73d899c9bd935a505cda8fd8cb3",
+"checker": "cuts=656875 memo=0 pair=281892 ban=0 gsteps=0 leaves=4 splits=3 used=0,1,2,3,5,6,7,9,11,12,13,14,15,16,17,18,19,21,22,23",
+"record_file": "b1_2.jsonl",
+"e1check": null
+},
+{
+"idx": 10662,
+"U": [
+4,
+8,
+15,
+16
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "09a8eec3feaa37e41b717be74b897739740e25a702a55fb85a46792098eb8ca5",
+"checker": "cuts=514510 memo=0 pair=193761 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,5,6,7,9,10,11,12,13,14,17,18,19,20,21,22,23",
+"record_file": "b1_5.jsonl",
+"e1check": null
+},
+{
+"idx": 10668,
+"U": [
+4,
+8,
+15,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 5,
+"leaves": 3,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "f2e4de5ad909299351b677739564e1bc0ab24c07980cd75c9108fa47cffbf231",
+"checker": "cuts=499318 memo=0 pair=193484 ban=0 gsteps=0 leaves=3 splits=2 used=0,1,2,3,5,6,7,9,10,11,12,13,14,16,17,18,19,20,21,23",
+"record_file": "b1_8.jsonl",
+"e1check": null
+},
+{
+"idx": 10683,
+"U": [
+4,
+8,
+17,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 7,
+"leaves": 4,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "5dd68f055e0fcd5d14acde44d0356e640d105370c243ae02eb88498143050af7",
+"checker": "cuts=542618 memo=0 pair=215444 ban=0 gsteps=0 leaves=4 splits=3 used=0,1,2,3,5,6,7,9,10,11,12,13,14,15,16,18,19,21,22,23",
+"record_file": "b1_9.jsonl",
+"e1check": null
+},
+{
+"idx": 10696,
+"U": [
+4,
+8,
+19,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "ceef504b7e9a570698800303e893b838523ce9acfe707b0dfee180cdbc7b76d8",
+"checker": "cuts=580156 memo=165348 pair=219263 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,5,6,7,9,10,11,12,13,14,15,16,17,18,21,",
+"record_file": "b1_10.jsonl",
+"e1check": null
+},
+{
+"idx": 10703,
+"U": [
+4,
+8,
+20,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 5,
+"leaves": 3,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "d9344bca096fbe8474c25822ed1ea94b3e384a2a61374878baf33b832753f609",
+"checker": "cuts=506889 memo=0 pair=189428 ban=0 gsteps=0 leaves=3 splits=2 used=0,1,2,3,5,6,7,9,10,11,12,13,14,15,16,17,18,19,21,23",
+"record_file": "b1_12.jsonl",
+"e1check": null
+},
+{
+"idx": 10710,
+"U": [
+4,
+8,
+21,
+25
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "fde8e0b450213d1db26118c355cd2dc37f0ad861373085533789e347e8d0d175",
+"checker": "cuts=542937 memo=0 pair=212168 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,5,6,7,9,10,11,12,13,14,15,16,17,18,19,20,22",
+"record_file": "b1_13.jsonl",
+"e1check": null
+},
+{
+"idx": 10813,
+"U": [
+4,
+9,
+19,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 5,
+"leaves": 3,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "c698f2f1375f68056fcf6d19012af43cf8bec39b44a3a753cd9f3ca035620a27",
+"checker": "cuts=653129 memo=0 pair=270431 ban=0 gsteps=0 leaves=3 splits=2 used=0,1,2,3,5,6,7,8,10,11,12,13,14,15,16,17,18,21,22,23",
+"record_file": "b2_4.jsonl",
+"e1check": null
+},
+{
+"idx": 11104,
+"U": [
+4,
+13,
+15,
+23
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "04f67e83d542362ca3aafcca4b2875e4f2c2d0c939f636dc95860b36afe455ef",
+"checker": "cuts=449449 memo=0 pair=155355 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,5,6,7,8,9,10,11,12,14,16,17,18,19,20,21,22,",
+"record_file": "b1_15.jsonl",
+"e1check": null
+},
+{
+"idx": 11357,
+"U": [
+5,
+6,
+9,
+24
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "c65a296a36492ae6f4524d4279d2fa092129ba79f8968a399d82ca91a2d4481e",
+"checker": "cuts=570601 memo=0 pair=238445 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,7,8,10,11,12,13,14,15,16,17,18,19,20,21,2",
+"record_file": "b3_1.jsonl",
+"e1check": null
+},
+{
+"idx": 11484,
+"U": [
+5,
+7,
+9,
+15
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "e11273e5581a60fe155413bf245342005261439ad711c924c17bcf4c0166b6dc",
+"checker": "cuts=499440 memo=0 pair=178584 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,6,8,10,11,12,13,14,16,17,18,19,20,21,22,2",
+"record_file": "b1_16.jsonl",
+"e1check": null
+},
+{
+"idx": 11486,
+"U": [
+5,
+7,
+9,
+17
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "951e080865d7402d395af59297e40534e0636da64f76fb9512dac2ca57f8e3fa",
+"checker": "cuts=467627 memo=0 pair=171727 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,6,8,10,11,12,13,14,15,16,18,19,20,21,22,2",
+"record_file": "b1_17.jsonl",
+"e1check": null
+},
+{
+"idx": 11487,
+"U": [
+5,
+7,
+9,
+18
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 5,
+"leaves": 3,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "2d9b4827430611133f9e8e4d52252099dd586eb9cb2d4febe1bfdc35e32b8237",
+"checker": "cuts=504295 memo=0 pair=202967 ban=0 gsteps=0 leaves=3 splits=2 used=0,1,2,3,4,6,8,10,11,12,13,14,15,16,17,19,20,21,22,2",
+"record_file": "b1_18.jsonl",
+"e1check": null
+},
+{
+"idx": 11488,
+"U": [
+5,
+7,
+9,
+19
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 7,
+"leaves": 4,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "6f87e9456ee335c50397b8e01369ae86dff60e6f36243bb987fa65f2162c495d",
+"checker": "cuts=590992 memo=0 pair=258257 ban=0 gsteps=0 leaves=4 splits=3 used=0,1,2,3,4,6,8,10,11,12,13,14,15,16,17,18,20,21,22,2",
+"record_file": "b1_19.jsonl",
+"e1check": null
+},
+{
+"idx": 11489,
+"U": [
+5,
+7,
+9,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "a855e80b18e90e5f7d27a131f105d3367e7ec3c6ebde46834092de1e44efd443",
+"checker": "cuts=549429 memo=0 pair=210579 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,6,8,10,11,12,13,14,15,16,17,18,19,21,22,2",
+"record_file": "b1_20.jsonl",
+"e1check": null
+},
+{
+"idx": 11532,
+"U": [
+5,
+7,
+12,
+24
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "5236a8cacc74d135251f361fccf239d08f779b9ecf239acda40cd717b55ef2c6",
+"checker": "cuts=477792 memo=51810 pair=185159 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,6,8,9,10,11,13,14,15,16,17,18,19,20,2",
+"record_file": "b1_22.jsonl",
+"e1check": null
+},
+{
+"idx": 11544,
+"U": [
+5,
+7,
+14,
+15
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "72c27f5e37afd6f4d6c3932bda8f173a9dc2114ffbb8a16f24b0506eb30c7dd5",
+"checker": "cuts=504027 memo=0 pair=194882 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,6,8,9,10,11,12,13,16,17,18,19,20,21,22,23",
+"record_file": "b1_28.jsonl",
+"e1check": null
+},
+{
+"idx": 11546,
+"U": [
+5,
+7,
+14,
+17
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 5,
+"leaves": 3,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "461ea975367475937c040929d3a179fbe09ed01aff32195be65f2268aaf21bba",
+"checker": "cuts=462037 memo=0 pair=177981 ban=0 gsteps=0 leaves=3 splits=2 used=0,1,2,3,4,6,8,9,10,11,12,13,15,16,18,19,20,21,22,23",
+"record_file": "b1_30.jsonl",
+"e1check": null
+},
+{
+"idx": 11549,
+"U": [
+5,
+7,
+14,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "21826cf8559413445d753baa0171467079b00bad60a6c7b2808d1d7c59e7cc15",
+"checker": "cuts=559091 memo=0 pair=231156 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,6,8,9,10,11,12,13,15,16,17,18,19,21,22,23",
+"record_file": "b1_32.jsonl",
+"e1check": null
+},
+{
+"idx": 11565,
+"U": [
+5,
+7,
+16,
+19
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "cef222e696b14eaf0427cec935900320705c4d1572ac984cb98aaf2dd93e5d9f",
+"checker": "cuts=472702 memo=93425 pair=169404 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,6,8,9,10,11,12,13,14,15,17,18,20,21,2",
+"record_file": "b1_36.jsonl",
+"e1check": null
+},
+{
+"idx": 11577,
+"U": [
+5,
+7,
+17,
+24
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 5,
+"leaves": 3,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "d1dcfc1869e1ef0cd88bb2d902baa67da6459c7520d9388fd97f85b3e28d6161",
+"checker": "cuts=463340 memo=0 pair=182153 ban=0 gsteps=0 leaves=3 splits=2 used=0,1,2,3,4,6,8,9,10,11,12,13,14,15,16,18,19,20,21,22",
+"record_file": "b2_5.jsonl",
+"e1check": null
+},
+{
+"idx": 11583,
+"U": [
+5,
+7,
+18,
+24
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "39fb1c130f0696364e4199737140e34860072186ed1d2061b1c9345fa090a795",
+"checker": "cuts=537076 memo=0 pair=238466 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,6,8,9,10,11,12,13,14,15,16,17,19,20,21,22",
+"record_file": "b2_8.jsonl",
+"e1check": null
+},
+{
+"idx": 11605,
+"U": [
+5,
+8,
+9,
+17
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 5,
+"leaves": 3,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "9dac83316b6b7bf936b2340a534e5e5d5a3499969acb0cfd6e9d5f99ba42c341",
+"checker": "cuts=524383 memo=0 pair=211764 ban=0 gsteps=0 leaves=3 splits=2 used=0,1,2,3,4,6,7,10,11,12,13,14,15,16,18,19,20,21,22,2",
+"record_file": "b2_10.jsonl",
+"e1check": null
+},
+{
+"idx": 11606,
+"U": [
+5,
+8,
+9,
+18
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 7,
+"leaves": 4,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "987098c472a94c11f9c7959fb99dbeba1785841a2a4102eb145f9aa2f8e4f9f8",
+"checker": "cuts=529461 memo=0 pair=214961 ban=0 gsteps=0 leaves=4 splits=3 used=0,1,2,3,4,6,7,10,11,12,13,14,15,16,17,19,20,21,22,2",
+"record_file": "b2_11.jsonl",
+"e1check": null
+},
+{
+"idx": 11607,
+"U": [
+5,
+8,
+9,
+19
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 9,
+"leaves": 5,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "c7ceac1d485e9db6e59d8d45f576a72488aa475e8d6afec7226530b9a9703bd4",
+"checker": "cuts=589206 memo=0 pair=243168 ban=0 gsteps=0 leaves=5 splits=4 used=0,1,2,3,4,6,7,10,11,12,13,14,15,16,17,18,20,21,22,2",
+"record_file": "b2_12.jsonl",
+"e1check": null
+},
+{
+"idx": 11651,
+"U": [
+5,
+8,
+12,
+24
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "5e17055f10f07a338404f3ad981cff1529fe320c0485d9173cf0975ea74cd04d",
+"checker": "cuts=471981 memo=0 pair=182294 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,6,7,9,10,11,13,14,15,16,17,18,19,20,21,22",
+"record_file": "b3_3.jsonl",
+"e1check": null
+},
+{
+"idx": 11667,
+"U": [
+5,
+8,
+14,
+19
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 7,
+"leaves": 4,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "f25eed795f2586aff7310295e7fd92911e38b24dbe413009c166ab43f261a352",
+"checker": "cuts=564817 memo=0 pair=228635 ban=0 gsteps=0 leaves=4 splits=3 used=0,1,2,3,4,6,7,9,10,11,12,13,15,16,17,18,20,21,22,23",
+"record_file": "b3_5.jsonl",
+"e1check": null
+},
+{
+"idx": 11668,
+"U": [
+5,
+8,
+14,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "8fa3297175711d398cdb153b2139a7c62d5c7fbcb26de8e3e6afccdf4a359b3b",
+"checker": "cuts=560820 memo=0 pair=218736 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,6,7,9,10,11,12,13,15,16,17,18,19,21,22,23",
+"record_file": "b3_6.jsonl",
+"e1check": null
+},
+{
+"idx": 11936,
+"U": [
+5,
+11,
+14,
+23
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "6e10d9829d04fd7f4a192ace25be67164efc4b465e1a8fa17b228ead63bc7ec8",
+"checker": "cuts=577089 memo=0 pair=271401 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,6,7,8,9,10,12,13,15,16,17,18,19,20,21,22,",
+"record_file": "b1_43.jsonl",
+"e1check": null
+},
+{
+"idx": 11961,
+"U": [
+5,
+11,
+17,
+24
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "a208c4d9de58081c16feec8416ab44dd6cd0ac189891738e91a84cbba56d56f5",
+"checker": "cuts=506790 memo=0 pair=205723 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,6,7,8,9,10,12,13,14,15,16,18,19,20,21,22,",
+"record_file": "b1_45.jsonl",
+"e1check": null
+},
+{
+"idx": 11998,
+"U": [
+5,
+12,
+14,
+24
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "e0eed9e41250d191957a1a79abd490f62ee0f3b74000f74d699c47868ae91928",
+"checker": "cuts=527547 memo=99058 pair=221904 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,6,7,8,9,10,11,13,15,16,17,18,19,20,21",
+"record_file": "b1_53.jsonl",
+"e1check": null
+},
+{
+"idx": 12022,
+"U": [
+5,
+12,
+17,
+24
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 7,
+"leaves": 4,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "d20b379836d5eda08d11fcb6eb2a1eb1cd86db80a41b49458df49d6e6dc85bd8",
+"checker": "cuts=588121 memo=0 pair=289821 ban=0 gsteps=0 leaves=4 splits=3 used=0,1,2,3,4,6,7,8,9,10,11,13,14,15,16,18,19,20,21,22,",
+"record_file": "b1_1.jsonl",
+"e1check": null
+},
+{
+"idx": 12043,
+"U": [
+5,
+13,
+14,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "3286080602af6514141209718c11d7f291955ba3a5cc87b5dadc2a88d7243f19",
+"checker": "cuts=573984 memo=0 pair=232191 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,6,7,8,9,10,11,12,15,16,17,18,19,21,22,23,",
+"record_file": "b2_15.jsonl",
+"e1check": null
+},
+{
+"idx": 12064,
+"U": [
+5,
+13,
+16,
+24
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "0b02c147015663cffd60df5f1762bd4ac72afce707de2f648ff687cbde67d3c6",
+"checker": "cuts=526864 memo=0 pair=234040 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,6,7,8,9,10,11,12,14,15,17,18,19,20,21,22,",
+"record_file": "b2_19.jsonl",
+"e1check": null
+},
+{
+"idx": 12074,
+"U": [
+5,
+13,
+18,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "0c1e1151fcb267a5a18292b4eb840872e2a9e90b0523090b51412e5a71ec8e4d",
+"checker": "cuts=461394 memo=54580 pair=179420 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,6,7,8,9,10,11,12,14,15,16,17,19,20,21",
+"record_file": "b2_22.jsonl",
+"e1check": null
+},
+{
+"idx": 12088,
+"U": [
+5,
+14,
+15,
+18
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "93a50aa010b051e436fabc7134b323cf24d7eb9abbf07fda9831c366563e5f04",
+"checker": "cuts=526443 memo=14995 pair=204496 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,6,7,8,9,10,11,12,13,16,17,19,20,21,22",
+"record_file": "b2_25.jsonl",
+"e1check": null
+},
+{
+"idx": 12094,
+"U": [
+5,
+14,
+15,
+24
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "155a7e7fc5ce8b26d2d153154255da3416e94a1488cf8b4cc600f483b11f5c51",
+"checker": "cuts=506520 memo=108564 pair=182728 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,6,7,8,9,10,11,12,13,16,17,18,19,20,2",
+"record_file": "b3_11.jsonl",
+"e1check": null
+},
+{
+"idx": 12413,
+"U": [
+6,
+8,
+17,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "e94b87df1b9763a5f13c59c6bb7c330cd8189027f763eb8626f11982725fab18",
+"checker": "cuts=487870 memo=67704 pair=196865 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,16,18,19,21,2",
+"record_file": "b1_5.jsonl",
+"e1check": null
+},
+{
+"idx": 12437,
+"U": [
+6,
+9,
+10,
+17
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "b1c5abaa33ac303605a993e55c63b60908a19a182097181c4e0b2a0b1007d8a8",
+"checker": "cuts=520603 memo=0 pair=198412 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,5,7,8,11,12,13,14,15,16,18,19,20,21,22,23",
+"record_file": "b1_6.jsonl",
+"e1check": null
+},
+{
+"idx": 12439,
+"U": [
+6,
+9,
+10,
+19
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 7,
+"leaves": 4,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "a96179a137d3154b722c736c017b856386093264ed2e02aacbb198fdce2d4b0c",
+"checker": "cuts=657394 memo=25622 pair=297006 ban=0 gsteps=0 leaves=4 splits=3 used=0,1,2,3,4,5,7,8,11,12,13,14,15,16,17,18,20,21,2",
+"record_file": "b1_8.jsonl",
+"e1check": null
+},
+{
+"idx": 12441,
+"U": [
+6,
+9,
+10,
+21
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 5,
+"leaves": 3,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "ff60aa88742111211d3e6b2e971d5b048e6245ba617290ce025dabc220ad7971",
+"checker": "cuts=550578 memo=118454 pair=218388 ban=0 gsteps=0 leaves=3 splits=2 used=0,1,2,3,4,5,7,8,11,12,13,14,15,16,17,18,19,20,",
+"record_file": "b1_10.jsonl",
+"e1check": null
+},
+{
+"idx": 12443,
+"U": [
+6,
+9,
+10,
+23
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "48cfe13f39e18e57129888505177c229fada9f3b7309f8a9c74e07a3ea22938d",
+"checker": "cuts=533313 memo=26178 pair=209581 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,5,7,8,11,12,13,14,15,16,17,18,19,20,2",
+"record_file": "b1_11.jsonl",
+"e1check": null
+},
+{
+"idx": 12488,
+"U": [
+6,
+9,
+15,
+18
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 5,
+"leaves": 3,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "9a6814affdd2ef1f430c337a2c610b3379b02905f4b7ec6506b0d32766a55101",
+"checker": "cuts=597224 memo=44259 pair=283764 ban=0 gsteps=0 leaves=3 splits=2 used=0,1,2,3,4,5,7,8,10,11,12,13,14,16,17,19,20,21,2",
+"record_file": "b1_17.jsonl",
+"e1check": null
+},
+{
+"idx": 12489,
+"U": [
+6,
+9,
+15,
+19
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 7,
+"leaves": 4,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "5538fe05770b081050547869d723c69040b0e3915bbedc9a9e3cddbf10bb3265",
+"checker": "cuts=681569 memo=62815 pair=334792 ban=0 gsteps=0 leaves=4 splits=3 used=0,1,2,3,4,5,7,8,10,11,12,13,14,16,17,18,20,21,2",
+"record_file": "b1_18.jsonl",
+"e1check": null
+},
+{
+"idx": 12492,
+"U": [
+6,
+9,
+15,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "12af8de2e46bf8abf2a7100a1503b45d5b36b82b3672e2e6073b51eca43b82b5",
+"checker": "cuts=498945 memo=23948 pair=194145 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,5,7,8,10,11,12,13,14,16,17,18,19,20,2",
+"record_file": "b1_19.jsonl",
+"e1check": null
+},
+{
+"idx": 12493,
+"U": [
+6,
+9,
+15,
+23
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 7,
+"leaves": 4,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "d5d425b02d65831821cb0cc1b14ac3a2caacfb6e57689108bb84d44b5a344082",
+"checker": "cuts=571338 memo=20937 pair=263035 ban=0 gsteps=0 leaves=4 splits=3 used=0,1,2,3,4,5,7,8,10,11,12,13,14,16,17,18,19,20,2",
+"record_file": "b2_27.jsonl",
+"e1check": null
+},
+{
+"idx": 12497,
+"U": [
+6,
+9,
+16,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "9d72894cf939a678b278c6643493d5378b4cd7433f897899b6a21d14da9e7cc9",
+"checker": "cuts=524860 memo=63019 pair=200892 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,5,7,8,10,11,12,13,14,15,17,18,19,21,2",
+"record_file": "b2_1.jsonl",
+"e1check": null
+},
+{
+"idx": 12500,
+"U": [
+6,
+9,
+16,
+23
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 7,
+"leaves": 4,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "9fec203c3bff25bae4d7323ae31c1fbd398278c790eac6ef1576bc32b5a59e7a",
+"checker": "cuts=503931 memo=61428 pair=218601 ban=0 gsteps=0 leaves=4 splits=3 used=0,1,2,3,4,5,7,8,10,11,12,13,14,15,17,18,19,20,2",
+"record_file": "b2_2.jsonl",
+"e1check": null
+},
+{
+"idx": 12503,
+"U": [
+6,
+9,
+17,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 5,
+"leaves": 3,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "0afe3ef8786ace8e9518cbbae3ef8f3d0fb8284c93458e2bc0a6a1c87b206be3",
+"checker": "cuts=585563 memo=23618 pair=261627 ban=0 gsteps=0 leaves=3 splits=2 used=0,1,2,3,4,5,7,8,10,11,12,13,14,15,16,18,19,21,2",
+"record_file": "b2_3.jsonl",
+"e1check": null
+},
+{
+"idx": 12512,
+"U": [
+6,
+9,
+19,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 11,
+"leaves": 6,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "0119fdf8e9379a3c4207e3b4fa03bde47bacc94a0b7f0a34e3f3822627845475",
+"checker": "cuts=956735 memo=20311 pair=592826 ban=0 gsteps=0 leaves=6 splits=5 used=0,1,2,3,4,5,7,8,10,11,12,13,14,15,16,17,18,21,2",
+"record_file": "b2_5.jsonl",
+"e1check": null
+},
+{
+"idx": 12517,
+"U": [
+6,
+9,
+20,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 5,
+"leaves": 3,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "ec6712faf2f6dc4827af791957d9c4b2595bf0b29b4a51c0e9d64537fd0e0eaf",
+"checker": "cuts=551464 memo=0 pair=236409 ban=0 gsteps=0 leaves=3 splits=2 used=0,1,2,3,4,5,7,8,10,11,12,13,14,15,16,17,18,19,21,23",
+"record_file": "b2_6.jsonl",
+"e1check": null
+},
+{
+"idx": 12518,
+"U": [
+6,
+9,
+20,
+23
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "b4a2fbce9661543c0ae9700dc50a27fab79a1fcf9fa2b6c6b64d8de7c3d9f7ed",
+"checker": "cuts=543485 memo=0 pair=220965 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,5,7,8,10,11,12,13,14,15,16,17,18,19,21,22",
+"record_file": "b2_7.jsonl",
+"e1check": null
+},
+{
+"idx": 12555,
+"U": [
+6,
+10,
+14,
+17
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 5,
+"leaves": 3,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "39dfef36f7ff0a00066c369e1313a47bc0ec6d16e2c491aee41e1fc05e4cdc34",
+"checker": "cuts=521698 memo=0 pair=215901 ban=0 gsteps=0 leaves=3 splits=2 used=0,1,2,3,4,5,7,8,9,11,12,13,15,16,18,19,20,21,22,23,",
+"record_file": "b2_9.jsonl",
+"e1check": null
+},
+{
+"idx": 12900,
+"U": [
+7,
+8,
+15,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "f90c37ad161d1ace2b7a427791250c1e75273438514752c4f9106d86e291b52f",
+"checker": "cuts=426991 memo=0 pair=147817 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,5,6,9,10,11,12,13,14,16,17,18,19,20,21,23",
+"record_file": "b1_21.jsonl",
+"e1check": null
+},
+{
+"idx": 12932,
+"U": [
+7,
+9,
+10,
+21
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 5,
+"leaves": 3,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "f48d35f3af4f6649f38be0fa6261acc697304eaf398db1e034646a8dc13dac1a",
+"checker": "cuts=551758 memo=0 pair=223959 ban=0 gsteps=0 leaves=3 splits=2 used=0,1,2,3,4,5,6,8,11,12,13,14,15,16,17,18,19,20,22,23",
+"record_file": "b1_29.jsonl",
+"e1check": null
+},
+{
+"idx": 12937,
+"U": [
+7,
+9,
+11,
+15
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 9,
+"leaves": 5,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "4827708afa1de131b39f8dac82c1351d2c9af237be29c66c06ede9a3e57830db",
+"checker": "cuts=559833 memo=64270 pair=239890 ban=0 gsteps=0 leaves=5 splits=4 used=0,1,2,3,4,5,6,8,10,12,13,14,16,17,18,19,20,21,2",
+"record_file": "b1_30.jsonl",
+"e1check": null
+},
+{
+"idx": 12952,
+"U": [
+7,
+9,
+12,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 5,
+"leaves": 3,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "a5ea9949ea7d82a53d406924bd727161b0d2fe8035dcf6bf2325dfce1f6d8bca",
+"checker": "cuts=503496 memo=126202 pair=175069 ban=0 gsteps=0 leaves=3 splits=2 used=0,1,2,3,4,5,6,8,10,11,13,14,15,16,17,18,19,21,",
+"record_file": "b1_32.jsonl",
+"e1check": null
+},
+{
+"idx": 12978,
+"U": [
+7,
+9,
+15,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "b309e68cefd01a90375852f52a734cc010241f04b1e3962d4003ce6d97411af3",
+"checker": "cuts=486666 memo=0 pair=188591 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,5,6,8,10,11,12,13,14,16,17,18,19,20,21,23",
+"record_file": "b1_38.jsonl",
+"e1check": null
+},
+{
+"idx": 12982,
+"U": [
+7,
+9,
+16,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "73c2fa2cba5d8faf729c81a594cacf4a1fb00b9d05fea0e871dd967e442eafb3",
+"checker": "cuts=500705 memo=28787 pair=182413 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,5,6,8,10,11,12,13,14,15,17,18,19,21,2",
+"record_file": "b1_39.jsonl",
+"e1check": null
+},
+{
+"idx": 12998,
+"U": [
+7,
+9,
+20,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "07fc5a1cd5aef9fb06f1a8e1d2d041e235f01283b995760e25d5db76d8730139",
+"checker": "cuts=490611 memo=0 pair=183403 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,5,6,8,10,11,12,13,14,15,16,17,18,19,21,23",
+"record_file": "b2_14.jsonl",
+"e1check": null
+},
+{
+"idx": 13034,
+"U": [
+7,
+10,
+14,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 7,
+"leaves": 4,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "ad6376cb85385dc4caaff8ad439eef72fa907608b7514699770138794885f1ff",
+"checker": "cuts=684070 memo=142852 pair=330605 ban=0 gsteps=0 leaves=4 splits=3 used=0,1,2,3,4,5,6,8,9,11,12,13,15,16,17,18,19,21,2",
+"record_file": "b2_15.jsonl",
+"e1check": null
+},
+{
+"idx": 13035,
+"U": [
+7,
+10,
+14,
+21
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 7,
+"leaves": 4,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "9def5b21d808521b650ae116316baf86db25606e42e33bc88c0535f0240ce9c1",
+"checker": "cuts=579376 memo=0 pair=261301 ban=0 gsteps=0 leaves=4 splits=3 used=0,1,2,3,4,5,6,8,9,11,12,13,15,16,17,18,19,20,22,23,",
+"record_file": "b2_16.jsonl",
+"e1check": null
+},
+{
+"idx": 13053,
+"U": [
+7,
+10,
+17,
+21
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 5,
+"leaves": 3,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "c0df1b6dad39609214941ca5856574c74326242a049a75c51fb61582b681516e",
+"checker": "cuts=499540 memo=30187 pair=208802 ban=0 gsteps=0 leaves=3 splits=2 used=0,1,2,3,4,5,6,8,9,11,12,13,14,15,16,18,19,20,22",
+"record_file": "b2_17.jsonl",
+"e1check": null
+},
+{
+"idx": 13082,
+"U": [
+7,
+11,
+14,
+15
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 9,
+"leaves": 5,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "45dad1a83e461a721d6a2551cfb974a83d8d85e0c13c2df6e2e50cebfbec52d5",
+"checker": "cuts=563586 memo=62802 pair=254421 ban=0 gsteps=0 leaves=5 splits=4 used=0,1,2,3,4,5,6,8,9,10,12,13,16,17,18,19,20,21,22",
+"record_file": "b3_1.jsonl",
+"e1check": null
+},
+{
+"idx": 13102,
+"U": [
+7,
+11,
+16,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "5af68663ecf972be99f388f7f09a0764911a58dfbdb8c2ebb132218f4d07429c",
+"checker": "cuts=439104 memo=0 pair=166820 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,5,6,8,9,10,12,13,14,15,17,18,19,20,21,23,",
+"record_file": "b3_4.jsonl",
+"e1check": null
+},
+{
+"idx": 13107,
+"U": [
+7,
+11,
+17,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "50470682b3a625488d90b20ddd565b6a51c2be88db3a7d0e683f77a8bba35106",
+"checker": "cuts=405809 memo=29144 pair=149612 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,5,6,8,9,10,12,13,14,15,16,18,19,20,21",
+"record_file": "b3_5.jsonl",
+"e1check": null
+},
+{
+"idx": 13144,
+"U": [
+7,
+12,
+16,
+22
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "0e22b0b341df37883a10f60dc530be76959e011b78cc184abcb438db806fe298",
+"checker": "cuts=434425 memo=0 pair=157029 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,5,6,8,9,10,11,13,14,15,17,18,19,20,21,23,",
+"record_file": "b3_7.jsonl",
+"e1check": null
+},
+{
+"idx": 13342,
+"U": [
+8,
+10,
+14,
+20
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 5,
+"leaves": 3,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "f938c4d4fbc7debe7b88ca57c9109d20bc59704a6f14c19bcbfe9a41b7df9bf1",
+"checker": "cuts=650250 memo=62609 pair=282478 ban=0 gsteps=0 leaves=3 splits=2 used=0,1,2,3,4,5,6,7,9,11,12,13,15,16,17,18,19,21,22",
+"record_file": "b1_42.jsonl",
+"e1check": null
+},
+{
+"idx": 13352,
+"U": [
+8,
+10,
+16,
+19
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 11,
+"leaves": 6,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "0353c852e05bf9798d892cc0ec174f8a69ab029d866329f4e29453e0049b7930",
+"checker": "cuts=549071 memo=39739 pair=224739 ban=0 gsteps=0 leaves=6 splits=5 used=0,1,2,3,4,5,6,7,9,11,12,13,14,15,17,18,20,21,22",
+"record_file": "b1_43.jsonl",
+"e1check": null
+},
+{
+"idx": 13469,
+"U": [
+8,
+14,
+15,
+21
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 3,
+"leaves": 2,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "b0279416187a7cbe147dd9a78524d8db85c5e7354fd2a548cc174cf6ab8972d8",
+"checker": "cuts=489683 memo=73025 pair=177633 ban=0 gsteps=0 leaves=2 splits=1 used=0,1,2,3,4,5,6,7,9,10,11,12,13,16,17,18,19,20,22",
+"record_file": "b1_54.jsonl",
+"e1check": null
+},
+{
+"idx": 13506,
+"U": [
+9,
+10,
+11,
+18
+],
+"level": 1,
+"level_spec": "uniform 270 bins, maxnodes 40, timeout 1800",
+"nodes": 13,
+"leaves": 7,
+"config": "<cluster work folder>/c4/cfg_c4_L0.json (copy: c4_L0/local/cfg_c4_L0.json), levels[1]",
+"sha256": "ff37c52fb4b1b5b7172acca31d8a713c851e7fda3fab6604f7268d57496be234",
+"checker": "cuts=618611 memo=0 pair=285492 ban=0 gsteps=0 leaves=7 splits=6 used=0,1,2,3,4,5,6,7,8,12,13,14,15,16,17,19,20,21,22,23,",
+"record_file": "b2_23.jsonl",
+"e1check": null
+}
+]

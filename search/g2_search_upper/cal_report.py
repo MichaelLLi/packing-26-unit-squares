@@ -21,8 +21,8 @@ ROWS = [
     ('plain chains', 18, ['grid_runs/calA_18_*.res']),
     ('plain chains', 19, ['grid_runs/calA_19_*.res']),
     ('plain chains', 27, ['runs/cal27_plain.res']),
-    ('plain chains, earlier Grid run', 28, ['grid_search_copy/cal28_*.res']),
-    ('plain chains, earlier Grid run', 29, ['grid_search_copy/cal29_*.res']),
+    ('plain chains, earlier cluster run', 28, ['grid_search_copy/cal28_*.res']),
+    ('plain chains, earlier cluster run', 29, ['grid_search_copy/cal29_*.res']),
     ('plain chains', 37, ['grid_runs/cal37*_?.res']),
     ('plain chains', 39, ['grid_runs/cal39*_?.res']),
     ('plain chains', 41, ['grid_runs/cal41*_?.res']),
@@ -101,6 +101,17 @@ def main():
             regs = '(record is regular) | ' if reg is not None else 'n/a | '
         print('%s | %d | %.8f | %d | %d | %.3f%% | %.3f%% to %.3f%% | %d | %d | %s'
               % (label, n, k, len(rows), hits, 100.0 * hits / len(rows), 100 * lo, 100 * hi, unc, below, regs))
+        if label == 'plain chains, earlier cluster run' and n == 28:
+            # the 65 unconverged chains re-run with a longer polish (grid_runs/fix28_*.res replace their first results)
+            fx = []
+            for f in sorted(glob.glob('grid_runs/fix28_*.res')):
+                fx += read_res(f)
+            if fx:
+                h2 = hits + sum(1 for r in fx if r[3] < 1e-9 and abs(r[2] - k) < 1e-7)
+                u2 = sum(1 for r in fx if r[3] >= 1e-9 and abs(r[2] - k) < 1e-4)
+                lo, hi = wilson(h2, len(rows))
+                print('%s, after the longer polish of %d chains | %d | %.8f | %d | %d | %.3f%% | %.3f%% to %.3f%% | %d | %d | %s'
+                      % (label, len(fx), n, k, len(rows), h2, 100.0 * h2 / len(rows), 100 * lo, 100 * hi, u2, below, regs))
 
 
 main()

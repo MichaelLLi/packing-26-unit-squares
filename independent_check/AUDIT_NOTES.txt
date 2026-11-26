@@ -61,3 +61,74 @@ Section 9 (addendum of c1 after my audit; SPEC.md of 26 Nov 08:30, 15,595 bytes)
 - Section 8, "Mark order" and "Hashes": statements about files, not about the proof.  The hash statement agrees with my
   re-check (the regenerated files, with LF line endings, have the recorded hash on every class of 1113/200 and 279/50).
 - The heading of Section 9 gives the time 08:50; the file was written at 08:30.  Cosmetic.
+
+==== LEAF_SPEC.md of agent f1 (15,151 bytes, file of 26 Nov 08:40).  Audit of Sections 1, 4, 5, 7.  26 Nov, 09:40 to 10:10.
+
+Section 1 (statement proved).
+- Lemma of one tree: the root state is the set of all families with (W), (C), (N), (A), (D) on the board; splits cover; an E leaf
+  holds no family; an H leaf asserts the statement on the product of the sets D_i, which contains the poses of the tiles of
+  the statement for every family of the node (invariant of SPEC.md Section 9, item 1).  Sound, provided every H leaf is verified
+  on the state derived by the tree checker.
+- Class theorem: needs (i) CP(L0, M, rho) on the board 28107/5000 (proved by my verifier, RESULTS finding 2); (ii) the half turn
+  maps the mark set onto itself (checked: the master set has exactly the identity and the half turn); (iii) the 15 roles sit on
+  15 distinct assigned marks, otherwise (D) of Theorem 1 is not available for a pair (checked in the problem files I used:
+  spec_checks.py); (iv) the hypotheses (H1), (H2), (H3), (G) contain only differences of positions and angles, so they do not
+  depend on the frame constant or on the side (read in LEMMA.md Section 3: true); (v) (W) of Theorem 1 for the container h(Q):
+  true because the squares lie in Q.  Then Theorem 1 gives side(Q) >= U.  Sound.
+- Wording: "every square container of such a packing has side at least U" is proved for containers that are axis-parallel in
+  board coordinates and lie in the board, which is what the Argument uses ("Place Q inside the board").  A square container in
+  another orientation is covered only after the whole configuration is rotated, and the rotated packing may belong to another
+  class.  The global conclusion is not affected, because every class of the board has to be treated anyway.  Repairable (wording).
+- Ties in the nearest mark: a packing may then have several assignments, hence several classes; the argument works for any one
+  of them, so it is enough that every class is treated.  Not stated; cosmetic.
+- "Free choice of the pattern": correct.  The pattern enters only through the statements that the leaves verify.
+
+Section 4 (containment leaf).
+- D_i = union over the non-empty bins of P[i][a] x [theta_a, theta_(a+1)] contains every pose of S_i in the node.  Replacing D_i by
+  a larger set is sound.  Ranges of x, y, x + y, y - x over the vertices bound the convex polygons; the hull of the deviation
+  intervals is an interval because the leaf requires |deviation| < pi/4.
+- Group 2: the statement asks for parameters s, s' for each configuration.  Two constant pairs, chosen by the sign of beta, are
+  allowed.  Case check of the rule: beta_hi > 0 or beta_lo >= 0 -> pair (+) is checked and covers the configurations with
+  beta >= 0; beta_lo < 0 -> pair (-) is checked and covers beta <= 0; the two cases together cover every interval.  (G): for
+  0 < beta < pi/4, sin beta (s - s') >= (m + 2)(1 - cos beta) <=> s - s' >= (m + 2) tan(beta/2); for beta < 0 the inequality
+  reverses: s' - s >= (m + 2) tan(-beta/2); at beta = 0 it reads 0 >= 0.  West corner: s' in [0, 1] is allowed by LEMMA.md
+  (H3), so s'+ = 0 and s'- = 1 are admissible, and (H3a), (H3b) are not required.  Sound.
+- The formulas for s+, s-, s'+, s'- are a choice; any values that pass the checks are valid.  Nothing to audit.
+- I did not audit Sections 2 and 3 (frames and the eight statements); they are the subject of d1's review.
+
+Section 5 (format additions).
+- H: not verified by the tree checker; the certificate proves its statement only if every H leaf is verified on the state that
+  the tree checker derived.  Correct, and it is the reason for this reproduction.
+- RHALF, RBINS: the restricted initial state contains the pose of every family that satisfies the restrictions (closed
+  half-plane; closed bins: a breakpoint angle belongs to both neighbours, and the wall box of a bin is valid on the closed
+  bin).  All later rules are unchanged.  Sound.
+- "Reduced to [0, pi/2]": an axis-parallel square has the two representatives 0 and pi/2.  The rules are sound for either one
+  (the four axes of reason 0 and 1 and the inner shapes are invariant under a quarter turn of the frame), and a family satisfies
+  an RBINS restriction if one representative lies in a kept bin.  The text does not say this; cosmetic.
+- Cut cache of c1's checker: a result cached for a polygon equal to its wall box is a superset of the result for a restricted
+  polygon, so using it for a restricted tile would enlarge the state (sound, but the leaf domain would ignore the restriction),
+  while a result cached from a restricted tile and reused for an unrestricted one would shrink the state (unsound).  The
+  requirement "a restricted tile must not use this cache" is therefore right.  My checker has no cache: every cut is applied to
+  the current polygon.  In f1's 156 recorded checker lines the counter memo is 0, including the 69 restricted certificates, so
+  the cache was not used in these runs.  The comparison of my leaf domains with f1's on restricted pieces tests the point
+  directly.
+- Final line: `leaves` counts E and M leaves.  My checker does not accept M leaves.
+
+Section 7 (split trees).
+- Cover argument: for closed In(c), Out(c) with union everything, the chain pieces In(c_1..c_r) and In(c_1..c_(j-1)) and Out(c_j)
+  cover everything (take the first j with the family outside In(c_j)); products of two covers cover; a set of bins may be split
+  into sets with the same union.  Out of a half-plane is written with (-A, -B, -C): the same line, closed on the other side.
+  In and Out of an angle window are complementary sets of bins, and a square with a breakpoint angle lies in both.  Sound.
+- The cover has to be checked against the restrictions in the HEADERS of the accepted certificates, not only against the list
+  in the cover file.  cover_split.py does both: (a) on cover_10_12_13_19.json: no malformed constraint, and every atom (one bin
+  for tile 0 and tile 5, or 3 and 8, and one side for each of four half-planes; 1,166,400 atoms per tree) satisfies a listed
+  piece; (b) with --certified, a piece counts only if I hold an accepted certificate whose RHALF/RBINS lines equal my own
+  translation of the piece.
+- Section 5 and 7 together: several RBINS lines of one tile give the UNION of their ranges.  A piece that combined an angle
+  window of a tile with a further set of bins of the same tile would therefore be restricted to the union, not to the
+  intersection that the chain construction of Section 7 intends.  This would be sound (the certificate would then prove
+  its statement for more families), and it does not occur: no piece of cover_10_12_13_19.json has two bin restrictions
+  on one tile.  cover_split.py models the header semantics (union per tile, every RHALF line imposed).
+- Controls (logs\controls_leaf_restr.log): the tree checker accepts a piece whose restrictions were made stronger
+  (one of two RBINS lines of a tile deleted, an RBINS line moved to another tile, a lowered RHALF constant) and rejects
+  every weakened one.  Hence the cover must be checked on the restriction lines of the accepted certificates.
