@@ -15,7 +15,7 @@ Each lower bound is strict: the proof shows that no packing of 26 unit squares h
 | s(26) > 28/5 | 5.60 | complete, as above |
 | s(26) = (7 + 3 sqrt 2)/2 | 5.62132 | all 13,755 cases of the board of side 28107/5000 closed by exact checkers, independent re-check complete on 26 November at 15:58; Lean facts in production (counts at the time of the refresh in `records/STATE_AT_REFRESH.json`); no outside review yet |
 
-Counts that are still moving are in `records/STATE_AT_REFRESH.json`, written at the time of the refresh, and in `docs/REPORT_2026-11-26.md` (report of 15:05).
+Counts that are still moving are in `records/STATE_AT_REFRESH.json`, written at the time of the refresh, and in `docs/REPORT_2026-11-26.md` (report of 16:00).
 
 ## How the proof works
 
