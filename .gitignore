@@ -1,5 +1,8 @@
 scripts/scrub_terms.local.txt
 build/
+.lake/
+*.olean
+*.ilean
 *.exe
 *.o
 __pycache__/
