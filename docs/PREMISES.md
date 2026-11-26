@@ -28,7 +28,7 @@ This checklist follows the four preconditions that the tracker's verification gu
 - **One certificate.** The tree is consumed exactly, every branch ends in a leaf, and all arithmetic is exact (S67, S69). The set of used marks must be a subset of the assigned marks and disjoint from the unowned set (S22). The re-check additionally requires the used set to equal the complement of the unowned set (`recheck/RESULTS.md`, Setup); the specification does not require equality.
 - **One board.** Every one of the 27,405 sets must lie in the orbit of a case with an accepted certificate (S77). For the three lower boards `data/cases_<board>.csv` has 13,755 accepted rows covering 27,405 of 27,405 sets (output of `data/recount.py`). The header of each certificate must equal the board (S111); the cover check does not test this, and the independent re-check compares the regenerated file's hash with the record instead.
 - **Trees split into pieces.** The pieces of a statement must cover it; for the cases treated in pieces the cover is checked by `recheck/trees/cover_bins.py` and `independent_check/cover_split.py` (`recheck/RESULTS.md`, finding 6), and in Lean by `coverOK2_spec`. `docs/LEAF_SPEC.md` (L102) still says that no program of its author checks the cover; that sentence predates these checks.
-- **Board of side 28107/5000.** Not complete: see `claims.yaml` and `records/STATE_AT_REFRESH.json`.
+- **Board of side 28107/5000.** Complete at the level of the exact checkers: the re-check's table has 13,704 excluded cases and 51 cases of the side argument, 13,755 orbits with none missing (`recheck/L0_tally.json`, `recheck/count_L0_final_output.txt`). The pieces of six cases follow the rule of `docs/PIECES_SPEC.md`.
 
 ## Labelling
 

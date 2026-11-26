@@ -18,6 +18,7 @@ Reads forced/grid_fnodes.jsonl and forced/local_nodes.jsonl (records), forced/sp
 Writes forced/classes_h1.json and forced/classes_h1.md.
 """
 import glob
+import hashlib
 import re
 import itertools
 import json
@@ -52,6 +53,24 @@ def kept_old(r):
             return None
         d.setdefault(int(w[1]), set()).update(a for a in range(270) if o2n[a][0] >= lo and o2n[a][1] <= hi)
     return d
+
+
+_SPECS = {}
+
+
+def spec_of(problem):
+    if problem not in _SPECS:
+        _SPECS[problem] = json.load(open(os.path.join(HERE, 'specs', problem + '.json')))
+    return _SPECS[problem]
+
+
+def block_sha(fmt, rows):
+    """SHA-256 of a header block (MARKS or GRID) written one row per line, as cert_headers.py hashes it"""
+    return hashlib.sha256(chr(10).join(fmt % tuple(x) for x in rows).encode()).hexdigest()
+
+
+# the marks of the board: those of f1's problem file of class (10,12,13,19)
+REF_MARKS = block_sha('%s %s', json.load(open(os.path.join(os.path.dirname(HERE), 'specs', 'c10_12_13_19_family_ext_n6.json')))['marks_exact'])
 
 
 def cover_sets(ks):
@@ -89,7 +108,15 @@ def main():
         if (r.get('cont') or 0) == 0:
             return 'hleaves=0' in e1
         v = leafv.get(r['tag'])
-        return bool(v and v.get('leafcheck_proved') and v.get('leaves') == r.get('cont') and v.get('leafcheck_verified') == v['leaves'] and v.get('d1_verified') == v['leaves'])
+        if not (v and v.get('leafcheck_proved') and v.get('leaves') == r.get('cont') == v.get('hleaves_in_e1_line') and v.get('leafcheck_verified') == v['leaves'] and v.get('d1_verified') == v['leaves']):
+            return False
+        # the node states that were verified are those of the checker run of this record: the final line of the
+        # verified copy (forced/chk_e1/<tag>.chk) is the checker line of the record
+        cp = os.path.join(HERE, 'chk_e1', r['tag'] + '.chk')
+        if not os.path.exists(cp) or os.path.getsize(cp) != v.get('size'):
+            return False
+        last = [ln for ln in open(cp).read().splitlines() if ln.startswith(('ACCEPT', 'REJECT'))]
+        return bool(last) and ' '.join(last[-1].split())[:600] == ' '.join(e1.split())[:600]
     # header facts of the certificate files, by SHA-256 of the file (cluster files and files of local runs)
     headers = {}
     for hp in (os.path.join(HERE, 'grid_fheaders.json'), os.path.join(HERE, 'local_fheaders.json')):
@@ -115,6 +142,9 @@ def main():
         info = json.load(open(f))
         un = info['unassigned']
         pat = {p['problem']: p for p in info['patterns']}
+        for p in info['patterns']:           # a pattern names fifteen pairwise distinct assigned marks
+            assert len(p['role_mark']) == 15 and len(set(p['role_mark'])) == 15 and not set(p['role_mark']) & set(un), ('bad role map', un, p['letter'])
+            assert p['h'] == spec_of(p['problem'])['h'] and [spec_of(p['problem'])['role_mark'][str(k)] for k in (0, 1, 3, 4, 6, 7, 9, 10, 12, 14, 15, 16, 18, 22, 24)] == p['role_mark']
         groups = {}
         stp = {}                 # pieces of one statement tree (piece names q...): (problem, sel) -> records
         for t, r in recs.items():
@@ -124,6 +154,8 @@ def main():
                 base = r['problem'] if r['problem'] in pat else re.sub(r'_[a-z0-9]+$', '_n6', r['problem'])
                 if base not in pat or (r['K'] == 270) != (base == r['problem']):
                     continue
+                # a piece on a banded grid must be a tree of the same pattern: same symmetry and role marks
+                assert spec_of(r['problem'])['h'] == spec_of(base)['h'] and spec_of(r['problem'])['role_mark'] == spec_of(base)['role_mark'], ('pattern differs', r['tag'])
                 r['_kept'] = kept(r.get('restriction_lines') or []) if r['K'] == 270 else kept_old(r)
                 if r['_kept'] is None:
                     continue
@@ -146,8 +178,16 @@ def main():
             uniform = len(lines) == 1
 
             def hdr(r):
+                # header facts read from the certificate file (cert_headers.py), compared with the board, the class,
+                # the grid of the problem file of the run and the restriction lines of the record
                 h = headers.get(r.get('cert_sha256'))
-                return h is not None and h.get('restriction_lines') == (r.get('restriction_lines') or []) and h.get('L') == ['L 28107/5000'] and h.get('RHO') == ['RHO 99999/200000']
+                if h is None or h.get('restriction_lines') != (r.get('restriction_lines') or []) or h.get('L') != ['L 28107/5000'] or h.get('RHO') != ['RHO 99999/200000']:
+                    return False
+                sp = spec_of(r['problem'])
+                tl = [m for m in range(30) if m not in un]
+                return (sp['tiles'] == tl and h.get('TILES') == ['TILES 26 ' + ' '.join(map(str, tl))] and h.get('ASSIGNED') == ['ASSIGNED 26 ' + ' '.join(map(str, tl))]
+                        and h.get('n_marks') == 30 and h.get('marks_sha256') == REF_MARKS == block_sha('%s %s', sp['marks_exact'])
+                        and h.get('n_grid') == sp['K'] + 1 and h.get('grid_sha256') == block_sha('%d %d', sp['grid']))
             excl = [r for r in trees.values() if r.get('engine_result') == 'EXCLUDED' and (r.get('cont') or 0) == 0 and proved(r)]
             is_excl_piece = piece in ('pX', 'pN')
             n_closed = sum(1 for r in trees.values() if r.get('engine_result') in ('EXCLUDED', 'CLOSED'))

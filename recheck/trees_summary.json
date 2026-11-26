@@ -101,20 +101,20 @@
   "n_classes_with_8_unrestricted_statement_trees_accepted": 25
  },
  "h1": {
-  "certificates": 209,
+  "certificates": 225,
   "verdicts": {
-   "ACCEPT": 209
+   "ACCEPT": 225
   },
   "classes": 10,
-  "H_leaves": 930,
-  "E_leaves": 5544,
-  "splits": 6265,
-  "cuts": 212035944,
-  "with_restriction_lines": 163,
-  "with_splits": 169,
+  "H_leaves": 1078,
+  "E_leaves": 6027,
+  "splits": 6880,
+  "cuts": 238390576,
+  "with_restriction_lines": 179,
+  "with_splits": 185,
   "sha_in_producer_record": {
-   "yes": 208,
-   "no": 1
+   "yes": 219,
+   "no": 6
   },
   "classes_with_8_unrestricted_statement_trees_accepted": [
    "(7,14,15,16)",
@@ -125,7 +125,7 @@
  },
  "not_accepted": [],
  "leaf_files": {
-  "f2_h1_complete": 409,
+  "f2_h1_complete": 425,
   "copied_now": 0,
   "name_clash_with_different_content": [],
   "not_consistent": [],

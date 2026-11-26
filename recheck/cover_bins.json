@@ -1,8 +1,7 @@
 {
  "classes_with_accepted_trees": 73,
  "by_status": {
-  "covered": 71,
-  "NOT covered": 1,
+  "covered": 72,
   "covered by the certificates without restriction lines and e1 cover_split.py for statement 1,2": 1
  },
  "covered": [
@@ -41,6 +40,7 @@
   "(7,14,15,16)",
   "(7,14,15,18)",
   "(7,14,16,21)",
+  "(7,15,16,19)",
   "(7,16,19,21)",
   "(8,10,11,13)",
   "(8,10,11,14)",
@@ -79,14 +79,7 @@
   "(12,13,14,15)",
   "(13,14,15,16)"
  ],
- "not_covered": [
-  [
-   "(7,15,16,19)",
-   164,
-   720,
-   "cells"
-  ]
- ],
+ "not_covered": [],
  "not_checked": [],
  "covered_with_qualification": [
   [
@@ -94,5 +87,5 @@
    "covered by the certificates without restriction lines and e1 cover_split.py for statement 1,2"
   ]
  ],
- "headers_read": 222
+ "headers_read": 226
 }

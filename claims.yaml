@@ -57,18 +57,20 @@ claims:
 
   - id: exact-value
     statement: "s(26) = (7 + 3 sqrt(2))/2"
-    status: not complete
+    status: "complete at the level of the exact checkers; Lean facts in production"
     upper_half: "Friedman's packing of side (7 + 3 sqrt(2))/2; Lean theorem packs_26_U in lean/Sq26Lean/Known/Packs26.lean; exact coordinates in search/a1_local/"
-    lower_half: "every case on the board of side 28107/5000 is either excluded or shown to admit only packings of side at least (7 + 3 sqrt(2))/2; Lean theorems s26 and packs_26_iff in lean/Final/S26.lean, under three hypotheses"
-    missing:
-      - "case (7,15,16,19): one of its eight statements is unproved (docs/REPORT_2026-11-26.md; open_case/RESULTS.md)"
-      - "the independent re-check of the board of side 28107/5000 is unfinished (recheck/RESULTS.md; recheck/L0_tally.json at the time of the refresh)"
-      - "the Lean exclusion facts are incomplete and no Lean tree fact is compiled, so the hypotheses hex and htree of s26 are still needed (lean/LEAN_README.md, lean/STATUS_L1_trees.md, lean/FACTS_STATUS.md)"
-      - "the hypothesis hopen of s26 lists the cases (5,13,14,22) and (7,15,16,19) in lean/Final/S26.lean as copied; the report of 15:05 records (5,13,14,22) as closed outside Lean"
+    lower_half: "all 13,755 cases of the board of side 28107/5000 are closed: 13,704 are excluded and 51 admit only packings of side at least (7 + 3 sqrt(2))/2; the independent re-check of the whole board finished on 26 November 2026 at 15:58 (docs/REPORT_2026-11-26.md; recheck/L0_tally.json; recheck/count_L0_final_output.txt)"
+    lean: "theorems s26 and packs_26_iff in lean/Final/S26.lean hold under hypotheses that list the cases without a compiled fact; counts at the time of the refresh are in records/STATE_AT_REFRESH.json (lean_exclusion_facts)"
+    not_done:
+      - "the Lean facts are incomplete; until they compile, the statement rests on the exact checkers outside Lean"
+      - "404 exclusion certificates with a split on the board of side 28107/5000, and almost all tree certificates, rest on the independent checker alone until their Lean facts compile (REVIEW_GUIDE.md)"
+      - "six cases are proved in pieces under the piece-and-pattern rule of docs/PIECES_SPEC.md, which no second party has read"
+      - "the last two cases were closed and re-checked within about three hours of the re-check's end (closed at 14:56 and 15:43; re-check finished at 15:58)"
+      - "no outside review, human or of another model family, has taken place"
     checkers_of_record:
       - {name: e1check, for: exclusion certificates}
       - {name: e1check2, source: independent_check/e1check2.cpp, for: "trees of the side argument, together with a leaf verifier"}
-      - {name: "leafcheck.py and d2_chk.py", for: "containment leaves (endgame/leafcheck.py, endgame/review/)"}
+      - {name: "leafcheck.py and the leaf reviewer's d2_chk.py", for: "containment leaves (endgame/leafcheck.py, endgame/review/)"}
       - {name: sqcheck and the Lean tree checker, for: "facts compiled in Lean (native_decide)"}
     replay: "no single command yet; see docs/REPLAY.md"
 

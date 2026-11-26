@@ -1,27 +1,27 @@
 # Facts for the board L0 = 28107/5000: status of the cluster production (agent L3)
 
-Written by `<local path>` on 26 November 2026 at 15:38. cluster folder: `<cluster work folder>/l3_facts/master`. Facts on this PC: `<local path>` (copied and verified by `lean_L3\sync_facts.py`).
+Written by `<local path>` on 26 November 2026 at 15:50. cluster folder: `<cluster work folder>/l3_facts/master`. Facts on this PC: `<local path>` (copied and verified by `lean_L3\sync_facts.py`).
 
 ## Question and answer
 
 The question is how many of the per-class facts of board L0 exist. A fact is the Lean module `Classes_master.C_a_b_c_d`, which proves `classOKStr masterBoard (a, b, c, d) text = true` by `native_decide` (checker run as native code) for the regenerated certificate of the class, after its SHA-256 was found equal to the recorded one.
 
-2896 of 13704 submitted classes have a compiled fact, and 0 classes have a failure.
+3003 of 13704 submitted classes have a compiled fact, and 0 classes have a failure.
 
 ## Numbers
 
 | item | value |
 |---|---|
 | classes submitted (12,788 of c1 sweep: arrays 3324842, 3324879, 3324891 and, in short batches, 3324906 to 3324909; 896 of c4 and c5: arrays 3324855, 3324894, 3324897, 3324942; 20 very large classes of c5: 3324882 and, on the long queue, 3324943 to 3324945) | 13704 |
-| facts compiled (`status=OK fmt=2`) | 2896 |
+| facts compiled (`status=OK fmt=2`) | 3003 |
 | failures (files kept on the cluster) | 0 |
-| CPU-hours used by the compiled facts (regeneration and lean) | 176.2 |
-| seconds per fact: median, 90 percent, maximum | 123, 584, 2715 |
-| compressed .olean files on the cluster | 6.2 GB |
-| array tasks of this production running, pending | 78, 3613 |
-| facts per hour, from the result files of the last 30 and of the last 10 minutes | 394, 252 |
+| CPU-hours used by the compiled facts (regeneration and lean) | 186.3 |
+| seconds per fact: median, 90 percent, maximum | 124, 600, 2715 |
+| compressed .olean files on the cluster | 6.5 GB |
+| array tasks of this production running, pending | 101, 3554 |
+| facts per hour, from the result files of the last 30 and of the last 10 minutes | 370, 552 |
 | first one-hour batch of array 3324842 ended at (of 0 ended so far) | none yet |
-| expected end (estimate of 1500 CPU-hours for all submitted classes, less the hours used, at the tasks now running) | 27 Nov 08:36 |
+| expected end (estimate of 1500 CPU-hours for all submitted classes, less the hours used, at the tasks now running) | 27 Nov 04:51 |
 
 ## Batches and restarts
 

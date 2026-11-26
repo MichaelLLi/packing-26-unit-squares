@@ -1,6 +1,6 @@
 # Status of the classes at U + 2.504e-4 handled by agent h1
 
-Written by `forced/class_report.py` at 15:47:17 (clock of this PC) from the records `forced/grid_fnodes.jsonl` and `forced/local_nodes.jsonl`.
+Written by `forced/class_report.py` at 15:56:26 (clock of this PC) from the records `forced/grid_fnodes.jsonl` and `forced/local_nodes.jsonl`.
 
 Rules. The checker of record is `e1check2`. A certificate (one tree) is proved when `e1check2` accepts it and every containment leaf is verified, on the node states that `e1check2` wrote, by f1's `leafcheck.py` and by d1's verifier `d2_chk.py`. A piece with a pattern is closed when the eight statements (4 corners, groups 1 and 2) of the pattern are proved under the restriction lines of the piece; a statement is proved by its whole tree or by pieces of the tree that are all proved and keep every signature. An exclusion piece is closed when one certificate without containment leaf is proved under its restriction lines. A class is closed when every signature (one angle bin for each restricted tile) is kept by a closed piece. The statement names are corner,group with corners 0 = south-west, 1 = south-east, 2 = north-west, 3 = north-east. The column of `checker_f1` is a comparison and decides nothing.
 

@@ -1,12 +1,12 @@
 # Overview of the proof for 26 unit squares
 
-This overview is for a reader who wants to follow the argument before reading the specifications and the programs. It is built from `docs/REPORT_2026-11-26.md`, `docs/SPEC.md`, `docs/LEAF_SPEC.md`, `docs/LEMMA.md` and `docs/EXACT_VALUE.md`. Counts that are still moving are those of the report of 26 November 2026, 15:05.
+This overview is for a reader who wants to follow the argument before reading the specifications and the programs. It is built from `docs/REPORT_2026-11-26.md`, `docs/SPEC.md`, `docs/LEAF_SPEC.md`, `docs/LEMMA.md` and `docs/EXACT_VALUE.md`. Counts are those of the report of 26 November 2026 in the version current at the refresh; the Lean counts are in `records/STATE_AT_REFRESH.json`.
 
 ## Question and answer
 
 The question is the value of s(26), the smallest side of a square that holds 26 unit squares whose interiors are pairwise disjoint. Before this work the known bracket was 1111/200 <= s(26) <= U, where U = (7 + 3 sqrt(2))/2 = 5.62132 is the side of Friedman's packing of 1997.
 
-The answer has two parts. First, 26 unit squares do not fit in a square of side 1113/200, 279/50 or 28/5, so s(26) > 5.60; this closes 68 per cent of the published gap. Second, s(26) = U holds if one remaining case closes: on a board of side slightly above U, 13,754 of 13,755 cases are closed, and one case has one of its eight statements unproved. No search found a packing below U.
+The answer is s(26) = U, established by exact checkers with an independent re-check, and not yet by a complete machine-checked proof. On a board of side slightly above U, all 13,755 cases are closed: 13,704 contain no packing, and the other 51 admit only packings of side at least U. The independent re-check of the whole board finished on 26 November 2026 at 15:58. On the way, the proof gives the lower bounds s(26) > 1113/200, 279/50 and 28/5, which do not depend on the side argument. No search found a packing below U.
 
 ## Setup
 
@@ -40,7 +40,7 @@ The side argument proves that every packing of a case has side at least U. It re
 
 The side argument applies the lemma through a search tree, one tree per statement. A case is split into eight statements (four corners of the board and two groups of hypotheses), and each statement is proved by a tree in the same format as an exclusion certificate. A leaf of such a tree either excludes a region, as in Step 2, or verifies on its region the hypotheses of the lemma for a pattern, which assigns the lemma's 15 roles to marks (`docs/LEAF_SPEC.md`). The trees are checked exactly by the independent tree checker, and the leaves that verify the lemma's hypotheses are checked by two separate programs.
 
-The side argument has closed 50 of the 51 cases. For 49 cases the independent tree checker accepted every tree and 3,335 leaves were verified with no failure; case (5,13,14,22) closed at 14:57, with 29 certificates accepted and 148 leaves verified by two programs, and its independent cover check pending.
+The side argument has closed all 51 cases. For each, the independent tree checker accepted every tree, the cover of the case by the accepted trees is complete, and every leaf that verifies the lemma's hypotheses was verified by the leaf reviewer's program. Six of the 51 cases are proved in pieces, each piece restricted to a range of angle intervals, and three of them use more than one pattern; the rule that makes such pieces add up to a proof is specified in `docs/PIECES_SPEC.md`.
 
 ## Step 5: the irrational side and smaller boards
 
@@ -48,12 +48,12 @@ The exact value needs an argument at the irrational side U, which no rational bo
 
 ## Step 6: assembly in Lean
 
-The Lean project in `lean/` states the result as `packs_26_iff : forall L, Packs 26 L <-> U <= L` and `s26 : sInf {L | Packs 26 L} = U` in `lean/Final/S26.lean`. The known packing, the lemma, the mark property, the framework and the soundness of both checkers are proved on the three standard axioms. What remains are three hypotheses: checker runs for the exclusion cases without a compiled fact, checker runs for the tree cases without a compiled fact, and the statement for the open cases. At 14:50, 2,435 of 13,704 exclusion facts were compiled with no failure, and the production is expected to finish at about 03:00 on 27 November.
+The Lean project in `lean/` states the result as `packs_26_iff : forall L, Packs 26 L <-> U <= L` and `s26 : sInf {L | Packs 26 L} = U` in `lean/Final/S26.lean`. The known packing, the lemma, the mark property, the framework and the soundness of both checkers are proved on the three standard axioms. What remains are hypotheses that list the cases without a compiled fact: checker runs for the exclusion cases, checker runs for the tree cases, and, in the copied `S26.lean`, the statement for the two cases that were closed last. The facts are compiled in a production that runs into 27 November; the counts at the time of the refresh are in `records/STATE_AT_REFRESH.json`.
 
-## The open case
+## The last two cases
 
-One case is open. In case (7,15,16,19), seven of the eight statements are proved, and the accepted pieces of the eighth cover about 31 per cent of its region. The unproved part is a region in which an inner square is tilted by 22 to 34 degrees beside a nearly axis-parallel corner square. One possible explanation is that this region has little slack and needs finer angle intervals; the other is that it contains a packing below U. Until the region is closed, it is the one place where a better packing could sit.
+The last two cases needed finer angle intervals rather than a new argument. Cases (5,13,14,22) and (7,15,16,19) closed at 14:56 and 15:43 on 26 November. In the last one the search had stalled where an inner square sits at 45 to 62 degrees beside a nearly axis-parallel corner square; with those angle intervals cut in three, the stalled pieces closed in 5 to 7 search nodes. Searches confined to the stalled region found no side below U, the smallest being U + 0.000250 (`docs/REPORT_2026-11-26.md`). Thus, the region had little slack and did not hide a better packing.
 
 ## Limitations
 
-Every program, proof and audit was produced by Claude models working as agents, so the diversity of authorship is low, and no human or outside party has reviewed any of it. The compiled Lean facts use `native_decide`, which trusts the Lean compiler in addition to the kernel, and until the facts are complete the Lean statement rests on runs of the checkers outside Lean. The searches for a better packing are heuristic and do not exclude a packing that is much harder to reach than the calibrated records. The specifications leave some formats to the source files; `docs/PREMISES.md` lists them.
+Every program, proof and audit was produced by Claude models working as agents, so the diversity of authorship is low, and no human or outside party has reviewed any of it. The piece-and-pattern rule of `docs/PIECES_SPEC.md` has been read by no second party, and 404 exclusion certificates with a split on the board of side 28107/5000, together with almost all tree certificates, rest on the independent checker alone until their Lean facts compile. The compiled Lean facts use `native_decide`, which trusts the Lean compiler in addition to the kernel, and until the facts are complete the Lean statement rests on runs of the checkers outside Lean. The searches for a better packing are heuristic and do not exclude a packing that is much harder to reach than the calibrated records. The specifications leave some formats to the source files; `docs/PREMISES.md` lists them.

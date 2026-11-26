@@ -537,6 +537,6 @@
   "source": "c1_exclusion/cfg_n26master_56214_10000.json",
   "cases_file": "data/cases_28107_5000.csv",
   "cases_with_first_record": 12690,
-  "cases_with_independent_accept": 13703
+  "cases_with_independent_accept": 13704
  }
 }

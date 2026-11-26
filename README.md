@@ -2,7 +2,7 @@
 
 A reviewer should start with [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md), which states what is claimed, what each claim rests on, where to attack first and what each check costs. A reader's account of the proof is [`docs/PROOF_OVERVIEW.md`](docs/PROOF_OVERVIEW.md).
 
-This repository contains computer-assisted proofs that 26 unit squares with disjoint interiors do not fit in a square of side 1113/200, 279/50 or 28/5, together with the programs, specifications, per-case records, reviews and Lean sources behind them, and the parts of a determination of s(26) that are still in progress. Here s(26) is the smallest side of a square that contains 26 unit squares with disjoint interiors. The best known packing has side U = (7 + 3 sqrt 2)/2 = 5.62132 (Friedman, 1997). The lower bound recorded by the tracker of the Squares Project is 1111/200 = 5.555.
+This repository contains computer-assisted proofs that 26 unit squares with disjoint interiors do not fit in a square of side 1113/200, 279/50 or 28/5, together with the programs, specifications, per-case records, reviews and Lean sources behind them, and a determination of s(26) = (7 + 3 sqrt 2)/2 that is complete at the level of the exact checkers and whose Lean facts are still compiling. Here s(26) is the smallest side of a square that contains 26 unit squares with disjoint interiors. The best known packing has side U = (7 + 3 sqrt 2)/2 = 5.62132 (Friedman, 1997). The lower bound recorded by the tracker of the Squares Project is 1111/200 = 5.555.
 
 ## Claims and status
 
@@ -13,7 +13,7 @@ Each lower bound is strict: the proof shows that no packing of 26 unit squares h
 | s(26) > 1113/200 | 5.565 | complete: 13,755 of 13,755 cases accepted by the independent checker with the recorded hash; cover of the 27,405 sets complete |
 | s(26) > 279/50 | 5.58 | complete, as above |
 | s(26) > 28/5 | 5.60 | complete, as above |
-| s(26) = (7 + 3 sqrt 2)/2 | 5.62132 | not complete: case (7,15,16,19) is open; the independent re-check of the board of side 28107/5000 and the Lean facts are unfinished |
+| s(26) = (7 + 3 sqrt 2)/2 | 5.62132 | all 13,755 cases of the board of side 28107/5000 closed by exact checkers, independent re-check complete on 26 November at 15:58; Lean facts in production (counts at the time of the refresh in `records/STATE_AT_REFRESH.json`); no outside review yet |
 
 Counts that are still moving are in `records/STATE_AT_REFRESH.json`, written at the time of the refresh, and in `docs/REPORT_2026-11-26.md` (report of 15:05).
 

@@ -1,10 +1,10 @@
 # Status
 
-The copied files date from the last run of `scripts/refresh_from_workspace.py`; its time is in `records/COPIED_AT.txt`, and the counts it read from the working folders are in `records/STATE_AT_REFRESH.json`. Other agents were still writing in those folders at that time, so the copy lags the latest results. The coordinator's report of 15:05 is `docs/REPORT_2026-11-26.md`.
+The copied files date from the last run of `scripts/refresh_from_workspace.py`; its time is in `records/COPIED_AT.txt`, and the counts it read from the working folders are in `records/STATE_AT_REFRESH.json`. Other agents were still writing in those folders at that time, so the copy lags the latest results. The coordinator's report of the day, in the version current at the refresh, is `docs/REPORT_2026-11-26.md`.
 
 ## Claims
 
-The claims and what is missing for each are in `claims.yaml`. In brief, the bounds s(26) > 1113/200, 279/50 and 28/5 are complete on the independent checker; the exact value is not complete. The list of what is not done is in `docs/ISSUE_DRAFT.md`, Section 6, and in `REVIEW_GUIDE.md`.
+The claims and what is missing for each are in `claims.yaml`. In brief, the bounds s(26) > 1113/200, 279/50 and 28/5 are complete on the independent checker. For the exact value, all 13,755 cases of the board of side 28107/5000 are closed by exact checkers, and the independent re-check finished on 26 November at 15:58; the Lean facts are in production, with the counts at the time of the refresh in `records/STATE_AT_REFRESH.json`; no outside review has taken place. The list of what is not done is in `docs/ISSUE_DRAFT.md`, Section 6, and in `REVIEW_GUIDE.md`.
 
 ## Plan for review and filing
 

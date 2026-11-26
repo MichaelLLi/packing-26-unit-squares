@@ -15,7 +15,7 @@ One line per item of `SUBMISSION_NOTES.md`, Section 7, and per item of the relea
 | Premise checklist in the tracker's four headings | done | `docs/PREMISES.md` |
 | Machine-readable claim metadata | done; digests of the records are written by the refresh | `claims.yaml`, `records/STATE_AT_REFRESH.json` |
 | Separation of strict and non-strict statements | done | `README.md`, `claims.yaml` |
-| Exact-value claim: handling of the irrational side | done as a description; the claim itself waits for the final count (case (7,15,16,19), re-check of board 28107/5000, Lean facts) | `docs/EXACT_VALUE.md`, `claims.yaml` |
+| Exact-value claim: handling of the irrational side | done; all cases closed by exact checkers with the independent re-check complete at 15:58; the Lean counts wait for the end of the production | `docs/EXACT_VALUE.md`, `claims.yaml` |
 | Licence | done: MIT for code, CC BY 4.0 for documents and data; set by coordinator, owner may change to MIT only. The MIT text was written from memory and should be compared with the canonical text before filing | `LICENSE`, `LICENSE-docs`, `README.md` |
 | Credit and AI-assistance text | done: credit Michael Lingzhi Li, Harvard Business School (owner's decision); AI-assistance statement copied from the coordinator's draft, with bracketed items to confirm at filing | `README.md`, `docs/ISSUE_DRAFT.md`, `docs/AI_ASSISTANCE_DRAFT.md` |
 | Plain list of what is not done | done | `docs/ISSUE_DRAFT.md` (Section 6), `claims.yaml` (missing), `REVIEW_GUIDE.md` |
@@ -33,7 +33,8 @@ One line per item of `SUBMISSION_NOTES.md`, Section 7, and per item of the relea
 | Mark coordinates and case tables in plain files; recount without project scripts | done; `data/recount.py` run | `data/` |
 | `.gitattributes` without line-ending conversion; `.gitignore` for build products | done | `.gitattributes`, `.gitignore` |
 | Private-string search on tree and history | done; result below | `tests/private_strings.py` |
-| Final count of board 28107/5000 and of the Lean facts | waits for the final count | `records/STATE_AT_REFRESH.json` after a new refresh |
+| Final count of board 28107/5000 | done: 13,704 excluded and 51 by the side argument (e2's table, refreshed at 16:00; coordinator's count run by the refresh) | `recheck/L0_tally.json`, `recheck/count_L0_final_output.txt` |
+| Final count of the Lean facts | waits for the final count (production until early 27 November) | `records/STATE_AT_REFRESH.json` after a new refresh |
 
 ## Decisions for the owner
 

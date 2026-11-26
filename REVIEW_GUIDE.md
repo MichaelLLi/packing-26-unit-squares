@@ -1,7 +1,7 @@
 <!-- Copied by scripts/refresh_from_workspace.py from the coordinator's guide; workspace paths are replaced by repository paths. Counts and times are those of the guide at the time of the refresh. -->
 # Guide for an independent review of the result on 26 unit squares
 
-Written by the coordinating agent on 26 November 2026, 15:20. Status lines carry their time; the counts are still moving.
+Written by the coordinating agent on 26 November 2026, 15:20, and brought to the state of 16:00 after the last case closed. Status lines carry their time; the Lean counts are still moving.
 
 ## Purpose
 
@@ -16,7 +16,7 @@ Let s(26) be the smallest side of a square that contains 26 unit squares with pa
 | s(26) > 1113/200 = 5.565 | complete: 13,755 of 13,755 cases accepted by two exact checkers |
 | s(26) > 279/50 = 5.58 | complete: 13,755 of 13,755 accepted by the independent checker |
 | s(26) > 28/5 = 5.60 | complete: 13,755 of 13,755 accepted by the independent checker |
-| s(26) = U | not complete: 13,754 of 13,755 cases closed on the board of side 28107/5000; case (7,15,16,19) has one of eight statements unproved; the independent re-check of that board and the Lean facts are unfinished |
+| s(26) = U | complete at the level of the exact checkers at 15:58: on the board of side 28107/5000, 13,704 of 13,755 cases are excluded and 51 are closed by the side argument, on the records of the independent re-check, with no case left; the Lean facts are unfinished |
 
 The published bracket before this work was 1111/200 ≤ s(26) ≤ U.
 
@@ -46,7 +46,7 @@ The list is ordered by how much damage an error would do relative to how little 
 
 1. **The definitions.** If `lean/Sq26Lean/Defs.lean` does not state the intended problem, everything after it is beside the point. Check closedness of the squares, the meaning of disjoint interiors (`openSquare_eq_interior` is proved in `lean/Sq26Lean/Framework/Basic.lean`), the free angle, and that `sInf` is attained.
 2. **The hypotheses of the final theorem.** `lean/Final/S26.lean` carries three hypotheses that shrink as facts compile. Check that the lists `exRemaining`, `treeRemaining` and `openClasses` together with the compiled facts cover all 13,755 cases, and that no hypothesis is stronger than a checker run.
-3. **The pieces of the side argument.** A statement of a case is often proved in pieces, each restricted to a range of angle intervals by header lines, sometimes on two different angle grids. The check that the pieces cover the statement is the newest code in the project and the least reviewed. Statement 0,2 of case (5,13,14,22) is the hardest instance: one piece on a uniform grid and four on a banded grid.
+3. **The pieces of the side argument.** A statement of a case is often proved in pieces, each restricted to a range of angle intervals by header lines, sometimes on two different angle grids. The rule is specified in `docs/PIECES_SPEC.md`, written by its author on 26 November after the last case closed; that file lists its own doubts, marked "Not sure". Six of the 51 cases rest on this rule: (10,13,14,16), (10,13,16,19), (13,14,15,16), (7,10,16,19), (5,13,14,22) and (7,15,16,19). The rule and its proofs have been read by no second party. Two programs by different authors computed every cover (the author's enumeration of signatures and the independent re-check's exact comparison of angle intervals), and the Lean theorems `SideGE.of_pieces` and `classTreesOK2_sound` formalise it; the Lean facts for these six cases were not yet compiled at 16:00. The hardest instances are the last two cases, which mix a uniform grid of 270 intervals with banded grids of 522 and 526.
 4. **Rule 4 of the exclusion certificates.** The overlap rule removes a piece of one square's polygon when the square would overlap another square in every remaining pose. Its soundness needs the invariant in the union form of `docs/SPEC.md`, Section 9; the earlier wording was wrong at interval endpoints and was repaired after the independent audit.
 5. **The patterns.** In the side argument a pattern maps the 15 roles of the lemma to marks, after a board symmetry. Check that the eight statements of a pattern give the hypotheses of the lemma (`EightStatements.patternClosed`) and that several patterns for one case cover the case.
 6. **The lemma.** `docs/LEMMA.md` is a hand proof; `core_lemma` is its Lean proof. The lemma is false for 15 squares alone at distance 0.098 from the known family, so its hypotheses matter; check that the Lean hypotheses `CoreInBoard`, `CoreDisjoint` and `CoreHyp` are what the leaves verify.
@@ -78,9 +78,9 @@ A sample replay supports the records but does not establish a board. Only a comp
 
 ## What is not done
 
-- Case (7,15,16,19) is open. Until it closes, a packing below U inside it is not excluded.
-- The independent re-check of the board of side L0 is unfinished.
-- The Lean facts are incomplete, and the tree facts have not started compiling.
+- The last two cases, (5,13,14,22) and (7,15,16,19), were closed and re-checked within about three hours on 26 November. They have had less scrutiny than any other part.
+- Of the 13,704 exclusion certificates of the board of side L0, 404 contain a split step. They rest on the independent checker alone until their Lean facts compile, because the first checker is unsound after a split. The same holds for almost all tree certificates.
+- The Lean facts are incomplete: 3,009 of 13,704 exclusion facts and 1 of 51 tree facts at 15:51. The last exclusion fact is expected at about 08:00 on 27 November.
 - The build from scratch was measured on the sources of 13:07 and has not been repeated with the files added since.
 - The searches for a better packing are heuristic. They found nothing below U, and they do not prove that none exists.
 - No human has read any proof.
@@ -92,6 +92,8 @@ A sample replay supports the records but does not establish a board. Only a comp
 | specification of exclusion certificates | `docs/SPEC.md` |
 | lemma on 15 squares | `docs/LEMMA.md` |
 | tree and leaf format | `docs/LEAF_SPEC.md` |
+| pieces, patterns and banded grids | `docs/PIECES_SPEC.md` |
+| final table of the 13,755 cases | `recheck/L0_classes.csv`, counted by `recheck/count_L0_final.py` |
 | first checker, reference checker, engine | `exclusion/` |
 | independent checker and its audit notes | `independent_check/` |
 | independent re-check and counts | `recheck/` |

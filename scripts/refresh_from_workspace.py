@@ -43,6 +43,8 @@ MANIFEST = [
     ('docs', 'coordinator', ['REPORT_2026-11-26.md', 'AI_ASSISTANCE_DRAFT.md']),
     ('docs', 'c1_exclusion', ['SPEC.md']),
     ('docs', 'f1_endgame', ['LEAF_SPEC.md']),
+    ('docs', 'h1_open_piece', ['PIECES_SPEC.md']),
+    ('recheck', 'coordinator', ['count_L0_final.py']),
     ('docs', 'b2_core_lemma', ['LEMMA.md']),
     ('exclusion', 'c1_exclusion', ['README.md', 'RESULTS.md', 'SPEC.md', 'engine_v1.cpp', 'engine.cpp', 'engine_v2.cpp',
                                    'checker_fast.cpp', 'checker.py', 'coverage.py', 'sqlib.py', 'prove.py', 'summarize.py',
@@ -366,7 +368,9 @@ GUIDE_MAP = [
     ('Final\\S26.lean', 'lean/Final/S26.lean'), ('Sq26Lean\\Defs.lean', 'lean/Sq26Lean/Defs.lean'),
     ('Defs.lean', 'lean/Sq26Lean/Defs.lean'), ('Sq26Lean\\Framework\\', 'lean/Sq26Lean/Framework/'),
     ('Framework\\Basic.lean', 'lean/Sq26Lean/Framework/Basic.lean'),
-    ('LEAN_README.md', 'lean/LEAN_README.md'), ('leafcheck.py', 'endgame/leafcheck.py'), ('d2_chk.py', 'endgame/review/d2_chk.py'),
+    ('LEAN_README.md', 'lean/LEAN_README.md'), ('PIECES_SPEC.md', 'docs/PIECES_SPEC.md'),
+    ('sq26\h1_open_piece\PIECES_SPEC.md', 'docs/PIECES_SPEC.md'), ('sq26\coordinator\count_L0_final.py', 'recheck/count_L0_final.py'),
+    ('count_L0_final.py', 'recheck/count_L0_final.py'), ('leafcheck.py', 'endgame/leafcheck.py'), ('d2_chk.py', 'endgame/review/d2_chk.py'),
     ('memo_split.cert', 'tests/certificates/splitset/memo_split.cert'), ('checker.py', 'exclusion/checker.py'),
 ]
 GUIDE_EXTRA = """
@@ -480,6 +484,18 @@ def write_state(recs):
     open(os.path.join(REPO, 'records', 'STATE_AT_REFRESH.json'), 'w', newline='\n').write(json.dumps(st, indent=1) + '\n')
 
 
+def run_count():
+    """Run the coordinator's count of the final table of board 28107/5000 (read-only) and keep its output."""
+    import subprocess
+    src = os.path.join(WS, 'coordinator', 'count_L0_final.py')
+    if not os.path.exists(src):
+        return
+    r = subprocess.run([sys.executable, src], capture_output=True, text=True, cwd=os.path.dirname(src))
+    stamp = datetime.datetime.now().astimezone().strftime('%Y-%m-%d %H:%M %Z')
+    out = '# output of count_L0_final.py, run by the refresh at %s (exit code %d)\n' % (stamp, r.returncode) + r.stdout + r.stderr
+    open(os.path.join(REPO, 'recheck', 'count_L0_final_output.txt'), 'w', newline='\n').write(scrub_text(out))
+
+
 def main():
     skipped = []
     copied = copy_manifest(skipped)
@@ -490,6 +506,7 @@ def main():
     recs = pack_records()
     boards = build_data()
     build_guide()
+    run_count()
     write_state(recs)
     stamp = datetime.datetime.now().astimezone().strftime('%Y-%m-%d %H:%M %Z')
     open(os.path.join(REPO, 'records', 'COPIED_AT.txt'), 'w', newline='\n').write('Files copied from the working folders at %s (local time of the copying machine).\n' % stamp)
