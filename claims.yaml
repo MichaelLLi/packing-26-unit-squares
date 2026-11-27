@@ -60,13 +60,13 @@ claims:
 
   - id: exact-value
     statement: "s(26) = (7 + 3 sqrt(2))/2"
-    status: "complete at the level of the exact checkers; Lean facts in production"
+    status: "complete at the level of the exact checkers and in Lean: all 13,755 per-case facts compiled on 27 November 2026 (native_decide); no human review"
     upper_half: "Friedman's packing of side (7 + 3 sqrt(2))/2; Lean theorem packs_26_U in lean/Sq26Lean/Known/Packs26.lean; exact coordinates in search/a1_local/"
     lower_half: "all 13,755 cases of the board of side 28107/5000 are closed: 13,704 are excluded and 51 admit only packings of side at least (7 + 3 sqrt(2))/2; the independent re-check of the whole board finished on 26 November 2026 at 15:58 (docs/REPORT_2026-11-26.md; recheck/L0_tally.json; recheck/count_L0_final_output.txt)"
-    lean: "theorems s26 and packs_26_iff in lean/Final/S26.lean hold under hypotheses that list the cases without a compiled fact; counts at the time of the refresh are in records/STATE_AT_REFRESH.json (lean_exclusion_facts)"
+    lean: "theorems s26 and packs_26_iff in lean/Final/S26.lean hold with no hypothesis since 27 November 2026: each of the 13,704 excluded cases and each of the 51 cases of the side argument has a compiled fact, and the file contains the cover test over all 13,755 cases (STATUS.md; lean_facts/records). The per-case facts are proved by native_decide; the compiled fact files are not in the repository"
     not_done:
-      - "the Lean facts are incomplete; until they compile, the statement rests on the exact checkers outside Lean"
-      - "404 exclusion certificates with a split on the board of side 28107/5000, and almost all tree certificates, rest on the independent checker alone until their Lean facts compile (REVIEW_GUIDE.md)"
+      - "the per-case Lean facts are proved by native_decide, which trusts the Lean compiler and the compiled checker code in addition to the kernel; they were built once, on the project's machines, and no third party has rebuilt them"
+      - "the full replay of 26 to 27 November skipped 9 of the 51 cases of the side argument (stored certificates not on the checking PC, or task options missing from the records); these rest on the independent re-check and on their Lean facts (records/replay_summary_2026-11-27.json)"
       - "six cases are proved in pieces under the piece-and-pattern rule of docs/PIECES_SPEC.md; the outside review tested the rule and found it sound, and no one else has read it"
       - "the last two cases were closed and re-checked within about three hours of the re-check's end (closed at 14:56 and 15:43; re-check finished at 15:58)"
       - "no human has reviewed the work; a model of another family (GPT-6.2 Astra) reviewed the release on 26 November without replaying the production runs (REVIEW_ASTRA.md, docs/REVIEW_ASTRA_RESPONSE.md)"

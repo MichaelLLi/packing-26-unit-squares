@@ -15,9 +15,9 @@ Each lower bound is strict: the proof shows that no packing of 26 unit squares h
 | s(26) > 1113/200 | 5.565 | complete: 13,755 of 13,755 cases accepted by the independent checker with the recorded hash; cover of the 27,405 sets complete |
 | s(26) > 279/50 | 5.58 | complete, as above |
 | s(26) > 28/5 | 5.60 | complete, as above |
-| s(26) = (7 + 3 sqrt 2)/2 | 5.62132 | all 13,755 cases of the board of side 28107/5000 closed by exact checkers, independent re-check complete on 26 November at 15:58; Lean facts in production (counts at the time of the refresh in `records/STATE_AT_REFRESH.json`); no outside review yet |
+| s(26) = (7 + 3 sqrt 2)/2 | 5.62132 | all 13,755 cases of the board of side 28107/5000 closed by exact checkers, independent re-check complete on 26 November at 15:58; all 13,755 per-case Lean facts compiled on 27 November 2026, so `lean/Final/S26.lean` proves the value with no hypothesis left (`STATUS.md`; the facts use `native_decide`); reviewed by a model of another family, by no human |
 
-Counts that are still moving are in `records/STATE_AT_REFRESH.json`, written at the time of the refresh, and in `docs/REPORT_2026-11-26.md` (report of 16:00).
+The counts at the last refresh are in `records/STATE_AT_REFRESH.json`; the state at the time of the report is in `docs/REPORT_2026-11-26.md` (report of 16:00).
 
 ## How the proof works
 

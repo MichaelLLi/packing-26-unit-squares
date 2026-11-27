@@ -1,0 +1,599 @@
+{
+ "verdict": "PASS FOR THE CASES REPLAYED (some cases skipped)",
+ "counts": {
+  "cases_selected": 13755,
+  "excluded": {
+   "replayed": 13704,
+   "accepted": 13704,
+   "digest_equal": 13704,
+   "failed": 0,
+   "skipped": 0
+  },
+  "trees": {
+   "replayed": 450,
+   "accepted": 450,
+   "digest_equal": 450,
+   "failed": 0,
+   "skipped": 181
+  },
+  "classes_of_side_argument": {
+   "accepted": 42,
+   "failed": 0,
+   "skipped": 9
+  }
+ },
+ "wall_seconds": 30606.7,
+ "cpu_seconds_os_times": 3735.0,
+ "sum_of_case_wall_seconds": 354395.3,
+ "jobs": 12,
+ "classes": [
+  {
+   "kind": "class",
+   "case": "(5,8,11,17)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(5,8,16,17)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(5,8,17,22)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(5,11,14,17)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(5,11,17,19)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(5,13,14,22)",
+   "status": "skipped",
+   "reason": "29 of 29 trees could not be replayed (stored certificate absent)",
+   "trees": 29
+  },
+  {
+   "kind": "class",
+   "case": "(5,14,16,17)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(5,14,17,22)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(5,16,17,19)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(5,17,19,22)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(7,10,12,14)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(7,10,12,19)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(7,10,13,17)",
+   "status": "skipped",
+   "reason": "8 of 8 trees could not be replayed (no task options in the records)",
+   "trees": 8
+  },
+  {
+   "kind": "class",
+   "case": "(7,10,13,18)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(7,10,14,18)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(7,10,16,19)",
+   "status": "skipped",
+   "reason": "18 of 18 trees could not be replayed (stored certificate absent)",
+   "trees": 18
+  },
+  {
+   "kind": "class",
+   "case": "(7,12,14,15)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(7,12,14,21)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(7,12,15,19)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(7,12,19,21)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(7,13,15,17)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(7,13,15,18)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(7,14,15,16)",
+   "status": "skipped",
+   "reason": "12 of 12 trees could not be replayed (stored certificate absent)",
+   "trees": 12
+  },
+  {
+   "kind": "class",
+   "case": "(7,14,15,18)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(7,15,16,19)",
+   "status": "skipped",
+   "reason": "54 of 57 trees could not be replayed (stored certificate absent)",
+   "trees": 57
+  },
+  {
+   "kind": "class",
+   "case": "(8,10,11,17)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(8,10,13,17)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(8,10,13,18)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(8,10,14,17)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(8,10,14,18)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(8,10,16,17)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(8,11,15,17)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(8,11,16,17)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(8,15,16,17)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(10,11,14,17)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(10,11,17,19)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(10,12,13,14)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(10,12,13,18)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(10,12,13,19)",
+   "status": "skipped",
+   "reason": "32 of 109 trees could not be replayed (stored certificate absent)",
+   "trees": 109
+  },
+  {
+   "kind": "class",
+   "case": "(10,12,14,18)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(10,13,14,16)",
+   "status": "skipped",
+   "reason": "15 of 24 trees could not be replayed (stored certificate absent)",
+   "trees": 24
+  },
+  {
+   "kind": "class",
+   "case": "(10,13,14,17)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(10,13,14,18)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(10,13,16,19)",
+   "status": "skipped",
+   "reason": "1 of 18 trees could not be replayed (stored certificate absent)",
+   "trees": 18
+  },
+  {
+   "kind": "class",
+   "case": "(10,14,16,17)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(10,14,16,18)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(11,13,14,15)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(11,14,15,17)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(11,14,16,17)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(12,13,14,15)",
+   "status": "accepted",
+   "trees": 8,
+   "cover": {
+    "status": "covered",
+    "atoms": 1,
+    "atoms_not_covered": 0,
+    "first_atom_not_covered": null
+   }
+  },
+  {
+   "kind": "class",
+   "case": "(13,14,15,16)",
+   "status": "skipped",
+   "reason": "12 of 20 trees could not be replayed (stored certificate absent)",
+   "trees": 20
+  }
+ ],
+ "note": "summary of the full replay with scripts/reproduce_exact_value.py on the checking PC, started 26 November 2026 at 19:24; the per-case list of 14,335 entries is left out"
+}

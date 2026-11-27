@@ -60,7 +60,7 @@ Written by tools/gen_s26.py; do not edit.  Compile with `bash tools/mk_ext.sh Fi
 `Sq26.orbitReps`.  At the time of writing:
 
 * exclusion facts compiled: the classes of `Sq26.Facts.L0ex.all` (index of agent L3);
-* exclusion facts not yet compiled: the classes of `S26.exRemaining`;
+* exclusion facts not yet compiled: none;
 * tree classes with a compiled class fact: 51;
 * tree classes without one: 0 (`S26.treeRemaining`);
 * open classes: 0 (`S26.openClasses`).
@@ -88,27 +88,20 @@ def treeRemaining : List Quad :=
 /-- The classes that are not closed. -/
 def openClasses : List Quad := []
 
-/-- The exclusion classes without a compiled fact: the classes of `orbitReps` that are neither in
-the index of compiled exclusion facts nor in one of the three lists above. -/
-abbrev exRemaining : List Quad :=
-  Sq26.exRemaining Facts.L0ex.all (treeDone ++ treeRemaining ++ openClasses)
-
 end S26
 
 open Sq26 SqCheck Sq26.Tree
 
 /-- **26 unit squares fit in a square of side `L` exactly when `U ≤ L`.** -/
-theorem packs_26_iff
-    (hex : ExternalRun masterBoard S26.exRemaining) :
+theorem packs_26_iff :
     ∀ L : ℝ, Packs 26 L ↔ U ≤ L :=
-  packs_26_iff_of_facts Facts.L0ex.all S26.treeDone S26.treeRemaining S26.openClasses
-    Facts.L0ex.run S26.treeDone_run hex (ExternalTreeRun2.nil _) (fun _ h => absurd h List.not_mem_nil)
+  packs_26_iff_of_complete Facts.L0ex.all S26.treeDone S26.treeRemaining S26.openClasses
+    (by decide +kernel) Facts.L0ex.run S26.treeDone_run (ExternalTreeRun2.nil _) (fun _ h => absurd h List.not_mem_nil)
 
 /-- **The side of the smallest square that contains 26 unit squares is `(7 + 3 √2) / 2`.** -/
-theorem s26
-    (hex : ExternalRun masterBoard S26.exRemaining) :
+theorem s26 :
     sInf {L : ℝ | Packs 26 L} = U :=
-  sInf_packs_26_of_iff (_root_.packs_26_iff hex)
+  sInf_packs_26_of_iff (_root_.packs_26_iff)
 
 #check @_root_.packs_26_iff
 #check @s26
@@ -116,4 +109,3 @@ theorem s26
 
 -- the sizes of the lists
 #eval (Facts.L0ex.all.length, S26.treeDone.length, S26.treeRemaining.length, S26.openClasses.length)
-#eval S26.exRemaining.length
