@@ -1,6 +1,6 @@
 """bundle_tree.py -- check several small pieces of one tree in one process (agent L5, 26 November).
 
-usage: python3 bundle_tree.py SRC MODULE SMALL BUNDLE KEEP [MODPREFIX]
+usage: python3 bundle_tree.py SRC MODULE SMALL BUNDLE KEEP [MODPREFIX [CAP]]
 
 SRC is the folder that split_tree.py wrote for the tree MODULE (data module MODULE_d, piece modules MODULE_q<k>,
 assembly MODULE, MODULE.pieces.tsv).  A piece replays the root cuts of its tree, about 40 minutes for a tree on
@@ -8,6 +8,9 @@ the grid of 270 bins; for a small piece this is most of its time.  This script g
 bundles: a piece is small when its steps plus the cuts on its way are fewer than SMALL; small pieces are taken
 in the order of their numbers and a bundle is closed when it holds at least BUNDLE steps.  KEEP is a list of
 piece numbers separated by commas (or `-`) that stay as they are, because their walks run or are finished.
+With CAP > 0 the bundles are filled differently: pieces are added in order while the bundle stays at or below
+CAP steps, so that no bundle is much longer than the largest piece (used for trees on the finer grids, where
+the replay of the root cuts takes hours).
 
 Written:  SRC/MODPREFIX/MODULE_b<j>.lean   theorem ok : piecesCheckFast tc0 s0 [p<k>, ...] = true, by native_decide
           SRC/MODPREFIX/MODULE.lean        the assembly again: a bundled piece is taken from its bundle by
@@ -22,6 +25,7 @@ import sys, os, re
 
 src, mod, small, bund, keep = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
 modp = sys.argv[6] if len(sys.argv) > 6 else 'TreeFacts'
+cap = int(sys.argv[7]) if len(sys.argv) > 7 else 0       # with CAP > 0 a bundle holds at most CAP steps (a larger piece is alone)
 keep = set(int(x) for x in keep.split(',') if x.strip().isdigit())
 rows = [ln.rstrip('\n').split('\t') for ln in open(os.path.join(src, mod + '.pieces.tsv'))][1:]
 n = len(rows)
@@ -36,10 +40,15 @@ bundles = []; cur = []; tot = 0
 for k in range(n):
     if k in keep or size[k] >= small:
         continue
+    if cap > 0:
+        if cur and tot + size[k] > cap:
+            bundles.append(cur); cur = []; tot = 0
+        cur.append(k); tot += size[k]
+        continue
     cur.append(k); tot += size[k]
     if tot >= bund:
         bundles.append(cur); cur = []; tot = 0
-if len(cur) >= 2:
+if len(cur) >= 2 or (cap > 0 and cur):
     bundles.append(cur)
 where = {}
 for j, ks in enumerate(bundles):

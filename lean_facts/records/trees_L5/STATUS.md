@@ -1,24 +1,24 @@
 # Tree facts for the board L0 = 28107/5000: status of the cluster production (agent L5)
 
-Written by `<local path>` on 26 November 2026 at 18:43 (clock of this PC). Grid folder: `<cluster work folder>/l5_prod`.
+Written by `<local path>` on 26 November 2026 at 20:07 (clock of this PC). Grid folder: `<cluster work folder>/l5_prod`.
 
 ## Question and answer
 
 The question is how many of the 51 classes closed by lemma trees have their compiled class module on this PC. A class module is `TreeClass\C_a_b_c_d.olean`; it proves `classTreesFastOK masterBoard (a, b, c, d) D = true` from the facts of its group modules `TreeFacts\C_a_b_c_d_g<j>.olean`, each of which proves `treesCheckFast tc0 items = true` by `native_decide` (the checker run as native code) for a group of statement trees with a common beginning. The certificates are regenerated on the cluster with f1's engine, or taken from agent h1's store, and their SHA-256 are compared with the table of agent e2 before a fact is compiled.
 
-41 of 51 classes are delivered, and 0 classes have a failure.
+42 of 51 classes are delivered, and 0 classes have a failure.
 
 ## Numbers
 
 | item | value |
 |---|---|
 | classes in the scope | 51 |
-| classes delivered (class module on this PC, hashes of all .olean files equal to the cluster's) | 41 |
+| classes delivered (class module on this PC, hashes of all .olean files equal to the cluster's) | 42 |
 | classes with a failure (files kept on the cluster in `<cluster work folder>/l5_prod/work`) | 0 |
 | classes copied to this PC in this run | 0 |
-| seconds of wall time per finished class: smallest, largest | 2191, 5251 |
-| processor hours of the finished classes | 31.1 |
-| Grid tasks of this production by state | PEND 44, RUN 126 |
+| seconds of wall time per finished class: smallest, largest | 2191, 13546 |
+| processor hours of the finished classes | 34.6 |
+| Grid tasks of this production by state | PEND 116, RUN 127 |
 
 ## Classes
 
@@ -32,7 +32,7 @@ The question is how many of the 51 classes closed by lemma trees have their comp
 | C_5_13_14_22 | several groups | no result yet | | | | | | no |
 | C_5_14_16_17 | one group, regenerated | OK | 1 | 8 | 8/8 | 713, 2941, 9.12 | 661 | yes |
 | C_5_14_17_22 | one group, regenerated | OK | 1 | 8 | 8/8 | 799, 3439, 7.97 | 660 | yes |
-| C_5_16_17_19 | one group, regenerated | no result yet | | | | | | no |
+| C_5_16_17_19 | one group, regenerated | OK | 1 | 8 | 8/8 | 1158, 12372, 12.24 | 851 | yes |
 | C_5_17_19_22 | one group, regenerated | OK | 1 | 8 | 8/8 | 717, 2953, 8.53 | 655 | yes |
 | C_7_10_12_14 | one group, regenerated | OK | 1 | 8 | 8/8 | 690, 2960, 7.21 | 643 | yes |
 | C_7_10_12_19 | one group, regenerated | OK | 1 | 8 | 8/8 | 582, 2328, 6.48 | 644 | yes |
@@ -82,7 +82,7 @@ None.
 
 ## The table of facts and how to run one fact again
 
-`fact_records.tsv` has one line per fact of every delivered class (82 lines now): the class, the module, its kind (group, exclusion or class), the certificates of the module with corner, group, file name and SHA-256, the SHA-256 and size of the .olean, the cluster job, the host, wall seconds, CPU seconds, peak memory in KB, the first 16 digits of the SHA-256 of the 14 frozen Lean sources as they were on the cluster, and those of the generator `gen_class_facts.py`.
+`fact_records.tsv` has one line per fact of every delivered class (84 lines now): the class, the module, its kind (group, exclusion or class), the certificates of the module with corner, group, file name and SHA-256, the SHA-256 and size of the .olean, the cluster job, the host, wall seconds, CPU seconds, peak memory in KB, the first 16 digits of the SHA-256 of the 14 frozen Lean sources as they were on the cluster, and those of the generator `gen_class_facts.py`.
 
 A fact is run again in three steps. (1) Obtain the certificates of its line: a certificate named `c<a>_<b>_<c>_<d>_family_ext_n6_sel<k>_<g>[_<piece>].cert` is regenerated with f1's engine by the command of `regen_tasks.txt` in `<cluster work folder>/l5_prod/keep/<class>/` (for a class in one group) or of `<cluster work folder>/l5_prod/regen_tasks_C_10_12_13_19.txt`; every other certificate is a stored file of agent h1 in `<cluster work folder>/h1/certs`. Compare the SHA-256 with the line. (2) Write a class description (`CLASS`, `PATTERN`, `TREE`, `EXCL` lines; the one used is `<cluster work folder>/l5_prod/keep/<class>/class.desc` for a class with several groups, and `mk_desc.py` writes it for a class in one group) and run `python3 gen_class_facts.py DESC OUT`, which writes `OUT/TreeFacts/<module>.lean`, `OUT/TreeClass/<class>.lean` and the texts `OUT/split/`. The same files are kept in `<cluster work folder>/l5_prod/keep/<class>/`. (3) In `OUT`, with the Lean 4.36.0 build of the frozen sources (`<cluster work folder>/l5_tree_pc2`, libraries `L=.lake/build/lib`), run `LEAN_PATH=$L/lean lean -j 1 -s 1048576 --plugin=$L/libl5tree_SqCheck.so --plugin=$L/libl5tree_SqTreeCli.so --plugin=$L/libl5tree_SqClassTree.so -o X.olean TreeFacts/<module>.lean`; for the class module add the folder of the group .olean files to `LEAN_PATH`. Without the three `--plugin` options the fact is the same and is evaluated by the interpreter, which is much slower. The job scripts are `<local path>` (a class in one group) and `job_gen.sh`, `job_mod.sh`, `job_classmod.sh` (a class with several groups).
 
