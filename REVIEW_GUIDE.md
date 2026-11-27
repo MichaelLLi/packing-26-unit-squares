@@ -13,7 +13,7 @@ A model of another family, GPT-6.2 Astra, reviewed the release at commit `26d878
 
 The review found no mathematical error and no counterexample. With programs of its own it confirmed the upper bound in exact arithmetic, the mark property on all four boards, the count and cover of the cases, the verdicts of all 18 test certificates with a checker written from the specification alone, the cover of all 51 cases of the side argument, and the lemma's inequalities on all 3,666 recorded containment leaves. It re-derived the lemma and judged the rules of the exclusion certificates and the piece rule sound.
 
-The review did not replay the production certificates, build Lean, or audit the source of the production checkers. Its stated remaining doubt is whether every production proof tree derives its exclusions and its leaf domains correctly from the initial board. That is exactly what the complete set of Lean facts settles, and they are not yet complete.
+The review did not replay the production certificates, build Lean, or audit the source of the production checkers. Its stated remaining doubt is whether every production proof tree derives its exclusions and its leaf domains correctly from the initial board. That is what the complete set of Lean facts settles, and the set is complete since 27 November 2026 (`STATUS.md`).
 
 The review found defects of the release, all since corrected: three tree records needed for the cover of case (7,15,16,19) and 570 expected certificate hashes were missing from the archive, the copied count of Lean facts was wrong, and several sentences of the specifications claimed more than the argument needs.
 

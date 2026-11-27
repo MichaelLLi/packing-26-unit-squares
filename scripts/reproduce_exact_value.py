@@ -19,7 +19,10 @@ Options:
   --jobs J         parallel processes (default 2)
   --f1-dir D       folder of agent f1 (run_rounds.py, run_hyp.py, certify.py, engine_f1, specs/) for f1 trees
   --f2-dir D       folder of agent f2 (same files) for f2 trees
-  --h1-dir D       folder of agent h1 that holds specs/ (its forced folder), for the leaf verifier of h1 trees
+  --h1-dir D       folder whose specs/ holds the problem files of agent h1, for the leaf verifier of h1 trees:
+                   the files of h1's forced/specs and of h1's specs in one folder. h1's forced folder alone lacks
+                   c10_12_13_19_r1, _r2, _x3 and _z3, the problem files of 25 trees of class (10,12,13,19); the
+                   leaf verifier then raises FileNotFoundError and these trees are reported FAILED.
   --certs DIR      folder of the stored tree certificates of agent h1 (not in this repository)
   --json FILE      machine-readable summary (default: replay_summary.json in the working folder)
   --work DIR       scratch folder (default: a new temporary folder)
@@ -406,18 +409,25 @@ def cover(trees):
     Every tile restricted by some RBINS line has its angle axis cut at the ends of all ranges into closed cells; an
     atom is one cell per restricted tile. An atom is covered if a certificate without containment leaves (H_leaves 0)
     keeps it, or if for one pattern each of the eight statements (corner 0..3, group 1, 2) has a certificate that
-    keeps it. Certificates with an RHALF line are left out (as in cover_bins.py)."""
+    keeps it. A header line "RHALF i A B C" restricts the centre of tile i to the closed half-plane
+    A x + B y <= C/1024, and the line with (-A, -B, -C) is the opposite closed half-plane; the two together are the
+    whole plane. An atom therefore also has one side for every half-plane that occurs in a header, and a certificate
+    keeps an atom only if each of its RHALF lines has the chosen side (the model of independent_check/cover_split.py,
+    read from the headers alone)."""
     acc = [t for t in trees if t['status'] == 'accepted' and t.get('header')]
-    if any(t['header']['rhalf'] for t in acc):
-        acc2 = [t for t in acc if not t['header']['rhalf']]
-    else:
-        acc2 = acc
+    acc2 = acc
+
+    def half(line):          # 'RHALF i A B C' -> (the half-plane up to sign, the sign of this line)
+        i, A, B, C = (int(x) for x in line.split()[1:5])
+        return (i,) + max((A, B, C), (-A, -B, -C)), (1 if (A, B, C) >= (-A, -B, -C) else -1)
+    halfs = sorted(set(half(l)[0] for t in acc for l in t['header']['rhalf']))
+    hs = {id(t): [(halfs.index(h), s) for h, s in map(half, t['header']['rhalf'])] for t in acc}
     tiles = sorted(set(tt for t in acc2 for tt, _, _ in t['header']['rbins']))
     cells = {}
     for tt in tiles:
         b = sorted(set([Fr(0), Fr(1)] + [x for t in acc2 for t2, lo, hi in t['header']['rbins'] if t2 == tt for x in (lo, hi)]))
         cells[tt] = list(zip(b[:-1], b[1:]))
-    n = 1
+    n = 2 ** len(halfs)
     for tt in tiles:
         n *= len(cells[tt])
     if n > 2000000:
@@ -432,17 +442,20 @@ def cover(trees):
     import itertools
     bad = 0; first = None
     for atom in itertools.product(*[cells[tt] for tt in tiles]):
-        k = [t for t in acc2 if keeps(t, atom)]
-        okk = any(t['H_leaves'] == '0' for t in k)
-        if not okk:
-            pats = {}
-            for t in k:
-                pats.setdefault(t['pattern'], set()).add((t['corner'], t['group']))
-            okk = any(len(s) == 8 for s in pats.values())
-        if not okk:
-            bad += 1; first = first or [(tt, str(a), str(b)) for tt, (a, b) in zip(tiles, atom)]
-    st = 'covered' if bad == 0 else ('not covered' if len(acc2) == len(acc) else 'not checked (RHALF certificates left out)')
-    return dict(status=st, atoms=n, atoms_not_covered=bad, first_atom_not_covered=first)
+        k1 = [t for t in acc2 if keeps(t, atom)]
+        for sides in itertools.product((1, -1), repeat=len(halfs)):
+            k = [t for t in k1 if all(sides[j] == s for j, s in hs[id(t)])]
+            okk = any(t['H_leaves'] == '0' for t in k)
+            if not okk:
+                pats = {}
+                for t in k:
+                    pats.setdefault(t['pattern'], set()).add((t['corner'], t['group']))
+                okk = any(len(s) == 8 for s in pats.values())
+            if not okk:
+                bad += 1
+                first = first or [(tt, str(a), str(b)) for tt, (a, b) in zip(tiles, atom)] + [('RHALF %d %d %d %d' % h, s) for h, s in zip(halfs, sides)]
+    st = 'covered' if bad == 0 else 'not covered'
+    return dict(status=st, atoms=n, atoms_not_covered=bad, first_atom_not_covered=first, half_planes=len(halfs))
 
 
 # ------------------------------------------------------------------ main

@@ -1,6 +1,6 @@
 # How the exact value handles the irrational side
 
-This note explains how a proof that runs on boards with rational sides reaches the irrational value U = (7 + 3 sqrt(2))/2, and which hypotheses of the final Lean theorem are still open. It is built from `lean/LEAN_README.md`, `lean/Final/S26.lean`, `lean/STATUS_L1_trees.md`, `docs/SPEC.md` (Section 8) and `docs/LEAF_SPEC.md`. Theorem names refer to the files under `lean/`.
+This note explains how a proof that runs on boards with rational sides reaches the irrational value U = (7 + 3 sqrt(2))/2, and how the hypotheses that the final Lean theorem carried at filing were discharged. It is built from `lean/LEAN_README.md`, `lean/Final/S26.lean`, `lean/STATUS_L1_trees.md`, `docs/SPEC.md` (Section 8) and `docs/LEAF_SPEC.md`. Theorem names refer to the files under `lean/`.
 
 ## The board above U
 
@@ -24,14 +24,14 @@ The final statements are assembled in the following order.
 - `checkCert_sound` and `checkCertFast_sound` (`lean/Sq26Lean/Checker/Main.lean`) state that acceptance by the Lean exclusion checker implies that the case is excluded; `master_classes` (`lean/Sq26Lean/Rules/ClassCert.lean`) and `masterSideGE_of_run` (`lean/Sq26Lean/Class2/Assemble.lean`) turn this into `MasterSideGE` for the case.
 - `treeCheck_sound_tileFam` (`lean/Sq26Lean/Tree/Inst.lean`), `classTreesOK2_sound` and `classTreesFastOK_sound` (`lean/Sq26Lean/Class2/Sound.lean`), `master_sideGE_of_trees2` (`lean/Sq26Lean/Class2/Final.lean`) and `masterSideGE_of_treeRun` (`lean/Sq26Lean/Class2/Assemble.lean`) do the same for the cases of the side argument, through `core_lemma`.
 - `packs_26_iff_of_facts` (`lean/Sq26Lean/Class2/Assemble.lean`, line 62) combines the cover of all 13,755 cases (`coverOK_orbitReps`) with the per-case statements, and `sInf_packs_26_of_iff` (`lean/Sq26Lean/Framework/Assembly.lean`) gives the infimum.
-- `packs_26_iff : forall L, Packs 26 L <-> U <= L` and `s26 : sInf {L | Packs 26 L} = U` are in `lean/Final/S26.lean` (lines 58 to 72).
+- `packs_26_iff : forall L, Packs 26 L <-> U <= L` and `s26 : sInf {L | Packs 26 L} = U` are in `lean/Final/S26.lean` (lines 96 to 106).
 
-## What is still open
+## The hypotheses at filing and their discharge
 
-The final theorems `packs_26_iff` and `s26` carry three hypotheses, each standing for one list of cases that is not yet discharged inside Lean (`lean/Final/S26.lean`).
+At filing, on 26 November 2026, the final theorems `packs_26_iff` and `s26` carried three hypotheses, each standing for one list of cases without a compiled fact (`lean/Final/S26.lean` at commit `62c2534`).
 
-- `hex : ExternalRun masterBoard S26.exRemaining` states that every case of `S26.exRemaining` has a certificate accepted by the Lean class checker. The list holds the exclusion cases without a compiled fact. In the copied `lean/Final/S26.lean` the index of compiled facts has 900 entries, so `S26.exRemaining` has 12,804 cases (`lean/LEAN_README.md`, state of 14:58). The fact production had compiled 2,435 of 13,704 facts at 14:50 (`lean/FACTS_STATUS.md`); the copied `S26.lean` lags that production.
-- `htree : ExternalTreeRun2 masterBoard S26.treeRemaining` states the same for the 49 cases of the side argument listed in `S26.treeRemaining`. No tree fact is compiled (`lean/STATUS_L1_trees.md`).
-- `hopen : forall q in S26.openClasses, MasterSideGE q` is a mathematical statement for the cases (5,13,14,22) and (7,15,16,19). The report (`docs/REPORT_2026-11-26.md`) records both as closed outside Lean.
+- `hex : ExternalRun masterBoard S26.exRemaining` stated that every exclusion case without a compiled fact has a certificate accepted by the Lean class checker.
+- `htree : ExternalTreeRun2 masterBoard S26.treeRemaining` stated the same for the cases of the side argument without a compiled fact.
+- `hopen : forall q in S26.openClasses, MasterSideGE q` was a mathematical statement for the cases (5,13,14,22) and (7,15,16,19), which had been closed outside Lean by exact checkers.
 
-The first two hypotheses are runs of checkers whose soundness is proved; they disappear as the facts are compiled. The third is not discharged inside Lean for these two cases, although both were closed outside Lean by exact checkers (at 14:56 and 15:43) and re-checked by 15:58 (`docs/REPORT_2026-11-26.md`); the copied `S26.lean` predates those closures. The compiled facts use `native_decide`, which trusts the Lean compiler in addition to the kernel.
+The first two hypotheses were runs of checkers whose soundness is proved, and they disappeared as the facts were compiled. Since 27 November 2026 all 13,704 exclusion facts and all 51 tree facts are compiled, and `lean/Final/S26.lean` is generated with `python tools/gen_s26.py --complete --no-open`. The three lists are empty, and `packs_26_iff` and `s26` have no hypothesis (`STATUS.md`, section "All Lean facts compiled"). The compiled facts use `native_decide`, which trusts the Lean compiler and the compiled code of the checkers in addition to the kernel.
