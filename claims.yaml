@@ -3,6 +3,9 @@
 # scripts/refresh_from_workspace.py rewrites. Digests of the packed records are listed in that file under "sha256".
 # s(n) is the smallest side of a square that holds n unit squares with pairwise disjoint interiors.
 
+filed_as: "https://github.com/jlevy/squares/issues/1114 (26 November 2026), pinned at commit 62c2534d67872d16757482f12a92a4a87c42ed75, tag claim-2026-11-26"
+repository: "https://github.com/MichaelLLi/packing-26-unit-squares"
+
 claims:
   - id: lower-1113-200
     statement: "s(26) >= 1113/200"

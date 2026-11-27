@@ -2,6 +2,10 @@
 
 Written by the coordinating agent on 26 November 2026. Steps marked "owner" can only be done by the owner. Nothing in this file has been done unless it says so.
 
+## What was done on 26 November
+
+The owner chose to file before all tree facts were compiled. The repository was pushed to `https://github.com/MichaelLLi/packing-26-unit-squares` at commit `62c2534d67872d16757482f12a92a4a87c42ed75` with the tag `claim-2026-11-26`, and the owner opened the issue [jlevy/squares#1114](https://github.com/jlevy/squares/issues/1114) with the text in `docs/ISSUE_FINAL.md`. At filing, 42 of 51 tree facts and 3,514 of 13,704 exclusion facts were compiled, with none failed; the issue names the nine cases of the side argument whose facts were still compiling. The sections below are the plan as written before the filing; steps 1 to 8 are done, with condition 1 not met at the time, and step 9 is open.
+
 ## What establishes precedence at the tracker
 
 The tracker's import runbook (`packing/campaign/result-import.md`, read on 26 November) states that the order of reports is "the time each claim reached this repository: the issue, comment or pull request that made it". Thus the time stamp of the issue fixes the date of the claim. The same runbook treats later evidence about a registered claim as an update of that claim, not as a new claim, so the Lean completion can follow as a comment with a new pinned commit.

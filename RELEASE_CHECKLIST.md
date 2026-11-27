@@ -7,7 +7,7 @@ One line per item of `SUBMISSION_NOTES.md`, Section 7, and per item of the relea
 | item | status | file |
 |---|---|---|
 | Witness/v2 file for the best known packing | owner's decision (needed only if the release cites its own packing; the tracker already verifies Friedman's packing over Q(sqrt 2)); exact coordinates exist | `search/a1_local/` |
-| Pinned public release (host, tag, DOI) | owner's decision | none |
+| Pinned public release (host, tag, DOI) | done on 26 November: `https://github.com/MichaelLLi/packing-26-unit-squares`, tag `claim-2026-11-26` at commit `62c2534d67872d16757482f12a92a4a87c42ed75`; no DOI | `docs/ISSUE_FINAL.md` |
 | Retrievable certificates | done as a statement: certificates are regenerated deterministically and compared by SHA-256, not shipped (about 50 GB per board, figure from the README of 09:46, not measured) | `docs/REPLAY.md`, `claims.yaml`, `data/cases_<board>.csv` |
 | One replay command per claim with its cost | done for the three lower bounds (costs summed from the records); for the exact value `scripts/reproduce_exact_value.py`, tested on 43 excluded cases and two classes of the side argument (one complete, one with a stored file absent on the PC), about 82 CPU-hours for `--all` from the records; a complete replay needs the folders of agents f1, f2 and h1, which are not in the repository | `docs/REPLAY.md`, `tests/replay_sample_output.txt` |
 | Negative controls held in a test | done; run on 26 November, output stored | `tests/negative_control.py`, `tests/negative_control_output.txt` |
@@ -41,7 +41,7 @@ One line per item of `SUBMISSION_NOTES.md`, Section 7, and per item of the relea
 - Decided on 26 November: MIT only; repository name `packing-26-unit-squares`; the outside reviewer's report and programs are published; the AI-assistance statement is the owner's text in `docs/AI_ASSISTANCE.md`.
 - The final wording of the AI-assistance statement and its bracketed items (review sentence, Lean counts, model names).
 - Further lineage: whether to cite Stromquist's packing of 1984 and other sources named in the search reports.
-- Whether and where to publish (host, tag, DOI), and whether to ship certificates as a data release.
+- Published on GitHub and filed as jlevy/squares#1114 on 26 November. Still open: whether to ship the stored tree certificates as a data release, and a DOI.
 - Whether to cite the project's own packing with a Witness/v2 file.
 - Whether to file the three lower bounds before the exact value is complete.
 - Whether to write a paper for the exact value.

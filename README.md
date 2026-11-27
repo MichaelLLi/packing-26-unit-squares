@@ -1,5 +1,7 @@
 # Packing 26 unit squares in the smallest square
 
+The claims of this repository were filed with the tracker of the Squares Project on 26 November 2026 as [jlevy/squares#1114](https://github.com/jlevy/squares/issues/1114), pinned at commit `62c2534d67872d16757482f12a92a4a87c42ed75` (tag `claim-2026-11-26`). The text as filed is [`docs/ISSUE_FINAL.md`](docs/ISSUE_FINAL.md). Later commits add evidence, mainly compiled Lean facts.
+
 A reviewer should start with [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md), which states what is claimed, what each claim rests on, where to attack first and what each check costs. A reader's account of the proof is [`docs/PROOF_OVERVIEW.md`](docs/PROOF_OVERVIEW.md).
 
 This repository contains computer-assisted proofs that 26 unit squares with disjoint interiors do not fit in a square of side 1113/200, 279/50 or 28/5, together with the programs, specifications, per-case records, reviews and Lean sources behind them, and a determination of s(26) = (7 + 3 sqrt 2)/2 that is complete at the level of the exact checkers and whose Lean facts are still compiling. Here s(26) is the smallest side of a square that contains 26 unit squares with disjoint interiors. The best known packing has side U = (7 + 3 sqrt 2)/2 = 5.62132 (Friedman, 1997). The lower bound recorded by the tracker of the Squares Project is 1111/200 = 5.555.

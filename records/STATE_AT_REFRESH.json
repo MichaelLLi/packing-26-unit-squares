@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-11-26 20:11 Eastern Standard Time",
+ "refreshed_at": "2026-11-26 20:23 Eastern Standard Time",
  "note": "counts read from the workspace at the time of the refresh; they are still moving",
  "independent_recheck_board_28107_5000": {
   "classes": 13755,
@@ -36,7 +36,7 @@
   "neither_and_not_held_by_any_exclusion_producer": 0
  },
  "lean_exclusion_facts": {
-  "compiled": 3514,
+  "compiled": 3516,
   "submitted": 13704,
   "failed": 0,
   "source": "FACTS_STATUS.md"
