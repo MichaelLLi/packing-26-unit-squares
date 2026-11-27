@@ -4,7 +4,7 @@ This record states, for each program that decides a certificate, who wrote it, w
 
 ## Who wrote the programs
 
-All programs, proofs, audits and reviews in this repository were written by Claude models (Anthropic) working as agents under the direction of the repository's owner. The agents had separate working folders and separate instructions, and the independence rules below were rules of those instructions. Nevertheless, every author belongs to one model family, so the diversity of authorship is low: a misreading of the specification that is natural for this family could be shared by all checkers. No human and no outside party has reviewed any program, proof or audit.
+All programs, proofs, audits and reviews in this repository were written by Claude models (Anthropic) working as agents under the direction of the repository's owner. The agents had separate working folders and separate instructions, and the independence rules below were rules of those instructions. Nevertheless, every author belongs to one model family, so the diversity of authorship is low: a misreading of the specification that is natural for this family could be shared by all checkers. No human has checked any program, proof or audit in detail; the owner has read the argument of the proof in outline. The only outside review is that of a model of another family (`REVIEW_ASTRA.md`).
 
 ## First checker and reference checker (`exclusion/`)
 

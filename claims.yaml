@@ -60,7 +60,7 @@ claims:
 
   - id: exact-value
     statement: "s(26) = (7 + 3 sqrt(2))/2"
-    status: "complete at the level of the exact checkers and in Lean: all 13,755 per-case facts compiled on 27 November 2026 (native_decide); no human review"
+    status: "complete at the level of the exact checkers and in Lean: all 13,755 per-case facts compiled on 27 November 2026 (native_decide); read in outline by the owner, no detailed and no independent human review"
     upper_half: "Friedman's packing of side (7 + 3 sqrt(2))/2; Lean theorem packs_26_U in lean/Sq26Lean/Known/Packs26.lean; exact coordinates in search/a1_local/"
     lower_half: "all 13,755 cases of the board of side 28107/5000 are closed: 13,704 are excluded and 51 admit only packings of side at least (7 + 3 sqrt(2))/2; the independent re-check of the whole board finished on 26 November 2026 at 15:58 (docs/REPORT_2026-11-26.md; recheck/L0_tally.json; recheck/count_L0_final_output.txt)"
     lean: "theorems s26 and packs_26_iff in lean/Final/S26.lean hold with no hypothesis since 27 November 2026: each of the 13,704 excluded cases and each of the 51 cases of the side argument has a compiled fact, and the file contains the cover test over all 13,755 cases (STATUS.md; lean_facts/records). The per-case facts are proved by native_decide; the compiled fact files are not in the repository"
@@ -69,7 +69,7 @@ claims:
       - "the replay of all 13,755 cases is not one run: the complete run of 26 to 27 November passed the 13,704 excluded cases and 42 cases of the side argument (records/replay_summary_2026-11-27.json), and the other 9 cases passed on 27 November in separate runs, four on the checking PC and five on the cluster (records/replay_side_cases_2026-11-27.json); case (10,12,13,19) passes with the cover test corrected on 27 November, and no single run of --all has been made with the corrected script"
       - "six cases are proved in pieces under the piece-and-pattern rule of docs/PIECES_SPEC.md; the outside review tested the rule and found it sound, and no one else has read it"
       - "the last two cases were closed and re-checked within about three hours of the re-check's end (closed at 14:56 and 15:43; re-check finished at 15:58)"
-      - "no human has reviewed the work; a model of another family (GPT-6.2 Astra) reviewed the release on 26 November without replaying the production runs (REVIEW_ASTRA.md, docs/REVIEW_ASTRA_RESPONSE.md)"
+      - "no human has checked the work in detail and no human independent of the project has reviewed it (the owner has read the argument of the proof in outline); a model of another family (GPT-6.2 Astra) reviewed the release on 26 November without replaying the production runs (REVIEW_ASTRA.md, docs/REVIEW_ASTRA_RESPONSE.md)"
     checkers_of_record:
       - {name: e1check, for: exclusion certificates}
       - {name: e1check2, source: independent_check/e1check2.cpp, for: "trees of the side argument, together with a leaf verifier"}

@@ -5,7 +5,7 @@ Written by the coordinating agent on 26 November 2026, 15:20, and brought to the
 
 ## Purpose
 
-This guide is for a reviewer who did not take part in the project and who should assume that any part of it may be wrong. It states what is claimed, what each claim rests on, where I would attack first, and what each kind of check costs. Every program and proof in the project was written by Claude models working as agents. No human and no other model family has reviewed any of it, so a review by a different model family is the first independent look.
+This guide is for a reviewer who did not take part in the project and who should assume that any part of it may be wrong. It states what is claimed, what each claim rests on, where I would attack first, and what each kind of check costs. Every program and proof in the project was written by Claude models working as agents. When this guide was written, no human and no other model family had reviewed any of it, so a review by a different model family was the first independent look.
 
 ## Outside review of 26 November
 
@@ -106,7 +106,7 @@ A sample replay supports the records but does not establish a board. Only a comp
 - The Lean facts are incomplete: 3,009 of 13,704 exclusion facts and 1 of 51 tree facts at 15:51. The last exclusion fact is expected at about 08:00 on 27 November.
 - The build from scratch was measured on the sources of 13:07 and has not been repeated with the files added since.
 - The searches for a better packing are heuristic. They found nothing below U, and they do not prove that none exists.
-- No human has read any proof.
+- No human has checked any proof in detail. The owner has read the argument in outline (the manuscript in `paper/`).
 
 ## File map
 

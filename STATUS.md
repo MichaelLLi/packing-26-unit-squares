@@ -4,7 +4,7 @@ The copied files date from the last run of `scripts/refresh_from_workspace.py`; 
 
 ## Claims
 
-The claims and what is missing for each are in `claims.yaml`. In brief, the bounds s(26) > 1113/200, 279/50 and 28/5 are complete on the independent checker. For the exact value, all 13,755 cases of the board of side 28107/5000 are closed by exact checkers, and the independent re-check finished on 26 November at 15:58; every Lean fact is compiled since 27 November 2026 and the final theorem has no hypothesis left (section "All Lean facts compiled" below); the replay command has passed for all 13,755 cases (section "Replay of all cases complete" below); the outside review by a model of another family is described in the next section, and no human has reviewed the work. The list of what is not done is in `docs/ISSUE_FINAL.md`, Section 6, and in `REVIEW_GUIDE.md`.
+The claims and what is missing for each are in `claims.yaml`. In brief, the bounds s(26) > 1113/200, 279/50 and 28/5 are complete on the independent checker. For the exact value, all 13,755 cases of the board of side 28107/5000 are closed by exact checkers, and the independent re-check finished on 26 November at 15:58; every Lean fact is compiled since 27 November 2026 and the final theorem has no hypothesis left (section "All Lean facts compiled" below); the replay command has passed for all 13,755 cases (section "Replay of all cases complete" below); the outside review by a model of another family is described in the next section; the owner has read the argument of the proof in outline, and no human has checked the work in detail or reviewed it independently. The list of what is not done is in `docs/ISSUE_FINAL.md`, Section 6, and in `REVIEW_GUIDE.md`.
 
 ## Review and filing
 

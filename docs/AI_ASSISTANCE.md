@@ -8,4 +8,4 @@ This work was carried out by AI agents under my direction. I chose the problem, 
 
 The agents were Claude models from Anthropic, running in Claude Code: Claude Fable 5.2 as coordinator and for most tasks, and Claude Opus 5.5 for some production tasks. They devised the proof strategy, wrote the search engine, the checkers, the specifications, the proofs and the Lean formalisation, ran the computations, and reviewed one another's work. The second checker was written by a separate agent from the written specification alone, without reading the first checker's source. The mathematical steps were then formalised in Lean, where the last per-case fact compiled on 27 November 2026, and the work was reviewed independently by GPT-6.2 Astra.
 
-I have not checked the proofs by hand, and no human expert has reviewed them.
+I have read the argument of the proof and judged its outline sound. I have not checked the proofs line by line, and no independent human expert has reviewed them.

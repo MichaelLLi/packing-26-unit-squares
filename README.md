@@ -15,7 +15,7 @@ Each lower bound is strict: the proof shows that no packing of 26 unit squares h
 | s(26) > 1113/200 | 5.565 | complete: 13,755 of 13,755 cases accepted by the independent checker with the recorded hash; cover of the 27,405 sets complete |
 | s(26) > 279/50 | 5.58 | complete, as above |
 | s(26) > 28/5 | 5.60 | complete, as above |
-| s(26) = (7 + 3 sqrt 2)/2 | 5.62132 | all 13,755 cases of the board of side 28107/5000 closed by exact checkers, independent re-check complete on 26 November at 15:58; all 13,755 per-case Lean facts compiled on 27 November 2026, so `lean/Final/S26.lean` proves the value with no hypothesis left (`STATUS.md`; the facts use `native_decide`); reviewed by a model of another family, by no human |
+| s(26) = (7 + 3 sqrt 2)/2 | 5.62132 | all 13,755 cases of the board of side 28107/5000 closed by exact checkers, independent re-check complete on 26 November at 15:58; all 13,755 per-case Lean facts compiled on 27 November 2026, so `lean/Final/S26.lean` proves the value with no hypothesis left (`STATUS.md`; the facts use `native_decide`); reviewed by a model of another family; read in outline by the owner; reviewed by no independent human |
 
 The counts at the last refresh are in `records/STATE_AT_REFRESH.json`; the state at the time of the report is in `docs/REPORT_2026-11-26.md` (report of 16:00).
 
@@ -65,4 +65,4 @@ Everything in this repository except the manuscript in `paper/` is licensed unde
 
 ## Limitations
 
-Every program, verifier, audit and review in this repository was produced by Claude models (Anthropic) working as agents under the owner's direction. No human has reviewed any of it; a model of another family, GPT-6.2 Astra, reviewed the release on 26 November (`REVIEW_ASTRA.md`) without replaying the production runs. All authors belong to one model family, so a shared misreading of the specification cannot be excluded. The correctness of GMP, the compilers and the hardware is assumed, and the compiled Lean facts trust the Lean compiler through `native_decide`. The searches for packings below U are heuristic.
+Every program, verifier, audit and review in this repository was produced by Claude models (Anthropic) working as agents under the owner's direction. The owner has read the argument of the proof as presented in the manuscript (`paper/s26.pdf`) and judged its outline sound; this reading is not a detailed verification. No human has checked the programs, the certificates or the Lean development, and no human independent of the project has reviewed any of it. A model of another family, GPT-6.2 Astra, reviewed the release on 26 November (`REVIEW_ASTRA.md`) without replaying the production runs. All authors belong to one model family, so a shared misreading of the specification cannot be excluded. The correctness of GMP, the compilers and the hardware is assumed, and the compiled Lean facts trust the Lean compiler through `native_decide`. The searches for packings below U are heuristic.
