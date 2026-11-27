@@ -1,0 +1,101 @@
+\begin{thebibliography}{20}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+
+\bibitem[{Ahmed(2026)}]{ahmed2026eleven}
+Ahmed M (2026) Optimality of the eleven-square packing.
+  \url{https://github.com/Queuingtheorydotcom/11SquaresOptimal}.
+
+\bibitem[{Bentz(2010)}]{bentz2010optimal}
+Bentz W (2010) Optimal packings of 13 and 46 unit squares in a square.
+  \emph{The Electronic Journal of Combinatorics} 17:R126.
+
+\bibitem[{de~Moura \protect\BIBand{} Ullrich(2021)}]{moura2021lean}
+de~Moura L, Ullrich S (2021) The {L}ean 4 theorem prover and programming
+  language. \emph{Automated Deduction -- CADE 28}, volume 12699 of
+  \emph{Lecture Notes in Computer Science}, 625--635 (Springer).
+
+\bibitem[{de~Winter(2026)}]{dewinter2026twenty}
+de~Winter J (2026) Square packing.
+  \url{https://github.com/JoostdeWinter/square-packing}, folder lower\_n20.
+
+\bibitem[{El~Moumni(1999)}]{elmoumni1999optimal}
+El~Moumni S (1999) Optimal packings of unit squares in a square. \emph{Studia
+  Scientiarum Mathematicarum Hungarica} 35(3--4):281--290.
+
+\bibitem[{Erd{\H{o}}s \protect\BIBand{} Graham(1975)}]{erdos1975packing}
+Erd{\H{o}}s P, Graham RL (1975) On packing squares with equal squares.
+  \emph{Journal of Combinatorial Theory, Series A} 19(1):119--123.
+
+\bibitem[{Fitzharding(2026{\natexlab{a}})}]{fitzharding2026seventeen}
+Fitzharding O (2026{\natexlab{a}}) A {L}ean proof of optimal square packing for
+  17 unit squares. \url{https://github.com/ofitzharding/sq17-lean}.
+
+\bibitem[{Fitzharding(2026{\natexlab{b}})}]{fitzharding2026nineteen}
+Fitzharding O (2026{\natexlab{b}}) A {L}ean proof of optimal square packing for
+  19 unit squares. \url{https://github.com/ofitzharding/sq19}.
+
+\bibitem[{Friedman(2009)}]{friedman2009packing}
+Friedman E (2009) Packing unit squares in squares: a survey and new results.
+  \emph{The Electronic Journal of Combinatorics} Dynamic Survey DS7.
+
+\bibitem[{G{\"o}bel(1979)}]{gobel1979geometrical}
+G{\"o}bel F (1979) Geometrical packing and covering problems. Schrijver A, ed.,
+  \emph{Packing and Covering in Combinatorics}, volume 106 of
+  \emph{Mathematical Centre Tracts}, 179--199 (Amsterdam: Mathematisch
+  Centrum).
+
+\bibitem[{Hales et~al.(2017)Hales, Adams, Bauer, Dang, Harrison, Hoang,
+  Kaliszyk, Magron, McLaughlin, Nguyen, Nguyen, Nipkow, Obua, Pleso, Rute,
+  Solovyev, Ta, Tran, Trieu, Urban, Vu, \protect\BIBand{}
+  Zumkeller}]{hales2017formal}
+Hales T, Adams M, Bauer G, Dang TD, Harrison J, Hoang LT, Kaliszyk C, Magron V,
+  McLaughlin S, Nguyen TT, Nguyen QT, Nipkow T, Obua S, Pleso J, Rute J,
+  Solovyev A, Ta THA, Tran NT, Trieu TD, Urban J, Vu K, Zumkeller R (2017) A
+  formal proof of the {K}epler conjecture. \emph{Forum of Mathematics, Pi}
+  5:e2.
+
+\bibitem[{Hosono(2026)}]{hosono2026square}
+Hosono H (2026) Computer-assisted results on packing unit squares:
+  certificates, independent checkers, {L}ean proofs and tools.
+  \url{https://github.com/wand125/square-packing}.
+
+\bibitem[{Kearney \protect\BIBand{} Shiu(2002)}]{kearney2002efficient}
+Kearney MJ, Shiu P (2002) Efficient packing of unit squares in a square.
+  \emph{The Electronic Journal of Combinatorics} 9(1):R14.
+
+\bibitem[{Lodi et~al.(2002)Lodi, Martello, \protect\BIBand{}
+  Monaci}]{lodi2002two}
+Lodi A, Martello S, Monaci M (2002) Two-dimensional packing problems: a survey.
+  \emph{European Journal of Operational Research} 141(2):241--252.
+
+\bibitem[{{Mira Cult}(2026)}]{miracult2026eighteen}
+{Mira Cult} (2026) Proof of the 18-square optimum.
+  \url{https://github.com/Mira-Cult/math}, folder
+  notes/geometry/unit-square-packing-18.
+
+\bibitem[{Nagamochi(2005)}]{nagamochi2005packing}
+Nagamochi H (2005) Packing unit squares in a rectangle. \emph{The Electronic
+  Journal of Combinatorics} 12:R37.
+
+\bibitem[{Stromquist(2003)}]{stromquist2003packing}
+Stromquist W (2003) Packing 10 or 11 unit squares in a square. \emph{The
+  Electronic Journal of Combinatorics} 10:R8.
+
+\bibitem[{{The mathlib Community}(2020)}]{mathlib2020}
+{The mathlib Community} (2020) The {L}ean mathematical library.
+  \emph{Proceedings of the 9th ACM SIGPLAN International Conference on
+  Certified Programs and Proofs}, 367--381.
+
+\bibitem[{{The Squares Project}(2026)}]{squares2026}
+{The Squares Project} (2026) Frontier survey.
+  \url{https://squaremath.org/frontier.html}, accessed November 27, 2026.
+
+\bibitem[{W{\"a}scher et~al.(2007)W{\"a}scher, Hau{\ss}ner, \protect\BIBand{}
+  Schumann}]{wascher2007improved}
+W{\"a}scher G, Hau{\ss}ner H, Schumann H (2007) An improved typology of cutting
+  and packing problems. \emph{European Journal of Operational Research}
+  183(3):1109--1130.
+
+\end{thebibliography}

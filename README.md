@@ -41,7 +41,8 @@ The measured output of the negative-control test is `tests/negative_control_outp
 
 ## Layout
 
-- `REVIEW_GUIDE.md`, `claims.yaml`, `RELEASE_CHECKLIST.md`, `STATUS.md`, `SUBMISSION_NOTES.md`, `LICENSE` (MIT, for everything in the repository).
+- `REVIEW_GUIDE.md`, `claims.yaml`, `RELEASE_CHECKLIST.md`, `STATUS.md`, `SUBMISSION_NOTES.md`, `LICENSE` (MIT, for everything in the repository except the manuscript in `paper/`).
+- `paper/`: the manuscript "The smallest square containing 26 unit squares" (`s26.pdf`) and its LaTeX sources.
 - `docs/`: specifications (`SPEC.md`, `LEAF_SPEC.md`, `LEMMA.md`), `REPORT_2026-11-26.md`, `PROOF_OVERVIEW.md`, `EXACT_VALUE.md`, `PREMISES.md`, `INDEPENDENCE.md`, `REPLAY.md`, `ISSUE_FINAL.md`, `FILING_CHECKLIST.md`.
 - `data/`: mark coordinates of the four boards, one table of cases per board, `recount.py`.
 - `exclusion/`: engine, first and reference checkers, pipeline, mark-property verifier, configurations, results (agent c1).
@@ -60,7 +61,7 @@ The measured output of the negative-control test is `tests/negative_control_outp
 
 Credit: Michael Lingzhi Li, Harvard Business School. The work was carried out by Claude models (Anthropic) working as agents under his direction; the AI-assistance statement is `docs/AI_ASSISTANCE.md`.
 
-Everything in this repository is licensed under the MIT licence (`LICENSE`): the programs, the Lean sources, the documents, the records, the data tables and the test certificates. The report and the programs of the outside reviewer in `REVIEW_ASTRA.md` and `review_astra/` are published with the owner's agreement under the same licence.
+Everything in this repository except the manuscript in `paper/` is licensed under the MIT licence (`LICENSE`): the programs, the Lean sources, the documents, the records, the data tables and the test certificates. The manuscript remains under the author's copyright, with all rights reserved (`paper/README.md`). The report and the programs of the outside reviewer in `REVIEW_ASTRA.md` and `review_astra/` are published with the owner's agreement under the same licence.
 
 ## Limitations
 

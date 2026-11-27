@@ -1,0 +1,602 @@
+\documentclass[nonblindrev]{informs3noheader}
+
+\OneAndAHalfSpacedXI
+
+\usepackage{mathtools}
+\usepackage[inline]{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{hyperref}
+\urlstyle{same}
+\hypersetup{
+colorlinks=true,
+linkcolor=black,
+citecolor=black,
+filecolor=black,
+urlcolor=black,
+}
+
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+
+\usepackage{natbib}
+\bibpunct[, ]{(}{)}{,}{a}{}{,}%
+\def\bibfont{\small}%
+\def\bibsep{\smallskipamount}%
+\def\bibhang{24pt}%
+\def\newblock{\ }%
+\def\BIBand{and}%
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+
+% Number systems
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+% Sets
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calD}{\mathcal{D}}
+% Vectors
+\newcommand{\bc}{\mathbf{c}}
+\newcommand{\bp}{\mathbf{p}}
+\newcommand{\bq}{\mathbf{q}}
+\newcommand{\bz}{\mathbf{z}}
+\newcommand{\bb}{\mathbf{b}}
+\newcommand{\bw}{\mathbf{w}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bg}{\mathbf{g}}
+\newcommand{\bev}{\mathbf{e}}
+\newcommand{\bmk}{\mathbf{m}}
+\newcommand{\bnu}{\boldsymbol{\nu}}
+\newcommand{\bzero}{\mathbf{0}}
+\newcommand{\beperp}{\mathbf{e}^{\perp}}
+\newcommand{\bwz}{\mathbf{w}_0}
+\newcommand{\bwzp}{\mathbf{w}_0^{\perp}}
+% Corners
+\newcommand{\sw}{\mathrm{SW}}
+\newcommand{\se}{\mathrm{SE}}
+\newcommand{\nw}{\mathrm{NW}}
+\newcommand{\nea}{\mathrm{NE}}
+% Lean names
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+
+\TheoremsNumberedThrough
+\EquationsNumberedThrough
+
+\begin{document}
+
+\RUNAUTHOR{Li}
+
+\RUNTITLE{The smallest square containing 26 unit squares}
+
+\TITLE{The smallest square containing 26 unit squares}
+
+\ARTICLEAUTHORS{%
+\AUTHOR{Michael Lingzhi Li}
+\AFF{Technology and Operations Management, Harvard Business School}
+}
+
+\ABSTRACT{
+We study the problem of packing $n$ unit squares, which may be rotated, into a square of minimal side $s(n)$. For $n=26$, the best known packing has side $(7+3\sqrt{2})/2\approx 5.6213$ and the best known lower bound is $5.555$. We prove that $s(26)=(7+3\sqrt{2})/2$. We place thirty points on a square of side $28107/5000$, slightly above this value, such that every unit square in that square contains one of the points in its interior. Each square of a packing is then associated with a distinct point, and we divide all packings into 13,755 cases according to the four remaining points. We prove that 13,704 of these cases contain no packing, using a branch-and-bound search whose output is verified in exact rational arithmetic. For the other 51 cases, we prove that 15 squares arranged as in the best known packing force a side of at least $(7+3\sqrt{2})/2$, and we verify the hypotheses of this result over each case. We formalize the complete proof in the Lean~4 proof assistant. These results show that the optimality of a packing with rotated squares, sliding squares and an irrational side can be established by combining exhaustive computation on a rational container with an exact inequality at the optimum.}
+
+\KEYWORDS{packing, unit squares, computer-assisted proof, branch and bound, formal verification}
+
+\maketitle
+
+\vspace{-12pt}
+\section{Introduction}
+
+Packing problems seek to place a given number of objects into a container without overlap, using a container that is as small as possible. They arise throughout operations, from cutting stock and container loading to facility layout \citep[see][for reviews]{lodi2002two,wascher2007improved}, and their simplest geometric versions have been studied for decades in discrete geometry. One of the most elementary of these versions involves unit squares in a square: for each integer $n\geq1$, it asks for the side $s(n)$ of the smallest square that contains $n$ unit squares with pairwise disjoint interiors \citep{erdos1975packing}. If the unit squares were required to remain parallel to the sides of the container, the problem would be immediate, since the best arrangement would be a grid. The difficulty stems from the fact that the squares can be rotated, and that rotated squares can lead to a smaller container. For instance, five unit squares fit into a square of side $2+1/\sqrt{2}\approx2.71$ when one of them is rotated by 45 degrees, whereas a grid requires a side of 3 \citep{gobel1979geometrical}.
+
+Due to this additional freedom, the best known packings combine axis-parallel and rotated squares in arrangements that follow no general pattern \citep{friedman2009packing}, and it is rarely known whether these packings can be improved. Indeed, an upper bound on $s(n)$ merely requires one packing, whereas a matching lower bound requires a proof that no smaller container admits any packing at all. Such a proof is available for only 81 of the first 324 values of $n$ \citep{squares2026}; in all other instances, there remains a gap between the side of the best known packing and the best known lower bound.
+
+Closing this gap involves two difficulties. First, a packing of $n$ squares is described by $3n$ continuous parameters, namely the center and the angle of each square, so a proof of optimality needs to rule out a continuum of alternative arrangements that has no obvious finite structure. Second, even when all arrangements that differ markedly from the best known packing can be ruled out, the best known packing itself remains. Its side is typically irrational, and some of its squares can be moved without changing the side, so the best known packing belongs to a continuum of packings of the same side. As a result, a computation can certify that no packing exists in a container of rational side below the conjectured optimum, which yields a lower bound on $s(n)$, but any such bound remains strictly below the optimum. Determining $s(n)$ exactly therefore requires an additional argument that holds at the irrational side itself, and that applies to all the packings into which the best known packing can be deformed.
+
+This paper overcomes both difficulties for $n=26$. In this instance, the best known packing was found by Friedman in 1997 and has side
+\[
+U=\frac{7+3\sqrt{2}}{2}\approx 5.6213.
+\]
+As shown in Figure~\ref{fig:packing}, it comprises nine squares rotated by 45 degrees, which form a $3\times3$ block across the container, and seventeen axis-parallel squares in the four corners, several of which can slide without changing the side \citep{friedman2009packing}. In contrast, the best lower bound prior to this work was $1111/200=5.555$ \citep{hosono2026square,squares2026}, which left a gap of $0.066$ to the side of Friedman's packing. We close this gap by proving that $s(26)=U$, which establishes that Friedman's packing is optimal.
+
+\begin{figure}[h!]
+\centering
+\input{figures/fig_packing.tex}
+\caption{The best known packing of 26 unit squares, placed on a board of side $L_0=28107/5000$. [Dots: the thirty marks of the board; segments: each square is joined to the mark that it owns; circles: the four unowned marks.]}
+\label{fig:packing}
+\vspace{-12pt}
+\end{figure}
+
+\subsubsection*{Contributions.}
+
+This paper determines the exact value of $s(26)$ by combining a decomposition of all packings into finitely many cases with two complementary arguments. The first one, referred to as the ``exclusion argument'', proves by exactly verified computation that a case contains no packing; it eliminates the arrangements that differ from the best known packing. The second one, referred to as the ``side argument'', proves that every packing of a case has side at least $U$; it applies to the arrangements close to the best known packing, which cannot be eliminated because they do contain packings. Together, the two arguments cover all cases, and we formalize the resulting proof in the Lean~4 proof assistant \citep{moura2021lean}.
+
+Specifically, we consider a single square $[0,L_0]^2$ of rational side $L_0=28107/5000$, referred to as the ``board'', which exceeds $U$ by less than $8\times10^{-5}$. Since any packing in a smaller square can be translated onto the board, the board accounts for all containers of side $L\leq L_0$, and it suffices to study the packings on the board. To obtain a finite structure, we place thirty points on the board, referred to as ``marks'', such that every unit square in the board has a mark at distance less than $1/2$ from its center, where the distance is measured in the frame of the square (Section~\ref{sec:setting}). Each square of a packing then owns the mark nearest to its center; this mark lies in the interior of the square, and the squares have disjoint interiors, so two squares cannot own the same mark. A packing of 26 squares therefore leaves exactly four of the thirty marks unowned, as illustrated in Figure~\ref{fig:packing}. We define a case as the set of these four marks, up to the half turn of the board that maps the marks onto themselves, which divides all packings into $\binom{30}{4}=27{,}405$ sets of unowned marks and 13,755 cases.
+
+We first develop the exclusion argument to eliminate the cases that contain no packing (Section~\ref{sec:exclusion}). In a given case, each of the 26 squares needs to own a prescribed mark, and the unknowns are the center and the angle of each square. We discretize the angle of each square into intervals and, for each interval, we maintain a convex polygon that contains all possible centers of the square. We then reduce these polygons by means of four rules, which remove the positions in which a square would not own its mark, would contain another owned mark in its interior, or would overlap another square irrespective of the position of the latter. When no rule applies, we branch on the position or on the angle of a square; the case is excluded once some square has no possible position left in every branch. Since this branch-and-bound search relies on floating-point arithmetic, its outcome cannot serve as a proof; in response, we record all its steps in a certificate, and we verify the certificate in exact rational arithmetic. Theorem~\ref{thm:sound} proves that any certificate accepted by this verification excludes its case, irrespective of the procedure that generated it. The exclusion argument closes 13,704 of the 13,755 cases on the board of side $L_0$. It also closes all cases on a board of side $28/5$, which shows that $s(26)>5.6$ and already reduces the gap from $0.066$ to $0.021$.
+
+The remaining 51 cases cannot be excluded, because they contain packings on the board of side $L_0$: the best known packing, the packings into which it can be deformed, and slightly larger ones. For these cases, the relevant question becomes how small the container of a packing can be, which we address with the side argument (Section~\ref{sec:side}). Our main technical result is a lemma showing that the side of the best known packing is determined by 15 of its 26 squares (Theorem~\ref{thm:core}). In the best known packing, these 15 squares are in contact along ten lines, which connect the walls of the container to a center square through chains of adjacent squares. We prove that, as long as these ten lines still cross the same squares through opposite edges, the side $L$ of the container satisfies
+\[
+L\geq U+\frac{(\sec\varphi-1)+\delta\,|\tan\varphi|}{\sqrt{2}}\geq U,
+\]
+where $\varphi$ denotes the rotation of the center square and $\delta>0$. The proof bounds the length of each chain from below by adding the chords that its line cuts out of the squares, and it then combines the chains that originate from opposite corners of the container. The proof is complicated by the fact that the center square can rotate in both directions, in which case a single pair of opposite corners yields a bound that falls below $U$; in turn, we combine two pairs of opposite corners, one of which yields a bound of at least $U$ for each direction of rotation. To apply the lemma, we finally need to verify its hypotheses for all packings of the 51 cases. We do so with search trees of the same form as in the exclusion argument, in which each branch ends either with an exclusion or with a region where the hypotheses hold.
+
+Together, these results yield our main theorem, $s(26)=(7+3\sqrt{2})/2$ (Theorem~\ref{thm:main} in Section~\ref{sec:main}). Importantly, the irrational number $U$ does not enter any computation: all certificates involve comparisons of rational numbers on the board of side $L_0$, and $U$ appears only in the conclusion of the lemma and in the inequality $U\leq L_0$. Since the proof relies on a large computation, we verify every certificate with two exact checkers that share no code, and we formalize the complete proof in Lean~4. The formalization comprises the definitions and the proofs of this paper, the soundness of a checker written in Lean, and the evaluation of this checker on every certificate. The resulting Lean theorem states that 26 unit squares fit in a square of side $L$ if and only if $L\geq U$; it depends on 14,113 evaluations of the verified checker.
+
+These results underscore that the exact value of $s(n)$ can be established even when the best known packing involves rotated squares, sliding squares and an irrational side. The proof separates the two difficulties outlined above: the exclusion argument addresses the continuum of arrangements away from the best known packing, through exhaustive computation on a rational board slightly above the optimum, whereas the side argument addresses the packings close to the best known one, through an exact inequality on a small number of squares that holds at the optimum itself. This combination suggests an approach to other values of $n$ for which the side of the best known packing is determined by a small number of its squares.
+
+\section{Literature Review}
+
+The problem of packing unit squares in a square goes back to \cite{erdos1975packing}, and \cite{friedman2009packing} surveys the best known packings and the known proofs of optimality. Exact values have been proved by hand in a limited number of cases, including $n=5$ \citep{gobel1979geometrical}, $n=6$ \citep{kearney2002efficient}, $n=7$, $8$ and $15$ \citep{elmoumni1999optimal}, $n=10$ \citep{stromquist2003packing}, $n=13$ and $46$ \citep{bentz2010optimal}, and several values of the form $k^2-2$ and $k^2-1$ \citep{nagamochi2005packing}. Most of these proofs rely on unavoidable sets, defined as finite sets of points such that every unit square in the container contains one of them \citep{friedman2009packing}. A container with an unavoidable set of $m$ points in the interiors of the squares holds at most $m$ unit squares. \cite{stromquist2003packing} refines this approach for $n=10$ by exchanging points of the set to restrict the positions of the squares. Our marks form an unavoidable set with an explicit margin, which we verify by exact computation. The key difference is that our thirty marks exceed the number of squares by four, so the counting bound does not apply. We use the marks to divide the packings into cases, and we treat each case separately.
+
+A second stream of work derives lower bounds on $s(n)$ by computation. \cite{hosono2026square} provides certificates of lower bounds for $n$ between 18 and 101, including the bound $s(26)\geq1111/200$ that preceded this work. The Squares Project maintains a record of the best verified bounds and replays the submitted certificates \citep{squares2026}. These bounds lie strictly below the best known sides. In contrast, our paper establishes an exact value, which requires an argument at the side $U$ itself.
+
+Our paper is most closely related to recent computer-assisted proofs of exact values. \cite{ahmed2026eleven} proves the optimality of the best known packing for $n=11$, which is rigid, by combining a cover of the possible centers by cells, exact certificates that exclude 2,180 of the 2,184 resulting patterns, and a local argument around the packing. \cite{fitzharding2026seventeen,fitzharding2026nineteen} reports Lean formalizations for $n=17$ and $n=19$, the first of which builds on a cover by 24 cells. \cite{miracult2026eighteen} treats $n=18$ with a set of 21 marks, in which each square is associated with its nearest mark, and with a branch-and-bound procedure over polygons of centers and angle intervals; \cite{dewinter2026twenty} applies the same approach to a lower bound for $n=20$. Our case decomposition and our exclusion rules follow this mark-based approach. Our paper differs in three respects. First, the problem is larger: thirty marks with four unowned marks yield 13,755 cases, as compared to 187 cases for $n=18$. Second, the best known packing for $n=26$ contains a center square that can rotate in both directions, and a bound along a single chain of squares falls below $U$ for one direction of rotation; our lemma combines two pairs of chains to obtain a bound that holds in both directions. Third, we verify every certificate with two exact checkers that share no code, and we formalize the complete proof in Lean, including the soundness of the checker.
+
+Finally, our work relates to formally verified computer-assisted proofs in discrete geometry, including the formal proof of the Kepler conjecture \citep{hales2017formal}. We use the Lean~4 proof assistant \citep{moura2021lean} and its mathematical library Mathlib \citep{mathlib2020}. In our formalization, the computational part of the proof is checked by a program whose soundness is proved inside the proof assistant.
+
+\section{Problem formulation and case decomposition}
+\label{sec:setting}
+
+We formalize the problem of packing unit squares in a square, and we reduce it to a finite number of cases. Section~\ref{subsec:squares} defines unit squares, packings, and the quantity $s(n)$. Section~\ref{subsec:marks} introduces the marks and the ownership of marks by squares. Section~\ref{subsec:cases} defines the cases and the properties of a packing that we use in the remainder of the paper. Section~\ref{subsec:concentric} shows that a single board accounts for all smaller containers. All proofs are reported in~\ref{app:setting}.
+
+\subsection{Unit squares and packings}
+\label{subsec:squares}
+
+For an angle $\theta$, let $\bev(\theta)=(\cos\theta,\sin\theta)$ and $\beperp(\theta)=(-\sin\theta,\cos\theta)$. We denote by $Q(\bc,\theta)$ the closed unit square with center $\bc\in\R^2$ and angle $\theta$:
+\[
+Q(\bc,\theta)=\left\{\bc+x\,\bev(\theta)+y\,\beperp(\theta)\ :\ |x|\leq\tfrac12,\ |y|\leq\tfrac12\right\}.
+\]
+Note that $Q(\bc,\theta)=Q(\bc,\theta+\pi/2)$, so the angle of a square is defined modulo $\pi/2$. We measure distances from the center of a square in the frame of that square, using the norm $N_\theta(\bp)=\max\left\{|\bev(\theta)\cdot\bp|,\ |\beperp(\theta)\cdot\bp|\right\}$. With this notation, $Q(\bc,\theta)$ is the set of points $\bp$ such that $N_\theta(\bp-\bc)\leq1/2$, and its interior is the set of points such that $N_\theta(\bp-\bc)<1/2$.
+
+For $L>0$, we refer to the square $[0,L]^2$ as the \textit{board} of side $L$. A \textit{packing} of $n$ squares on the board is a collection of $n$ unit squares that are contained in the board and have pairwise disjoint interiors. In particular, two squares of a packing can touch along their boundaries. We define $s(n)$ as the smallest side of a board that admits a packing of $n$ squares:
+\begin{equation}\label{eq:sn}
+s(n)=\min\left\{L>0\ :\ \text{there exists a packing of $n$ squares on the board of side $L$}\right\}.
+\end{equation}
+The minimum is attained because the set of packings on a board is compact. Moreover, a packing on the board of side $L$ is also a packing on any larger board. The restriction to boards is without loss of generality, since a rigid motion maps any square container onto a board.
+
+\subsection{Marks and ownership}
+\label{subsec:marks}
+
+Our case decomposition relies on a finite set of points of the board, referred to as \textit{marks}, with the following property.
+
+\begin{definition}[Mark property]\label{def:mp}
+Let $L>0$, let $\calM=\{\bmk_0,\cdots,\bmk_{M-1}\}$ be a set of $M$ points of $[0,L]^2$, and let $0<\rho<1/2$. The triple $(L,\calM,\rho)$ satisfies the mark property if, for every unit square $Q(\bc,\theta)\subseteq[0,L]^2$, there exists $i\in\{0,\cdots,M-1\}$ such that $N_\theta(\bmk_i-\bc)\leq\rho$.
+\end{definition}
+
+The mark property states that every unit square in the board has a mark within distance $\rho$ of its center, in the frame of the square. Since $\rho<1/2$, this mark lies in the interior of the square. A set of marks with this property is therefore an unavoidable set in the sense of \cite{friedman2009packing}, with a margin of $1/2-\rho$.
+
+Throughout this paper, we use $\rho=99999/200000$ and sets of $M=30$ marks arranged in six staggered rows of five. We denote by $\calM_0$ the set of marks of the board of side $L_0=28107/5000$, shown in Figure~\ref{fig:board}. We index the marks from 0 to 29 by increasing ordinate and then by increasing abscissa.~\ref{app:data} reports their coordinates.
+
+\begin{figure}[h!]
+\centering
+\input{figures/fig_board.tex}
+\caption{The board of side $L_0=28107/5000$ and its thirty marks. The half turn about the center of the board maps mark $i$ to mark $29-i$.}
+\label{fig:board}
+\vspace{-12pt}
+\end{figure}
+
+\begin{proposition}[Mark property of the board]\label{prop:mp}
+The triple $(L_0,\calM_0,\rho)$ satisfies the mark property.
+\end{proposition}
+
+The proof of Proposition~\ref{prop:mp} involves a finite computation in exact arithmetic. It covers the range of angles by finitely many intervals. For each interval, it verifies that squares of side slightly below $2\rho$ centered at the marks, taken at the middle angle of the interval, cover the centers of all unit squares in the board with angle in the interval.
+
+We use the mark property to associate each square of a packing with a distinct mark.
+
+\begin{definition}[Ownership]\label{def:own}
+Suppose that $(L,\calM,\rho)$ satisfies the mark property, and let $S_1,\cdots,S_n$ be a packing on the board of side $L$, with $S_k=Q(\bc_k,\theta_k)$. For each $k$, the square $S_k$ \textit{owns} a mark $i_k$ that minimizes $N_{\theta_k}(\bmk_i-\bc_k)$ over $i\in\{0,\cdots,M-1\}$, with ties broken arbitrarily. We refer to $\calE=\{0,\cdots,M-1\}\setminus\{i_1,\cdots,i_n\}$ as the \textit{unowned set} of the packing.
+\end{definition}
+
+\begin{lemma}[Distinct owned marks]\label{lem:own}
+Under the conditions of Definition~\ref{def:own}, the marks $i_1,\cdots,i_n$ are pairwise distinct. Therefore, $|\calE|=M-n$.
+\end{lemma}
+
+Lemma~\ref{lem:own} follows from the fact that each owned mark lies in the interior of its square, whereas the squares of a packing have disjoint interiors. With $n=26$ squares and $M=30$ marks, every packing has exactly four unowned marks. When two marks are equally close to the center of a square, the unowned set depends on how the tie is broken; all subsequent results hold for any choice.
+
+\subsection{Cases and admissible families}
+\label{subsec:cases}
+
+A symmetry of the board that maps $\calM$ onto itself maps a packing with unowned set $\calE$ onto a packing whose unowned set is the image of $\calE$. For the marks $\calM_0$, the only such symmetries are the identity and the half turn about the center of the board, which maps mark $i$ to mark $29-i$.
+
+\begin{definition}[Case]\label{def:case}
+A \textit{case} is a pair $\{\calE,29-\calE\}$, where $\calE$ is a set of four marks of $\calM_0$ and $29-\calE=\{29-i:i\in\calE\}$. A packing of 26 squares on the board of side $L_0$ \textit{belongs} to the case if its unowned set is $\calE$ or $29-\calE$.
+\end{definition}
+
+There are $\binom{30}{4}=27{,}405$ sets of four marks. The half turn exchanges 15 pairs of marks, so it leaves $\binom{15}{2}=105$ of these sets unchanged. The number of cases is therefore $(27{,}405+105)/2=13{,}755$. We write a case as the smaller of its two sets in lexicographic order; for example, the packing shown in Figure~\ref{fig:packing} belongs to case $(10,12,14,18)$. By symmetry, a property that holds for all packings with unowned set $\calE$ also holds, after the half turn, for all packings with unowned set $29-\calE$.
+
+Next, we collect the properties of a packing that the exclusion argument uses. Given an unowned set $\calE$, we denote by $\calO=\{0,\cdots,M-1\}\setminus\calE$ the set of owned marks, and we index the squares of a packing by the marks that they own. Thus, $S_i=Q(\bc_i,\theta_i)$ denotes the square that owns mark $i\in\calO$.
+
+\begin{definition}[Admissible family]\label{def:adm}
+A family of unit squares $(S_i)_{i\in\calO}$ is \textit{admissible} for $\calE$ on $(L,\calM,\rho)$ if the following conditions hold for every $i\in\calO$:
+\begin{itemize}
+\item[(W)] $S_i\subseteq[0,L]^2$;
+\item[(C)] $N_{\theta_i}(\bmk_i-\bc_i)\leq\rho$;
+\item[(N)] $N_{\theta_i}(\bmk_j-\bc_i)\geq N_{\theta_i}(\bmk_i-\bc_i)$ for all $j\in\{0,\cdots,M-1\}$;
+\item[(A)] no mark $\bmk_j$ with $j\in\calO$, $j\neq i$, lies in the interior of $S_i$;
+\item[(D)] the interiors of $S_i$ and $S_j$ are disjoint for all $j\in\calO$, $j\neq i$.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}[Packings are admissible]\label{lem:adm}
+Suppose that $(L,\calM,\rho)$ satisfies the mark property. Every packing of $M-|\calE|$ squares on the board of side $L$ with unowned set $\calE$ forms an admissible family for $\calE$.
+\end{lemma}
+
+Conditions (W) and (D) state that the squares form a packing on the board. Conditions (C) and (N) state that each square owns the nearest mark, which lies within distance $\rho$ of its center. Condition (A) follows from Lemma~\ref{lem:own}: a mark owned by a square lies in the interior of that square, so it cannot lie in the interior of another square of the packing. By Lemma~\ref{lem:adm}, a case contains no packing as soon as no admissible family exists for one of its two sets.
+
+\subsection{Reduction to a single board}
+\label{subsec:concentric}
+
+We prove the exact value on the board of side $L_0$ alone. Lemma~\ref{lem:mono} shows that this board accounts for every container of smaller side.
+
+\begin{lemma}[Concentric boards]\label{lem:mono}
+Let $L\leq L_0$ and $d=(L_0-L)/2$. If $S_1,\cdots,S_n$ is a packing on the board of side $L$, then the translated squares $S_1+(d,d),\cdots,S_n+(d,d)$ form a packing on the board of side $L_0$, contained in the square $[d,L_0-d]^2$.
+\end{lemma}
+
+Consequently, every packing of 26 squares in a container of side $L\leq L_0$ belongs, after a translation, to one of the 13,755 cases of the board of side $L_0$. In particular, the mark property is required on the board of side $L_0$ only. In the remainder of the paper, we show that each case either contains no packing (Section~\ref{sec:exclusion}) or contains only packings of side at least $U$ (Section~\ref{sec:side}).
+
+\section{The exclusion argument}
+\label{sec:exclusion}
+
+The exclusion argument proves that there exists no admissible family for a given unowned set $\calE$. By Lemma~\ref{lem:adm}, no packing on the board then has unowned set $\calE$. Section~\ref{subsec:state} describes the set of candidate families in finite terms, through angle intervals and polygons. Section~\ref{subsec:steps} defines the rules that remove parts of this set, and the certificates that record their application. Section~\ref{subsec:sound} proves that a verified certificate excludes the unowned set. Throughout this section, we fix a triple $(L,\calM,\rho)$ with $0<\rho<1/2$ and an unowned set $\calE$, and we take the angle of every square in $[0,\pi/2]$.
+
+\subsection{Angle intervals and states}
+\label{subsec:state}
+
+We discretize the angle of each square into intervals, and we describe the possible centers of each square by one polygon per interval. Let $0=t_0<t_1<\cdots<t_K=1$ be rational numbers, and let $\theta_a=2\arctan t_a$. We refer to $t_0,\cdots,t_K$ as an \textit{angle grid}, and to $[\theta_a,\theta_{a+1}]$ as the \textit{angle interval} $a$, for $a=0,\cdots,K-1$. The $K$ angle intervals cover $[0,\pi/2]$. For $t_a=p/q$, the direction $\bev(\theta_a)$ has the rational coordinates $(q^2-p^2)/(q^2+p^2)$ and $2pq/(q^2+p^2)$, so all quantities evaluated at the end points of an angle interval are rational.
+
+We attach two objects to each angle interval $a$. The first one is the \textit{wall box} $[h_a,L-h_a]^2$, where $h_a=\min\{h(\theta_a),h(\theta_{a+1})\}$ and $h(\theta)=(\cos\theta+\sin\theta)/2$. A square $Q(\bc,\theta)$ lies in the board if and only if both coordinates of $\bc$ lie in $[h(\theta),L-h(\theta)]$. Since $h$ is concave on $[0,\pi/2]$, the wall box contains the center of every square in the board with angle in interval $a$. The second one is an \textit{inner shape} $I_a$, defined as a convex polygon with rational vertices and nonempty interior such that:
+\begin{equation}\label{eq:inner}
+I_a\subseteq Q(\bzero,\theta)\ \ \text{for all }\theta\in[\theta_a,\theta_{a+1}],\qquad\text{and}\qquad I_a=-I_a.
+\end{equation}
+Thus, a square with center $\bc$ and angle in interval $a$ contains the polygon $\bc+I_a$. We denote by $\sigma_a(\bnu)=\max_{\bp\in I_a}\bnu\cdot\bp$ the support function of $I_a$.
+
+\begin{definition}[State]\label{def:state}
+A \textit{state} assigns a closed convex polygon $P_{i,a}$ with rational vertices, possibly empty, to each owned mark $i\in\calO$ and each angle interval $a$. The \textit{initial state} assigns the wall box of interval $a$ to each pair $(i,a)$. A state \textit{admits} an admissible family $(S_i)_{i\in\calO}$ if, for every $i\in\calO$, there exists an angle interval $a$ such that $\theta_i\in[\theta_a,\theta_{a+1}]$ and $\bc_i\in P_{i,a}$.
+\end{definition}
+
+A state provides a finite description of a set of families: the angle of each square lies in some angle interval, and its center lies in the polygon of that interval. Figure~\ref{fig:state} illustrates the polygons of one square. The initial state admits every admissible family, per condition (W).
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\begin{scope}[shift={(0,0)}]
+  \draw[dashed] (0,0) rectangle (3.4,3.4);
+  \draw[fill=black!10] (0.9,1.0) -- (2.3,0.8) -- (2.8,1.7) -- (2.2,2.6) -- (1.1,2.4) -- cycle;
+  \node[font=\scriptsize] at (1.85,1.7) {$P_{i,a-1}$};
+  \node[below] at (1.7,-0.1) {interval $a-1$};
+\end{scope}
+\begin{scope}[shift={(4.4,0)}]
+  \draw[dashed] (0,0) rectangle (3.4,3.4);
+  \draw[fill=black!10] (0.7,0.9) -- (2.5,0.7) -- (3.0,1.8) -- (2.72,2.2) -- (0.8875,1.9) -- cycle;
+  \draw[pattern=north east lines] (0.8875,1.9) -- (2.72,2.2) -- (2.3,2.8) -- (1.0,2.5) -- cycle;
+  \draw[line width=0.9pt] (0.2,1.7874) -- (3.3,2.2950);
+  \node[font=\footnotesize] at (1.8,1.35) {$P_{i,a}$};
+  \node[fill=white,inner sep=1pt,font=\footnotesize] at (1.75,2.38) {$X$};
+  \node[below] at (1.7,-0.1) {interval $a$};
+\end{scope}
+\begin{scope}[shift={(8.8,0)}]
+  \draw[dashed] (0,0) rectangle (3.4,3.4);
+  \draw[fill=black!10] (1.2,0.8) -- (2.6,1.0) -- (2.7,1.9) -- (1.9,2.3) -- (1.0,1.6) -- cycle;
+  \node[font=\scriptsize] at (1.85,1.5) {$P_{i,a+1}$};
+  \node[below] at (1.7,-0.1) {interval $a+1$};
+\end{scope}
+\end{tikzpicture}
+\caption{Illustration of a state for one square $i$. [Dashed squares: wall boxes; gray polygons: possible centers of the square for each angle interval; hatched region: part $X$ removed by a cut.]}
+\label{fig:state}
+\vspace{-12pt}
+\end{figure}
+
+\subsection{Cuts, splits and certificates}
+\label{subsec:steps}
+
+We refine a state through three types of steps, which we organize in a binary tree referred to as a \textit{certificate}. Each node of the tree is associated with a state, and the root is associated with the initial state. A node consists of a sequence of cuts, followed by either a split or a leaf:
+\begin{itemize}
+\item[--] A \textit{cut} removes a part of one polygon. It specifies an owned mark $i$, an angle interval $a$, and a closed half-plane with rational coefficients. The removed part $X$ is the intersection of $P_{i,a}$ with the half-plane, and $P_{i,a}$ is replaced by its intersection with the opposite closed half-plane. A cut is valid if $X$ is empty or if one of the four reasons of Definition~\ref{def:reasons} holds.
+\item[--] A \textit{split} divides a node into two children. It specifies an owned mark $i$ and one of three forms. A split in $x$ at a rational value $v$ intersects every polygon $P_{i,a}$ with $\{x\leq v\}$ in the first child and with $\{x\geq v\}$ in the second child; a split in $y$ proceeds identically with the second coordinate. A split of the angle intervals at an index $v$ retains the polygons $P_{i,a}$ with $a<v$ in the first child and those with $a\geq v$ in the second child, and empties the other polygons of square $i$.
+\item[--] A \textit{leaf} specifies an owned mark $i$. It is valid if all polygons $P_{i,a}$ of the node are empty.
+\end{itemize}
+
+To state the reasons, we denote by $\bg\in\{\bev,\beperp,-\bev,-\beperp\}$ a signed axis, so that $N_\theta(\bp)=\max_{\bg}\bg(\theta)\cdot\bp$. We denote by $\theta'\in\{\theta_a,\theta_{a+1}\}$ an end point of the angle interval of the cut.
+
+\begin{definition}[Reasons for a cut]\label{def:reasons}
+Let $X$ be the part removed by a cut on mark $i$ and angle interval $a$.
+\begin{itemize}
+\item[(R1)] \textit{The owned mark is too far.} There exists a signed axis $\bg$ such that $\bg(\theta')\cdot(\bmk_i-\bw)>\rho$ for both end points $\theta'$ and every vertex $\bw$ of $X$.
+\item[(R2)] \textit{Another mark is nearer.} There exist a mark $j\neq i$ and a signed axis $\bg$ such that $\bg(\theta')\cdot(\bmk_i-\bw)>\bg'(\theta')\cdot(\bmk_j-\bw)$ for both end points $\theta'$, all four signed axes $\bg'$, and every vertex $\bw$ of $X$.
+\item[(R3)] \textit{An owned mark lies in the interior of the square.} There exists $j\in\calO$, $j\neq i$, such that $\bnu\cdot(\bmk_j-\bw)<\sigma_a(\bnu)$ for every facet normal $\bnu$ of $I_a$ and every vertex $\bw$ of $X$.
+\item[(R4)] \textit{The square overlaps another square.} There exists $j\in\calO$, $j\neq i$, such that, for every angle interval $b$ with $P_{j,b}\neq\emptyset$ and every facet normal $\bnu$ of $I_a$ and of $I_b$,
+\[
+\max_{\bp}\ \bnu\cdot\bp-\min_{\bw}\ \bnu\cdot\bw<\sigma_a(\bnu)+\sigma_b(\bnu),
+\]
+where $\bp$ ranges over the vertices of $P_{j,b}$ and $\bw$ ranges over the vertices of $X$.
+\end{itemize}
+\end{definition}
+
+Each reason consists of finitely many strict inequalities between rational numbers. Reasons (R1), (R2) and (R3) involve one square and the marks; they correspond to conditions (C), (N) and (A) of Definition~\ref{def:adm}, respectively. Reason (R4) involves two squares and corresponds to condition (D): it removes the positions of square $i$ in which it overlaps square $j$ for every position of square $j$ in the current state. Thus, a restriction on the positions of one square restricts the positions of the neighboring squares.
+
+Algorithm~\ref{alg:check} verifies a certificate in exact arithmetic. We say that the certificate is \textit{accepted} if the algorithm terminates successfully.
+
+\begin{algorithm}[h!]
+\caption{Verification of a certificate for the unowned set $\calE$ on $(L,\calM,\rho)$.}\small
+\label{alg:check}
+\begin{algorithmic}
+\item \textbf{Initialization:} Verify that the angle grid is increasing from 0 to 1, and that each inner shape $I_a$ is convex and satisfies Equation~\eqref{eq:inner}. Set the state of the root to the initial state for $\calE$.
+\item Repeat, for each node of the tree, in depth-first order:
+\begin{itemize}
+\item[] \textbf{1. Cut.} For each cut of the node, compute the removed part $X$. If $X\neq\emptyset$, verify the reason of the cut per Definition~\ref{def:reasons}. Replace the polygon of the cut.
+\item[] \textbf{2. Split.} If the node ends with a split, assign the two restricted states to its children.
+\item[] \textbf{3. Leaf.} If the node ends with a leaf on mark $i$, verify that $P_{i,a}=\emptyset$ for all $a=0,\cdots,K-1$.
+\end{itemize}
+\item \textbf{Termination:} Accept if all verifications hold and all steps of the certificate have been processed.
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Soundness}
+\label{subsec:sound}
+
+Theorem~\ref{thm:sound} provides the main result of this section, showing that an accepted certificate excludes the unowned set. The proof is outlined below, and detailed in~\ref{app:sound}.
+
+\begin{theorem}[Soundness]\label{thm:sound}
+Suppose that Algorithm~\ref{alg:check} accepts a certificate for the unowned set $\calE$ on $(L,\calM,\rho)$. Then, there exists no admissible family for $\calE$. If, in addition, $(L,\calM,\rho)$ satisfies the mark property, then no packing of $M-|\calE|$ squares on the board of side $L$ has unowned set $\calE$.
+\end{theorem}
+
+\proof{Sketch of the proof.}
+We show that every admissible family that is admitted by the state of a node remains admitted along the certificate. Lemma~\ref{lem:root} shows that the initial state admits every admissible family, using condition (W).
+
+Lemma~\ref{lem:cut} shows that a valid cut preserves the admitted families. The proof considers a family whose square $i$ has its angle in interval $a$ and its center in the removed part $X$, and shows that this family violates one of the conditions (C), (N), (A) and (D). It uses two facts. First, the inequalities of each reason are affine in the center of the square, so they extend from the vertices of $X$ to all of $X$. Second, each signed axis $\bg(\theta)$ with $\theta$ in the interval is a nonnegative combination of $\bg(\theta_a)$ and $\bg(\theta_{a+1})$ with coefficients summing to at least one (Lemma~\ref{lem:cone}), so the inequalities of (R1) and (R2) extend from the end points to the whole interval. For (R3) and (R4), the proof uses the inner shapes: the inequalities imply that a point lies in the interior of $I_a$, or of the Minkowski sum $I_a+I_b$, and Equation~\eqref{eq:inner} then yields a point in the interior of the square, or of both squares.
+
+Lemma~\ref{lem:split} shows that a family admitted by a node with a split is admitted by at least one of its two children. By induction, an admissible family would be admitted by a leaf. This contradicts the validity of the leaf, since one of its squares has no polygon left. The last statement follows from Lemma~\ref{lem:adm}.\hfill\Halmos
+\endproof
+
+Theorem~\ref{thm:sound} applies to any accepted certificate, irrespective of the procedure that generated it. In particular, the branch-and-bound search determines which certificates are found, whereas the proof relies on the exact verification of Algorithm~\ref{alg:check} alone. We obtain the following result for a board by applying Theorem~\ref{thm:sound} to every case.
+
+\begin{corollary}[Exclusion on a board]\label{cor:board}
+Suppose that $(L,\calM,\rho)$ satisfies the mark property with $M=30$ and that the half turn of the board maps $\calM$ onto itself. If each of the 13,755 cases admits an accepted certificate for one of its two sets, then there exists no packing of 26 squares on the board of side $L$, and $s(26)>L$.
+\end{corollary}
+
+Corollary~\ref{cor:board} yields lower bounds on $s(26)$ from boards of side below $U$, which we report in Section~\ref{subsec:computation}. However, it cannot yield the exact value. Indeed, any board of side $L\geq U$ admits a packing, and a finite number of boards of side below $U$ leaves a gap to $U$. On the board of side $L_0>U$, the exclusion argument applies to the cases that contain no packing; we treat the other cases next.
+
+\section{The side argument}
+\label{sec:side}
+
+We now consider the cases that contain packings on the board of side $L_0$. For these cases, we prove that every packing has side at least $U$. Section~\ref{subsec:core} states our main technical result, a lemma on 15 squares that provides the bound $L\geq U$ under explicit hypotheses. Section~\ref{subsec:patterns} applies the lemma to a case through a pattern and eight statements. Section~\ref{subsec:trees} verifies the statements over all admissible families of a case, using trees that extend the certificates of Section~\ref{sec:exclusion}.
+
+\subsection{A lemma on fifteen squares}
+\label{subsec:core}
+
+In the best known packing, the side $U$ is determined by 15 of the 26 squares, shown in Figure~\ref{fig:lemma}. We consider a container $[0,L]^2$ and denote its corners by $\sw$, $\se$, $\nw$ and $\nea$. We assign the following \textit{roles} to the 15 squares. Each corner $\kappa$ has a \textit{corner square} $A_\kappa$, an \textit{inner square} $B_\kappa$ and an \textit{arm} $T_\kappa$. Each of the two east corners has in addition a \textit{column square} $C_\kappa$. Finally, there is one \textit{center square} $Z$. We define $m_\kappa=1$ for the two west corners and $m_\kappa=2$ for the two east corners. In the best known packing, the corner squares, inner squares and column squares are axis-parallel, whereas the center square and the four arms are rotated by 45 degrees.
+
+\begin{figure}[h!]
+\centering
+\input{figures/fig_lemma.tex}
+\caption{The fifteen squares of Theorem~\ref{thm:core} in the best known packing. [Gray squares: the fifteen squares with their roles; dotted squares: the other eleven squares; black dots: apexes of the inner squares; dashed lines: diagonal lines; dash-dotted lines: vertical lines; dotted lines: horizontal lines, for $s=s'=1/2$.]}
+\label{fig:lemma}
+\vspace{-12pt}
+\end{figure}
+
+The lemma relies on two sets of conditions that hold for any 15 squares of a packing in $[0,L]^2$:
+\begin{itemize}
+\item[(W$'$)] Eight wall conditions: $B_{\sw}$ and $B_{\nw}$ lie in $\{x\geq0\}$; $A_{\sw}$ and $A_{\se}$ lie in $\{y\geq0\}$; $A_{\nw}$ and $A_{\nea}$ lie in $\{y\leq L\}$; $C_{\se}$ and $C_{\nea}$ lie in $\{x\leq L\}$.
+\item[(D$'$)] Disjoint interiors for 14 pairs of squares: $(A_\kappa,B_\kappa)$, $(B_\kappa,T_\kappa)$ and $(T_\kappa,Z)$ at each of the four corners, and $(C_\kappa,B_\kappa)$ at each of the two east corners.
+\end{itemize}
+
+We state the hypotheses of the lemma corner by corner. For a corner $\kappa$, we consider the reflection of the container that maps $\kappa$ to the origin, and we refer to the resulting coordinates $(X,Y)$ as the \textit{frame} of $\kappa$. In this frame, the wall conditions read $A_\kappa\subseteq\{Y\geq0\}$, $B_\kappa\subseteq\{X\geq0\}$ at a west corner, and $C_\kappa\subseteq\{X\geq0\}$ at an east corner. We define two unit vectors $\bwz=(1,1)/\sqrt{2}$ and $\bwzp=(-1,1)/\sqrt{2}$, which are the same in all four frames. In the frame of $\kappa$, we write the squares as follows, omitting the index $\kappa$:
+\[
+B=Q(\bb,\beta),\qquad A=Q(\bc_A,\beta_A),\qquad C=Q(\bc_C,\beta_C),\qquad T=Q(\bc_T,\pi/4+\psi),\qquad Z=Q(\bz,\pi/4+\varphi_\kappa),
+\]
+where all angles $\beta$, $\beta_A$, $\beta_C$, $\psi$ and $\varphi_\kappa$ are taken in $(-\pi/4,\pi/4]$. We denote by $\pi/4+\varphi$ the angle of $Z$ in the original coordinates, so that $\varphi_\kappa=\varphi$ in the frames of $\sw$ and $\nea$, and $\varphi_\kappa=-\varphi$ in the frames of $\se$ and $\nw$. We define $\bev=\bev(\beta)$, $\beperp=\beperp(\beta)$, $\gamma=\beta-\beta_A$ and $\gamma'=\beta-\beta_C$. The \textit{apex} of $B$ is the vertex $\bp=\bb+(\bev+\beperp)/2$. In the best known packing, all these angles are equal to zero and the apex is $\bp=(m_\kappa,2)$ in the frame of each corner.
+
+The hypotheses involve three lines per corner, defined in the frame of $\kappa$ for parameters $s,s'\in[0,1]$:
+\begin{itemize}
+\item[--] the \textit{diagonal line} $\Lambda=\{\bp+r\,\bwz:r\in\R\}$, which contains the apex;
+\item[--] the \textit{vertical line} $\Lambda^{v}(s)=\{\bp-s\,\bev-r\,\beperp:r\in\R\}$, at distance $s$ from the apex;
+\item[--] the \textit{horizontal line} $\Lambda^{h}(s')=\{\bp-s'\,\beperp-r\,\bev:r\in\R\}$, at distance $s'$ from the apex.
+\end{itemize}
+In the best known packing, the diagonal line crosses the arm and the center square, the vertical line crosses the inner square and the corner square, and the horizontal line crosses the inner square and the column square, in each instance through two opposite edges. The following conditions require that the same lines still cross the same squares through opposite edges.
+
+\begin{definition}[Crossing conditions at corner $\kappa$]\label{def:hyp}
+The 15 squares satisfy the crossing conditions at corner $\kappa$ if the following holds, in the frame of $\kappa$:
+\begin{itemize}
+\item[(H1)] The diagonal line crosses the arm and then the center square:
+\begin{align*}
+&0<(\bp-\bz)\cdot\bwzp<\frac{\cos\varphi-|\sin\varphi|}{2},\qquad |(\bp-\bc_T)\cdot\bwzp|<\frac{\cos\psi-|\sin\psi|}{2},\\
+&0<\frac{(\bc_T-\bp)\cdot\bev(\pi/4+\psi)}{\cos\psi}<\frac{(\bz-\bp)\cdot\bev(\pi/4+\varphi_\kappa)}{\cos\varphi}.
+\end{align*}
+\item[(H2)] There exists $s\in(0,1)$ such that the vertical line $\Lambda^{v}(s)$ crosses the corner square beyond the inner square:
+\[
+\left|(\bb-\bc_A)\cdot\bev+\tfrac12-s\right|<\frac{\cos\gamma-|\sin\gamma|}{2},\qquad (\bb-\bc_A)\cdot\beperp(\beta_A)+\left(\tfrac12-s\right)\sin\gamma>0.
+\]
+\item[(H3)] If $\kappa$ is an east corner, there exists $s'\in(0,1)$ such that the horizontal line $\Lambda^{h}(s')$ crosses the column square beyond the inner square:
+\[
+\left|(\bb-\bc_C)\cdot\beperp+\tfrac12-s'\right|<\frac{\cos\gamma'-|\sin\gamma'|}{2},\qquad (\bb-\bc_C)\cdot\bev(\beta_C)-\left(\tfrac12-s'\right)\sin\gamma'>0.
+\]
+If $\kappa$ is a west corner, $s'$ is any number in $[0,1]$.
+\item[(G)] The parameters $s$ and $s'$ of (H2) and (H3) satisfy $\sin\beta\,(s-s')\geq(m_\kappa+2)(1-\cos\beta)$.
+\end{itemize}
+\end{definition}
+
+The first inequalities in (H1), (H2) and (H3) bound the distances from the centers of $Z$, $T$, $A$ and $C$ to the corresponding lines, which ensures that each line crosses each square through two opposite edges. The remaining inequalities in (H1), (H2) and (H3) determine the order in which a line crosses two squares. Condition (G) controls the rotation of the inner square: it holds with equality when $\beta=0$, and it requires that $s-s'$ has the sign of $\beta$ and is at least $(m_\kappa+2)\tan(|\beta|/2)$ in absolute value otherwise. None of these conditions involves the side $L$ of the container, and all of them are invariant under a common translation of the 15 squares.
+
+\begin{theorem}[Fifteen squares]\label{thm:core}
+Suppose that 15 unit squares with the above roles satisfy conditions \textup{(W$'$)} and \textup{(D$'$)} for some $L>0$, and the crossing conditions of Definition~\ref{def:hyp} at each of the four corners. Let $\delta_\kappa=(\bp_\kappa-\bz_\kappa)\cdot\bwzp$ and $g_\kappa=\sin\beta_\kappa(s_\kappa-s'_\kappa)-(m_\kappa+2)(1-\cos\beta_\kappa)$ in the frame of corner $\kappa$. Then, for each pair of opposite corners $\{\kappa,\bar\kappa\}=\{\sw,\nea\}$ and $\{\kappa,\bar\kappa\}=\{\se,\nw\}$:
+\begin{equation}\label{eq:core-pair}
+L\geq\frac72+\frac{\sec\varphi+\sec\psi_\kappa+\sec\psi_{\bar\kappa}+(\delta_\kappa+\delta_{\bar\kappa})\tan\varphi_\kappa}{\sqrt{2}}+\frac{g_\kappa+g_{\bar\kappa}}{2}.
+\end{equation}
+Consequently, with $\delta=\min\{\delta_{\sw}+\delta_{\nea},\ \delta_{\se}+\delta_{\nw}\}>0$:
+\begin{equation}\label{eq:core}
+L\geq U+\frac{(\sec\varphi-1)+\delta\,|\tan\varphi|}{\sqrt{2}}\geq U.
+\end{equation}
+\end{theorem}
+
+\proof{Sketch of the proof.}
+We bound the position of the center square from each corner, along three chains of squares. Lemma~\ref{lem:traverse} shows that a line that passes sufficiently close to the center of a square crosses it through two opposite edges, in a chord of length $\sec\gamma$, where $\gamma$ denotes the angle between the line and the edges that it does not cross. Lemma~\ref{lem:chords} shows that the chords cut out of two squares with disjoint interiors do not overlap.
+
+In the frame of a corner, Lemma~\ref{lem:diag} applies these facts to the diagonal line, which crosses the arm and the center square, and obtains $(\bz-\bp)\cdot\bwz\geq\sec\psi+\frac12\sec\varphi+\delta\tan\varphi_\kappa$. Lemma~\ref{lem:vert} applies them to the vertical line, which crosses the inner square and the corner square down to the wall, and bounds the second coordinate of the apex from below. Lemma~\ref{lem:horiz} proceeds similarly with the horizontal line and the first coordinate of the apex. Together with condition (G), the three lemmas yield a lower bound on $\bz\cdot\bwz$ in the frame of each corner.
+
+For two opposite corners, the two values of $\bz\cdot\bwz$ sum to $\sqrt{2}L$, which gives Equation~\eqref{eq:core-pair}. The term in $\tan\varphi_\kappa$ has opposite signs for the two pairs of opposite corners, so one of the two pairs yields $|\tan\varphi|$. Equation~\eqref{eq:core} follows from $\sec\psi_\kappa\geq1$, $g_\kappa\geq0$ and $7/2+3/\sqrt{2}=U$.\hfill\Halmos
+\endproof
+
+Theorem~\ref{thm:core} shows that, under the crossing conditions, the container cannot be smaller than the best known packing. The bound is attained when all angles are equal to zero and all chords are adjacent, as in the best known packing. Moreover, a rotation of the center square by $\varphi$ increases the bound by at least $\delta|\tan\varphi|/\sqrt{2}$. The role of the two pairs of opposite corners can be seen from Equation~\eqref{eq:core-pair}: for a single pair, the term $(\delta_\kappa+\delta_{\bar\kappa})\tan\varphi_\kappa$ is negative for one direction of rotation, and the bound falls below $U$. The value of $U$ results from the identity $2U-7=3\sqrt{2}$: the axis-parallel squares contribute seven unit lengths to the two chains of a pair, and the arms and the center square contribute a length of three along the diagonal.
+
+The crossing conditions are required for the result. Indeed, there exist 15 squares that satisfy conditions (W$'$) and (D$'$) in a container of side $L<U-1.1\times10^{-3}$, with each coordinate within $0.1002$ of its value in the best known packing; we verified this configuration in exact rational arithmetic. Therefore, the side argument needs to establish the crossing conditions for every packing to which it applies Theorem~\ref{thm:core}.
+
+\subsection{Patterns and statements}
+\label{subsec:patterns}
+
+Theorem~\ref{thm:core} involves 15 squares with roles. To apply it to a case, we need to specify which squares of a packing take which roles, and to verify the crossing conditions for every admissible family of the case. In the remainder of this section, we fix the triple $(L_0,\calM_0,\rho)$ and an unowned set $\calE$.
+
+\begin{definition}[Pattern]\label{def:pattern}
+A \textit{pattern} for $\calE$ consists of a symmetry $\eta$ of the board, among the eight symmetries of the square, and an injective map $r$ from the 15 roles to the owned marks $\calO$. For an admissible family $(S_i)_{i\in\calO}$, the \textit{role squares} of the pattern are the 15 squares $\eta(S_{r(\cdot)})$.
+\end{definition}
+
+The symmetry $\eta$ is required because the best known packing can be placed on the board in eight orientations, whereas the marks are invariant under the half turn only. The map $r$ identifies, through the marks that they own, the 15 squares that take the roles. Since Theorem~\ref{thm:core} applies to any 15 distinct squares of a packing that satisfy its conditions, an inadequate pattern makes the verification below fail but cannot lead to an incorrect conclusion.
+
+\begin{definition}[Statements]\label{def:statements}
+Given a pattern, we define two \textit{statements} for each corner $\kappa$. Statement $(\kappa,1)$ holds for an admissible family if its role squares satisfy (H1) at corner $\kappa$. Statement $(\kappa,2)$ holds if there exist $s$ and $s'$ such that its role squares satisfy (H2), (H3) and (G) at corner $\kappa$.
+\end{definition}
+
+Statement $(\kappa,2)$ combines (H2), (H3) and (G) because these conditions involve the same parameters $s$ and $s'$. Statement $(\kappa,1)$ involves the squares $B_\kappa$, $T_\kappa$ and $Z$, and statement $(\kappa,2)$ involves the squares $A_\kappa$, $B_\kappa$ and, at an east corner, $C_\kappa$. Thus, each of the eight statements depends on at most three squares, which facilitates its verification. Proposition~\ref{prop:eight} shows that the eight statements yield the desired bound.
+
+\begin{proposition}[Eight statements]\label{prop:eight}
+Suppose that $(L_0,\calM_0,\rho)$ satisfies the mark property and that, for one pattern for $\calE$, each of the eight statements holds for every admissible family for $\calE$. Then, every packing of 26 squares on the board of side $L_0$ that has unowned set $\calE$ and is contained in a square $[d,L_0-d]^2$ with $d\geq0$ satisfies $L_0-2d\geq U$.
+\end{proposition}
+
+In Proposition~\ref{prop:eight}, the board of side $L_0$ serves to define the unowned set and the admissible families, whereas the conclusion involves the side $L_0-2d$ of the square that contains the packing. By Lemma~\ref{lem:mono}, this is the setting obtained from a packing in a container of side $L=L_0-2d$.
+
+\subsection{Statement trees}
+\label{subsec:trees}
+
+We verify a statement over all admissible families using a tree of the same form as a certificate, in which a node can also end with a second type of leaf. For a node with polygons $P_{i,a}$, we denote by $\calD_i$ the set of angles and centers that the node retains for square $i$:
+\[
+\calD_i=\bigcup_{a\,:\,P_{i,a}\neq\emptyset}\ [\theta_a,\theta_{a+1}]\times P_{i,a}.
+\]
+
+\begin{definition}[Statement tree]\label{def:tree}
+A \textit{statement tree} for a pattern and a statement $(\kappa,g)$ is a tree of cuts, splits and leaves as in Section~\ref{subsec:steps}, in which a node can also end with a \textit{containment leaf}. A containment leaf is valid if the inequalities of statement $(\kappa,g)$ hold for all angles and centers of the squares of the statement in the product of their sets $\calD_i$.
+\end{definition}
+
+A statement tree therefore partitions the admissible families into regions of two types: regions that contain no admissible family, which end with a leaf as in Section~\ref{sec:exclusion}, and regions on which the statement holds, which end with a containment leaf. We verify a containment leaf by interval arithmetic in rational numbers. For a statement $(\kappa,2)$, we use two pairs of parameters $(s,s')$ that are constant over the leaf, one for $\beta\geq0$ and one for $\beta\leq0$.
+
+\begin{proposition}[Statement trees]\label{prop:tree}
+Suppose that a statement tree for a pattern and a statement $(\kappa,g)$ starts from the initial state for $\calE$ on $(L_0,\calM_0,\rho)$, and that all its cuts, leaves and containment leaves are valid. Then, statement $(\kappa,g)$ holds for every admissible family for $\calE$.
+\end{proposition}
+
+Propositions~\ref{prop:eight} and~\ref{prop:tree} close a case with one pattern and eight statement trees. This is sufficient for 43 of the 51 cases of Section~\ref{sec:main}. For the other eight cases, the search for a single tree per statement does not terminate within our computational limits, or the case contains both the best known arrangement and its mirror image, which require two different patterns. In those cases, we prove a statement in several \textit{pieces}, each of which restricts the angles of some squares to a subset of the angle intervals, and we allow different pieces of a case to use different patterns.~\ref{app:pieces} formalizes this extension. Specifically, Definition~\ref{def:closed} defines a \textit{closed case}, in which the restrictions of the pieces cover all combinations of angle intervals, and Theorem~\ref{thm:pieces2} extends Proposition~\ref{prop:eight} to all closed cases.
+
+\section{Main result and verification}
+\label{sec:main}
+
+We combine the results of Sections~\ref{sec:setting} to~\ref{sec:side} to determine $s(26)$. Section~\ref{subsec:mainthm} states and proves the main theorem. Section~\ref{subsec:computation} reports the computation of the certificates and of the statement trees. Section~\ref{subsec:lean} describes the formalization of the proof in Lean~4.
+
+\subsection{The exact value of \texorpdfstring{$s(26)$}{s(26)}}
+\label{subsec:mainthm}
+
+The exclusion argument and the side argument enter the proof through the following result, which summarizes the outcome of the computation.
+
+\begin{proposition}[Cases of the board]\label{prop:cases}
+On the triple $(L_0,\calM_0,\rho)$:
+\begin{enumerate}
+\item[(i)] 13,704 cases admit a certificate for one of their two sets that is accepted by Algorithm~\ref{alg:check}; and
+\item[(ii)] each of the other 51 cases, listed in~\ref{app:data}, is closed in the sense of Definition~\ref{def:closed}.
+\end{enumerate}
+\end{proposition}
+
+The proof of Proposition~\ref{prop:cases} consists of the verification of 13,704 certificates and of the statement trees of 51 cases, which we report in Sections~\ref{subsec:computation} and~\ref{subsec:lean}. Theorem~\ref{thm:main} provides the main result of this paper.
+
+\begin{theorem}[Main result]\label{thm:main}
+The smallest square that contains 26 unit squares with pairwise disjoint interiors has side
+\[
+s(26)=\frac{7+3\sqrt{2}}{2}.
+\]
+Equivalently, there exists a packing of 26 unit squares in a square of side $L$ if and only if $L\geq(7+3\sqrt{2})/2$.
+\end{theorem}
+
+\proof{Proof.}
+The packing of Figure~\ref{fig:packing} has side $U$. Its coordinates lie in $\Q(\sqrt{2})$, and its 104 wall conditions and 325 disjointness conditions hold exactly in that field. Therefore, $s(26)\leq U$.
+
+Conversely, consider a packing of 26 unit squares in a square of side $L$. We show that $L\geq U$. If $L>L_0$, the result follows from $U\leq L_0$, which is equivalent to $3\sqrt{2}\leq2L_0-7=10607/2500$ and holds because $18\leq(10607/2500)^2$. We now assume that $L\leq L_0$. After a rigid motion, the container is the board of side $L$. By Lemma~\ref{lem:mono}, the translated squares form a packing on the board of side $L_0$ that is contained in $[d,L_0-d]^2$, with $d=(L_0-L)/2$. By Proposition~\ref{prop:mp} and Lemma~\ref{lem:own}, this packing has an unowned set $\calE$ of four marks, and it belongs to one of the 13,755 cases. After applying the half turn of the board if necessary, which maps the square $[d,L_0-d]^2$ onto itself, we can assume that $\calE$ is the set of the case to which Proposition~\ref{prop:cases} refers. If the case is one of the 13,704 cases of Proposition~\ref{prop:cases}(i), Theorem~\ref{thm:sound} states that no packing on the board of side $L_0$ has unowned set $\calE$, which is a contradiction. Hence, the case is one of the 51 cases of Proposition~\ref{prop:cases}(ii), and Theorem~\ref{thm:pieces2} gives $L=L_0-2d\geq U$. This completes the proof.\hfill\Halmos
+\endproof
+
+The proof reaches the irrational value $U$ from a board of rational side as follows. All verifications of certificates and statement trees are comparisons of rational numbers on the board of side $L_0$, and they do not involve $U$. The number $U$ appears in two places only: the conclusion of Theorem~\ref{thm:core}, which is an inequality between real numbers obtained from $7/2+3/\sqrt{2}=U$, and the inequality $U\leq L_0$. In particular, the packings of side between $U$ and $L_0$ belong to the 51 cases of Proposition~\ref{prop:cases}(ii), for which we prove the bound $L\geq U$ that these packings satisfy.
+
+\subsection{Computation}
+\label{subsec:computation}
+
+We generate the certificates with a branch-and-bound search in floating-point arithmetic. The search applies a cut when one of the four reasons of Definition~\ref{def:reasons} holds with a margin of $10^{-9}$, and it applies a split when no cut is available. We run the search with increasingly fine angle grids: 55 angle intervals that are finer around the directions of the axes, then 128 uniform intervals, then 270 uniform intervals, and finally grids that are refined around the angles retained by the squares of an unresolved node. A typical certificate comprises 100,000 cuts.
+
+We verify every certificate with two exact checkers that share no code. One checker implements Algorithm~\ref{alg:check} in C++ with integer arithmetic of arbitrary precision; it was written from the specification of the certificates, independently from the search program. The other checker is the Lean implementation described in Section~\ref{subsec:lean}. Both checkers accept all certificates reported in this section.
+
+Table~\ref{tab:boards} reports the results for four boards. In addition to the board of side $L_0$, we consider three boards of side below $U$, each with its own set of thirty marks satisfying the mark property (\ref{app:data}). On the boards of side $1113/200$, $279/50$ and $28/5$, the exclusion argument closes all 13,755 cases. By Corollary~\ref{cor:board}, we obtain $s(26)>28/5$ from the exclusion argument alone, which reduces the gap between the lower bound and the upper bound from $0.066$ to $0.021$. The number of cases whose certificate comprises a split increases from 6 to 857 as the side of the board increases from $1113/200$ to $28/5$, which reflects the smaller margin to the side $U$.
+
+\begin{table}[h!]
+\centering
+\footnotesize\renewcommand{\arraystretch}{1.0}
+\caption{Number of cases closed by each argument, for four boards.}
+\label{tab:boards}
+\begin{tabular}{lcccccc}
+\toprule
+Side of the board & Decimal value & Cases & \multicolumn{3}{c}{Exclusion argument} & Side argument \\
+\cmidrule{4-6}
+ & & & Without split & With split & Total & \\
+\hline
+$1113/200$ & 5.565 & 13,755 & 13,749 & 6 & 13,755 & 0 \\
+$279/50$ & 5.58 & 13,755 & 13,736 & 19 & 13,755 & 0 \\
+$28/5$ & 5.6 & 13,755 & 12,898 & 857 & 13,755 & 0 \\
+$28107/5000$ & 5.6214 & 13,755 & 13,300 & 404 & 13,704 & 51 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the board of side $L_0$, the exclusion argument closes 13,704 cases. The search with 55 and 128 angle intervals closes 12,788 of them, and the finer grids close the other 916. The largest certificate, for case $(7,14,16,21)$, involves 1,052 angle intervals and 3,274,114 cuts.
+
+The remaining 51 cases are closed by the side argument. For 43 of them, each of the eight statements is proved by a single statement tree. The other eight cases involve pieces: three cases contain both the best known arrangement and its mirror image and use two patterns, and five cases have at least one statement proved in several pieces. In total, the 51 cases involve 631 trees and 3,102 containment leaves. The trees use 270 uniform angle intervals, except in cases $(5,13,14,22)$, $(7,15,16,19)$ and $(10,12,13,19)$, in which some pieces use refined grids of up to 542 angle intervals. These results complete the verification of Proposition~\ref{prop:cases} with the C++ checker, extended to statement trees, and with the interval-arithmetic verification of the containment leaves described in~\ref{app:pieces}.
+
+\subsection{Formalization in Lean 4}
+\label{subsec:lean}
+
+We formalize the complete proof in Lean~4 (version 4.36.0) with the Mathlib library. The formalization comprises three parts.
+
+First, we formalize the definitions of Section~\ref{sec:setting} and the proofs of all results of Sections~\ref{sec:setting} to~\ref{sec:side} and of the appendices, including Lemmas~\ref{lem:own} to~\ref{lem:mono}, Theorem~\ref{thm:sound}, Theorem~\ref{thm:core}, Propositions~\ref{prop:eight} and~\ref{prop:tree}, and Theorem~\ref{thm:pieces2}. We also formalize the packing of Figure~\ref{fig:packing}, which provides the upper bound. These proofs depend on the three standard axioms of Lean only. Proposition~\ref{prop:mp} is proved by a computation in the Lean kernel.
+
+Second, we implement Algorithm~\ref{alg:check} and its extension to statement trees as programs in Lean, and we prove their soundness. Specifically, we prove that, if the program accepts a certificate for an unowned set, then there exists no admissible family for that set; and that, if the program accepts the statement trees of a case and the cover test of~\ref{app:pieces}, then the conclusion of Theorem~\ref{thm:pieces2} holds for that case.
+
+Third, we evaluate these programs on every certificate and every statement tree. Each evaluation is a Lean theorem, referred to as a \textit{fact}, which states that the program accepts a given input. A fact is proved by executing the compiled program within Lean. The proof comprises 13,704 facts for the cases of Proposition~\ref{prop:cases}(i) and 409 facts for the 51 cases of Proposition~\ref{prop:cases}(ii).
+
+The final Lean theorem combines these parts into the following statement:
+\[
+\texttt{sInf}\ \{L\in\R\ \mid\ \texttt{Packs}\ 26\ L\}=\frac{7+3\sqrt{2}}{2},
+\]
+where $\texttt{Packs}\ n\ L$ states that there exist centers and angles of $n$ unit squares that are contained in $[0,L]^2$ and have pairwise disjoint interiors. A second theorem states that $\texttt{Packs}\ 26\ L$ holds if and only if $L\geq(7+3\sqrt{2})/2$. Both theorems depend on the three standard axioms and on one additional axiom per fact, which Lean introduces when a statement is proved by executing a compiled program. Thus, the formal proof relies on the Lean kernel for all mathematical arguments, and on the Lean compiler for the 14,113 evaluations of the verified checkers.~\ref{app:data} reports the correspondence between the results of this paper and the Lean theorems.
+
+\section{Conclusion}
+
+This paper determines the smallest square that contains 26 unit squares with pairwise disjoint interiors. We proved that $s(26)=(7+3\sqrt{2})/2$, which establishes the optimality of the packing found by Friedman in 1997 and closes a gap of $0.066$ between the previous lower and upper bounds. The proof divides all packings on a board of side $28107/5000$ into 13,755 cases, defined by the four marks that no square owns among thirty marks of the board.
+
+Our main results are an exclusion argument and a side argument which, together, cover all cases. The exclusion argument proves that 13,704 cases contain no packing, through certificates that are generated by a branch-and-bound search and verified in exact rational arithmetic. The side argument proves that every packing of the other 51 cases has side at least $(7+3\sqrt{2})/2$, through a lemma on 15 squares whose hypotheses are verified over each case. We formalized the complete proof in Lean~4. These results show that an exact value of $s(n)$ can be established when the optimal packing contains rotated squares, admits sliding squares and has an irrational side, by combining exhaustive computation on a rational board with an exact inequality at the optimum.
+
+These results motivate further research on the optimality of packings of unit squares. One opportunity lies in applying the same combination of arguments to other values of $n$, starting with $n=27$, for which the best known packing consists of a diagonal strip of rotated squares between two blocks of axis-parallel squares. Another open question involves characterizing all packings of 26 unit squares of side $(7+3\sqrt{2})/2$, since our proof determines the optimal side and leaves the set of optimal packings open. Yet another avenue lies in reducing the number of cases, for instance with smaller sets of marks or with symmetric sets of marks. Finally, the facts of our formalization could be evaluated in the Lean kernel, which would remove the dependence of the formal proof on the Lean compiler.
+
+\subsubsection*{Use of artificial intelligence.}
+
+This work was carried out by AI agents under my direction. I chose the problem, set the goals and the priorities, supplied the computing resources, and made the decisions on scope and release. I also advised on proof strategies and directions when necessary. The agents were Claude models from Anthropic, running in Claude Code: Claude Fable~5.2 as coordinator and for most tasks, and Claude Opus~5.5 for some production tasks. They devised the proof strategy, wrote the search engine, the checkers, the specifications, the proofs and the Lean formalization, ran the computations, and reviewed one another's work. The exact checker in C++ was written by a separate agent from the written specification alone, without reading the source of an earlier checker. The mathematical steps were then formalized in Lean, where the last per-case fact compiled on 27 November 2026, and the work was reviewed independently by GPT-6.2 Astra. I have not checked the proofs by hand, and no human expert has reviewed them.
+
+\bibliographystyle{informs2014}
+\bibliography{refs}
+
+\newpage
+
+\ECSwitch
+\ECHead{Michael Lingzhi Li\\The smallest square containing 26 unit squares\\Electronic Companion}
+
+\input{s26_appendix.tex}
+
+\end{document}

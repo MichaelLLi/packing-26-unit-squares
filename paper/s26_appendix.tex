@@ -1,0 +1,331 @@
+\section{Proofs from Section~\ref{sec:setting}}
+\label{app:setting}
+
+\subsection{Proof of Proposition~\ref{prop:mp}}
+
+We verify the mark property through a finite computation in rational arithmetic. Let $0=t_0<t_1<\cdots<t_K=1$ be an angle grid as in Section~\ref{subsec:state}, with $\theta_a=2\arctan t_a$. For each angle interval $a$, we denote by $\bar\theta_a=2\arctan\left((t_a+t_{a+1})/2\right)$ its middle angle, and by $\delta_a$ a rational upper bound on $\sin|\theta-\bar\theta_a|$ over $\theta\in[\theta_a,\theta_{a+1}]$. We make use of the following lemma, which compares the norms of two frames.
+
+\begin{lemma}\label{lem:norms}
+For every $\theta\in[\theta_a,\theta_{a+1}]$ and every $\bp\in\R^2$, we have $N_\theta(\bp)\leq(1+\delta_a)\,N_{\bar\theta_a}(\bp)$.
+\end{lemma}
+
+\proof{Proof of Lemma~\ref{lem:norms}.}
+Let $u=\theta-\bar\theta_a$. We write $\bev(\theta)=\cos u\,\bev(\bar\theta_a)+\sin u\,\beperp(\bar\theta_a)$ and $\beperp(\theta)=-\sin u\,\bev(\bar\theta_a)+\cos u\,\beperp(\bar\theta_a)$. We obtain:
+\[
+|\bev(\theta)\cdot\bp|\leq\left(|\cos u|+|\sin u|\right)N_{\bar\theta_a}(\bp)\leq(1+\delta_a)\,N_{\bar\theta_a}(\bp),
+\]
+and the same bound holds for $|\beperp(\theta)\cdot\bp|$. This completes the proof of Lemma~\ref{lem:norms}.\hfill\Halmos
+\endproof
+
+Let $\rho_a=\rho/(1+\delta_a)$. By Lemma~\ref{lem:norms}, if $N_{\bar\theta_a}(\bmk_i-\bc)\leq\rho_a$ for some mark $i$, then $N_\theta(\bmk_i-\bc)\leq\rho$ for every $\theta$ in angle interval $a$. Moreover, the center of a unit square in the board with angle $\theta\in[\theta_a,\theta_{a+1}]$ lies in the box $[h'_a,L_0-h'_a]^2$ with $h'_a=(\cos\theta_{a+1}+\sin\theta_a)/2$, since $h'_a\leq(\cos\theta+\sin\theta)/2$. Therefore, it suffices to verify that, for each angle interval $a$, the squares of half-side $\rho_a$ and angle $\bar\theta_a$ centered at the thirty marks cover the box $[h'_a,L_0-h'_a]^2$.
+
+We perform this verification in the frame of angle $\bar\theta_a$, in which the thirty squares are axis-parallel. We divide the frame into strips delimited by the abscissas of the vertical edges of the squares. Over each strip, we identify the squares whose horizontal extent contains the strip, and we verify that their vertical extents cover the vertical extent of the box over the strip. All quantities are rational. For the triple $(L_0,\calM_0,\rho)$, the verification holds for every angle interval of the angle grid that we use. This completes the proof of Proposition~\ref{prop:mp}.
+
+\subsection{Proof of Lemma~\ref{lem:own}}
+
+By the mark property, there exists a mark $i$ such that $N_{\theta_k}(\bmk_i-\bc_k)\leq\rho$. Since the owned mark $i_k$ minimizes this quantity, we have $N_{\theta_k}(\bmk_{i_k}-\bc_k)\leq\rho<1/2$, so $\bmk_{i_k}$ lies in the interior of $S_k$. The squares of a packing have pairwise disjoint interiors, so a mark cannot lie in the interiors of two squares. Therefore, the owned marks are pairwise distinct, which completes the proof.
+
+\subsection{Proof of Lemma~\ref{lem:adm}}
+
+Condition (W) holds because the squares lie in the board. Condition (C) follows from the mark property and from the choice of a nearest mark, as shown in the proof of Lemma~\ref{lem:own}. Condition (N) holds because the owned mark is a nearest mark. Condition (D) holds because the squares form a packing. Finally, for condition (A), consider two owned marks $i\neq j$. The mark $\bmk_j$ lies in the interior of $S_j$, per the proof of Lemma~\ref{lem:own}. If it also belonged to the interior of $S_i$, the interiors of $S_i$ and $S_j$ would intersect, which contradicts condition (D). This completes the proof.
+
+\subsection{Proof of Lemma~\ref{lem:mono}}
+
+The translation by $(d,d)$ maps the board of side $L$ onto the square $[d,L_0-d]^2$, which is contained in the board of side $L_0$. Moreover, a translation preserves the disjointness of interiors. Therefore, the translated squares form a packing on the board of side $L_0$, contained in $[d,L_0-d]^2$.
+
+\section{Proof of Theorem~\ref{thm:sound}}
+\label{app:sound}
+
+We prove Theorem~\ref{thm:sound} in four lemmas. Lemma~\ref{lem:root} establishes that the initial state admits every admissible family. Lemma~\ref{lem:cone} expresses the directions of a square whose angle lies in an angle interval in terms of the directions at the two end points. Lemma~\ref{lem:cut} establishes that a valid cut preserves the admitted families. Lemma~\ref{lem:split} establishes that a split preserves them in at least one of the two children. The theorem then follows by induction on the tree, as we show at the end of this section. Throughout, we fix $(L,\calM,\rho)$ and an unowned set $\calE$.
+
+\begin{lemma}[Root]\label{lem:root}
+The initial state admits every admissible family.
+\end{lemma}
+
+\proof{Proof of Lemma~\ref{lem:root}.}
+Let $(S_i)_{i\in\calO}$ be an admissible family and let $i\in\calO$. The angle $\theta_i\in[0,\pi/2]$ lies in some angle interval $a$. By condition (W), both coordinates of $\bc_i$ lie in $[h(\theta_i),L-h(\theta_i)]\subseteq[h_a,L-h_a]$. Therefore, $\bc_i$ lies in the wall box of interval $a$, which is the polygon $P_{i,a}$ of the initial state. This completes the proof of Lemma~\ref{lem:root}.\hfill\Halmos
+\endproof
+
+\begin{lemma}[Directions in an angle interval]\label{lem:cone}
+Let $\theta\in[\theta_a,\theta_{a+1}]$. There exist $\lambda,\mu\geq0$ with $\lambda+\mu\geq1$ such that $\bg(\theta)=\lambda\,\bg(\theta_a)+\mu\,\bg(\theta_{a+1})$ for each of the four signed axes $\bg$.
+\end{lemma}
+
+\proof{Proof of Lemma~\ref{lem:cone}.}
+The angle interval has length at most $\pi/2$, so $\bev(\theta)$ lies in the closed cone spanned by $\bev(\theta_a)$ and $\bev(\theta_{a+1})$. Hence, there exist $\lambda,\mu\geq0$ such that $\bev(\theta)=\lambda\,\bev(\theta_a)+\mu\,\bev(\theta_{a+1})$. Taking norms, we obtain $1\leq\lambda+\mu$. The other three signed axes are the images of $\bev$ under rotations by multiples of $\pi/2$, which are linear maps, so the same coefficients apply. This completes the proof of Lemma~\ref{lem:cone}.\hfill\Halmos
+\endproof
+
+\begin{lemma}[Cut]\label{lem:cut}
+Consider a valid cut that transforms a state $\Sigma$ into a state $\Sigma'$. Every admissible family admitted by $\Sigma$ is admitted by $\Sigma'$.
+\end{lemma}
+
+\proof{Proof of Lemma~\ref{lem:cut}.}
+Let the cut involve mark $i$ and angle interval $a$, with removed part $X$, and let $(S_j)_{j\in\calO}$ be an admissible family admitted by $\Sigma$. Only the polygon $P_{i,a}$ changes, so the condition of Definition~\ref{def:state} still holds in $\Sigma'$ for every mark other than $i$. For mark $i$, let $b$ be an angle interval such that $\theta_i\in[\theta_b,\theta_{b+1}]$ and $\bc_i\in P_{i,b}$ in $\Sigma$. If $b\neq a$, or if $b=a$ and $\bc_i\notin X$, the same interval satisfies the condition in $\Sigma'$, because a point of $P_{i,a}$ outside $X$ belongs to the new polygon. It remains to show that we cannot have $\theta_i\in[\theta_a,\theta_{a+1}]$ and $\bc_i\in X$.
+
+Assume, by contradiction, that $\theta_i\in[\theta_a,\theta_{a+1}]$ and $\bc_i\in X$. In particular $X\neq\emptyset$, so one of the reasons of Definition~\ref{def:reasons} holds. The polygon $X$ is the convex hull of its vertices, so a function that is affine in $\bw$ and positive at every vertex of $X$ is positive at $\bc_i$. We denote by $\lambda,\mu$ the coefficients of Lemma~\ref{lem:cone} for $\theta=\theta_i$, and we consider each reason in turn.
+
+\underline{\textit{Reason} (R1).} We have $\bg(\theta')\cdot(\bmk_i-\bc_i)>\rho$ at both end points $\theta'$. By Lemma~\ref{lem:cone}, we obtain $\bg(\theta_i)\cdot(\bmk_i-\bc_i)>(\lambda+\mu)\rho\geq\rho$. Therefore, $N_{\theta_i}(\bmk_i-\bc_i)>\rho$, which contradicts condition (C).
+
+\underline{\textit{Reason} (R2).} Let $\bg'$ be a signed axis. At both end points $\theta'$, we have $\bg(\theta')\cdot(\bmk_i-\bc_i)-\bg'(\theta')\cdot(\bmk_j-\bc_i)>0$. By Lemma~\ref{lem:cone}, applied with the same coefficients to $\bg$ and $\bg'$, the same expression at $\theta_i$ is a combination of these two positive numbers with nonnegative coefficients $\lambda$ and $\mu$ that are not both zero. Therefore, it is positive. Taking the maximum over $\bg'$, we obtain $N_{\theta_i}(\bmk_i-\bc_i)\geq\bg(\theta_i)\cdot(\bmk_i-\bc_i)>N_{\theta_i}(\bmk_j-\bc_i)$, which contradicts condition (N).
+
+\underline{\textit{Reason} (R3).} We have $\bnu\cdot(\bmk_j-\bc_i)<\sigma_a(\bnu)$ for every facet normal $\bnu$ of $I_a$, so $\bmk_j-\bc_i$ lies in the interior of $I_a$. By Equation~\eqref{eq:inner}, $I_a\subseteq Q(\bzero,\theta_i)$, so $\bmk_j$ lies in the interior of $S_i$. Since $j\in\calO$ and $j\neq i$, this contradicts condition (A).
+
+\underline{\textit{Reason} (R4).} The family is admitted by $\Sigma$, so there exists an angle interval $b$ such that $\theta_j\in[\theta_b,\theta_{b+1}]$ and $\bc_j\in P_{j,b}$. In particular, $P_{j,b}\neq\emptyset$. A linear function attains its extreme values over a polygon at vertices, so for every facet normal $\bnu$ of $I_a$ or of $I_b$:
+\[
+\bnu\cdot(\bc_j-\bc_i)\leq\max_{\bp}\ \bnu\cdot\bp-\min_{\bw}\ \bnu\cdot\bw<\sigma_a(\bnu)+\sigma_b(\bnu).
+\]
+The right-hand side is the support function of the Minkowski sum $I_a+I_b$, whose facet normals are those of $I_a$ and those of $I_b$. Therefore, $\bc_j-\bc_i$ lies in the interior of $I_a+I_b$. The interior of the sum of two convex bodies is the sum of their interiors, so we can write $\bc_j-\bc_i=\bv+\bv'$ with $\bv$ in the interior of $I_a$ and $\bv'$ in the interior of $I_b$. By Equation~\eqref{eq:inner}, $-\bv'$ also lies in the interior of $I_b$. The point $\bc_i+\bv=\bc_j-\bv'$ then lies in the interior of $\bc_i+I_a\subseteq S_i$ and in the interior of $\bc_j+I_b\subseteq S_j$, which contradicts condition (D).
+
+This completes the proof of Lemma~\ref{lem:cut}.\hfill\Halmos
+\endproof
+
+\begin{lemma}[Split]\label{lem:split}
+Every admissible family admitted by the state of a node that ends with a split is admitted by the state of at least one of its two children.
+\end{lemma}
+
+\proof{Proof of Lemma~\ref{lem:split}.}
+Let the split involve mark $i$, and let $a$ be an angle interval such that $\theta_i\in[\theta_a,\theta_{a+1}]$ and $\bc_i\in P_{i,a}$ in the state of the node. For a split in $x$ at $v$, the first coordinate of $\bc_i$ is at most $v$ or at least $v$, and $\bc_i$ lies in the restricted polygon of interval $a$ in the corresponding child. A split in $y$ is treated identically. For a split of the angle intervals at $v$, we have $a<v$ or $a\geq v$, and the corresponding child retains the polygon $P_{i,a}$. The polygons of the other marks are identical in both children. This completes the proof of Lemma~\ref{lem:split}.\hfill\Halmos
+\endproof
+
+\subsubsection*{Proof of Theorem~\ref{thm:sound}.}
+
+Assume, by contradiction, that there exists an admissible family for $\calE$. By Lemma~\ref{lem:root}, the state of the root admits this family. By Lemma~\ref{lem:cut}, the family remains admitted after each cut of a node, since Algorithm~\ref{alg:check} verified that each cut is valid. By Lemma~\ref{lem:split}, the family is admitted by the state of one child at each split. Proceeding along such children, we reach a leaf whose state admits the family. Algorithm~\ref{alg:check} verified that this leaf specifies a mark $i$ such that $P_{i,a}=\emptyset$ for all $a$, so no angle interval satisfies the condition of Definition~\ref{def:state} for mark $i$. This is a contradiction, so there exists no admissible family for $\calE$. The last statement of the theorem follows from Lemma~\ref{lem:adm}.
+
+\subsubsection*{Proof of Corollary~\ref{cor:board}.}
+
+Consider a packing of 26 squares on the board of side $L$. By Lemma~\ref{lem:own}, it has an unowned set of four marks, which belongs to one of the 13,755 cases. After applying the half turn of the board if necessary, we obtain a packing whose unowned set $\calE$ admits an accepted certificate. This contradicts Theorem~\ref{thm:sound}. Therefore, no packing of 26 squares exists on the board of side $L$. Since the minimum in Equation~\eqref{eq:sn} is attained and a packing on a board is also a packing on any larger board, we conclude that $s(26)>L$.
+
+\section{Proof of Theorem~\ref{thm:core}}
+\label{app:core}
+
+We prove Theorem~\ref{thm:core} in five lemmas. Lemma~\ref{lem:traverse} establishes that a line that passes close to the center of a square crosses it through two opposite edges, and it determines the resulting chord. Lemma~\ref{lem:chords} establishes the order of the chords of two squares with disjoint interiors. Lemmas~\ref{lem:diag},~\ref{lem:vert} and~\ref{lem:horiz} apply these results to the diagonal line, the vertical line and the horizontal line of a corner. The theorem then follows by combining these results for two opposite corners, as we show at the end of this section.
+
+\begin{lemma}[Chord of a square]\label{lem:traverse}
+Let $Q=Q(\bc,\theta)$, let $\gamma\in(-\pi/4,\pi/4)$, and let $\ell$ be a line with direction $\beperp(\theta+\gamma)$ at distance $u$ from $\bc$. If $u<(\cos\gamma-|\sin\gamma|)/2$, then:
+\begin{enumerate}
+\item[(i)] $\ell\cap Q$ is a segment of length $\sec\gamma$, whose end points lie on the two edges of $Q$ that are parallel to $\bev(\theta)$;
+\item[(ii)] the midpoint of this segment is the point of $\ell$ on the line $\bc+\R\,\bev(\theta)$; and
+\item[(iii)] every point of the segment other than its end points lies in the interior of $Q$.
+\end{enumerate}
+The same result holds when $\bev(\theta)$ and $\beperp(\theta)$ are exchanged.
+\end{lemma}
+
+We say that a line $\ell$ that satisfies the conditions of Lemma~\ref{lem:traverse} \textit{traverses} $Q$, and we refer to $\ell\cap Q$ as the \textit{chord} of $Q$.
+
+\proof{Proof of Lemma~\ref{lem:traverse}.}
+Let $\bc+x^*\bev(\theta)$ be the point of $\ell$ on the line $\bc+\R\,\bev(\theta)$. Note that $\beperp(\theta+\gamma)=-\sin\gamma\,\bev(\theta)+\cos\gamma\,\beperp(\theta)$. Therefore, the points of $\ell$ are given by $\bc+(x^*-r\sin\gamma)\,\bev(\theta)+(r\cos\gamma)\,\beperp(\theta)$ for $r\in\R$, and the distance from $\bc$ to $\ell$ is $u=|x^*|\cos\gamma$. The coordinate $r\cos\gamma$ along $\beperp(\theta)$ lies in $[-1/2,1/2]$ if and only if $|r|\leq\frac12\sec\gamma$. For these values of $r$, the coordinate along $\bev(\theta)$ satisfies:
+\[
+|x^*-r\sin\gamma|\leq|x^*|+\tfrac12|\tan\gamma|=\frac{u+\frac12|\sin\gamma|}{\cos\gamma}<\frac12.
+\]
+Therefore, $\ell\cap Q$ is the set of points with $|r|\leq\frac12\sec\gamma$. This is a segment of length $\sec\gamma$ with midpoint at $r=0$, and its end points have coordinate $\pm1/2$ along $\beperp(\theta)$. For $|r|<\frac12\sec\gamma$, both coordinates are smaller than $1/2$ in absolute value. This completes the proof of Lemma~\ref{lem:traverse}.\hfill\Halmos
+\endproof
+
+\begin{lemma}[Order of two chords]\label{lem:chords}
+Let $Q$ and $Q'$ be two unit squares with disjoint interiors, and let $\ell$ be an oriented line that traverses both. If the midpoint of the chord of $Q$ precedes the midpoint of the chord of $Q'$, then the last point of the chord of $Q$ precedes or equals the first point of the chord of $Q'$. Similarly, if a point $\bq$ of $\ell$ does not lie in the interior of $Q$ and precedes the midpoint of the chord of $Q$, then $\bq$ precedes or equals the first point of the chord of $Q$.
+\end{lemma}
+
+\proof{Proof of Lemma~\ref{lem:chords}.}
+By Lemma~\ref{lem:traverse}, every point of a chord other than its end points lies in the interior of the corresponding square. The interiors of $Q$ and $Q'$ are disjoint, so the two chords without their end points are disjoint open intervals of $\ell$. Two disjoint open intervals are ordered in the same way as their midpoints. The second statement follows from the same argument applied to a point and an open interval. This completes the proof of Lemma~\ref{lem:chords}.\hfill\Halmos
+\endproof
+
+In the remainder of this section, we fix a corner $\kappa$ and work in its frame, with the notation of Section~\ref{subsec:core}. We denote by $X(\cdot)$ and $Y(\cdot)$ the two coordinates of a point in this frame, and we write $\delta=(\bp-\bz)\cdot\bwzp$ and $m=m_\kappa$. The conditions of Theorem~\ref{thm:core} are assumed throughout.
+
+\begin{lemma}[Diagonal chain]\label{lem:diag}
+We have $(\bz-\bp)\cdot\bwz\geq\sec\psi+\frac12\sec\varphi+\delta\tan\varphi_\kappa$.
+\end{lemma}
+
+\proof{Proof of Lemma~\ref{lem:diag}.}
+The diagonal line $\Lambda=\{\bp+r\,\bwz:r\in\R\}$ has direction $\bwz=\bev(\pi/4)$. We begin with the arm $T=Q(\bc_T,\pi/4+\psi)$. The vector $\bev(\pi/4+\psi)$ forms an angle $\psi$ with $\bwz$, and the distance from $\bc_T$ to $\Lambda$ is $|(\bp-\bc_T)\cdot\bwzp|$. By the second inequality of (H1) and Lemma~\ref{lem:traverse}, applied with $\bev$ and $\beperp$ exchanged, $\Lambda$ traverses $T$ in a chord of length $\sec\psi$ whose midpoint lies on the line $\bc_T+\R\,\beperp(\pi/4+\psi)$. The parameter $r_T$ of this midpoint satisfies $(\bp+r_T\bwz-\bc_T)\cdot\bev(\pi/4+\psi)=0$. Since $\bwz\cdot\bev(\pi/4+\psi)=\cos\psi$, we obtain:
+\[
+r_T=\frac{(\bc_T-\bp)\cdot\bev(\pi/4+\psi)}{\cos\psi}.
+\]
+Similarly, the distance from $\bz$ to $\Lambda$ is $|(\bp-\bz)\cdot\bwzp|=\delta$. By the first inequality of (H1) and Lemma~\ref{lem:traverse}, $\Lambda$ traverses $Z=Q(\bz,\pi/4+\varphi_\kappa)$ in a chord of length $\sec\varphi_\kappa=\sec\varphi$, whose midpoint has parameter $r_Z=(\bz-\bp)\cdot\bev(\pi/4+\varphi_\kappa)/\cos\varphi$. By the third inequality of (H1), we have $0<r_T<r_Z$.
+
+The squares $T$ and $Z$ have disjoint interiors by condition (D$'$). By Lemma~\ref{lem:chords}, the last point of the chord of $T$ precedes or equals the first point of the chord of $Z$:
+\[
+r_T+\tfrac12\sec\psi\leq r_Z-\tfrac12\sec\varphi.
+\]
+Moreover, the apex $\bp$ is a point of $B$, and the squares $B$ and $T$ have disjoint interiors by condition (D$'$). Therefore, $\bp$ does not lie in the interior of $T$; otherwise, a neighborhood of $\bp$ would be contained in $T$ and would contain interior points of $B$. The apex corresponds to $r=0$ and precedes the midpoint of the chord of $T$, so Lemma~\ref{lem:chords} yields $0\leq r_T-\frac12\sec\psi$. Adding the two inequalities, we obtain $r_Z\geq\sec\psi+\frac12\sec\varphi$.
+
+It remains to relate $r_Z$ to $(\bz-\bp)\cdot\bwz$. By Lemma~\ref{lem:traverse}, the midpoint of the chord of $Z$ lies on the line $\bz+\R\,\beperp(\pi/4+\varphi_\kappa)$, so there exists $x^*\in\R$ such that $\bp+r_Z\bwz=\bz+x^*\beperp(\pi/4+\varphi_\kappa)$. Taking the scalar product with $\bwzp=\beperp(\pi/4)$, we obtain $\delta=x^*\cos\varphi$. Taking the scalar product with $\bwz=\bev(\pi/4)$, and using $\beperp(\pi/4+\varphi_\kappa)\cdot\bev(\pi/4)=-\sin\varphi_\kappa$, we obtain $r_Z-(\bz-\bp)\cdot\bwz=-x^*\sin\varphi_\kappa$. Therefore, $(\bz-\bp)\cdot\bwz=r_Z+\delta\tan\varphi_\kappa$. This completes the proof of Lemma~\ref{lem:diag}.\hfill\Halmos
+\endproof
+
+\begin{lemma}[Vertical chain]\label{lem:vert}
+With $s$ as in \textup{(H2)}, we have $Y(\bp)\geq s\sin\beta+(1+\sec\gamma)\cos\beta\geq s\sin\beta+2\cos\beta$.
+\end{lemma}
+
+\proof{Proof of Lemma~\ref{lem:vert}.}
+The point of $\Lambda^{v}(s)$ with parameter $r$ is $\bp-s\,\bev-r\,\beperp=\bb+(\frac12-s)\,\bev+(\frac12-r)\,\beperp$. It belongs to $B$ for $0\leq r\leq1$ and, since $0<s<1$, it lies in the interior of $B$ for $0<r<1$. Therefore, the chord of $B$ on $\Lambda^{v}(s)$ is the segment $\{0\leq r\leq1\}$, with midpoint at $r=1/2$.
+
+The line $\Lambda^{v}(s)$ has direction $\beperp=\beperp(\beta_A+\gamma)$, and the distance from $\bc_A$ to $\Lambda^{v}(s)$ is $|(\bb-\bc_A)\cdot\bev+\frac12-s|$. By the first inequality of (H2) and Lemma~\ref{lem:traverse}, $\Lambda^{v}(s)$ traverses $A$ in a chord of length $\sec\gamma$. The midpoint of this chord is the point whose coordinate along $\beperp(\beta_A)$ relative to $\bc_A$ is equal to zero. Since $\bev\cdot\beperp(\beta_A)=\sin\gamma$ and $\beperp\cdot\beperp(\beta_A)=\cos\gamma$, this coordinate is equal to $(\bb-\bc_A)\cdot\beperp(\beta_A)+(\frac12-s)\sin\gamma+(\frac12-r)\cos\gamma$. Therefore, the midpoint has parameter:
+\[
+r_A=\frac12+\frac{(\bb-\bc_A)\cdot\beperp(\beta_A)+(\frac12-s)\sin\gamma}{\cos\gamma}>\frac12,
+\]
+where the inequality follows from the second inequality of (H2). The squares $A$ and $B$ have disjoint interiors by condition (D$'$), so the open intervals $(r_A-\frac12\sec\gamma,\ r_A+\frac12\sec\gamma)$ and $(0,1)$ are disjoint. Since $r_A>1/2$, we obtain $r_A-\frac12\sec\gamma\geq1$. Therefore, the last point $\bq$ of the chord of $A$ has parameter $r_{\bq}=r_A+\frac12\sec\gamma\geq1+\sec\gamma$.
+
+The point $\bq$ belongs to $A\subseteq\{Y\geq0\}$ by condition (W$'$). Note that $Y(\bp-s\,\bev-r\,\beperp)=Y(\bp)-s\sin\beta-r\cos\beta$, with $\cos\beta>0$. We obtain $Y(\bp)\geq s\sin\beta+r_{\bq}\cos\beta\geq s\sin\beta+(1+\sec\gamma)\cos\beta$. The last inequality of the lemma follows from $\sec\gamma\geq1$. This completes the proof of Lemma~\ref{lem:vert}.\hfill\Halmos
+\endproof
+
+\begin{lemma}[Horizontal chain]\label{lem:horiz}
+With $s'$ as in \textup{(H3)}, we have $X(\bp)\geq m\cos\beta-s'\sin\beta$.
+\end{lemma}
+
+\proof{Proof of Lemma~\ref{lem:horiz}.}
+We first consider a west corner, where $m=1$ and $B\subseteq\{X\geq0\}$ by condition (W$'$). The vertices $\bp-\bev$ and $\bp-\bev-\beperp$ of $B$ yield $X(\bp)\geq\cos\beta$ and $X(\bp)\geq\cos\beta-\sin\beta$. The convex combination of these two inequalities with weights $1-s'$ and $s'$ gives $X(\bp)\geq\cos\beta-s'\sin\beta$ for every $s'\in[0,1]$.
+
+We now consider an east corner, where $m=2$. We proceed as in the proof of Lemma~\ref{lem:vert}, with $\bev$ and $\beperp$ exchanged. The point of $\Lambda^{h}(s')$ with parameter $r$ is $\bb+(\frac12-r)\,\bev+(\frac12-s')\,\beperp$, and the chord of $B$ is the segment $\{0\leq r\leq1\}$, whose points with $0<r<1$ lie in the interior of $B$. The distance from $\bc_C$ to $\Lambda^{h}(s')$ is $|(\bb-\bc_C)\cdot\beperp+\frac12-s'|$. By the first inequality of (H3) and Lemma~\ref{lem:traverse}, the line traverses $C$ in a chord of length $\sec\gamma'$. Since $\bev\cdot\bev(\beta_C)=\cos\gamma'$ and $\beperp\cdot\bev(\beta_C)=-\sin\gamma'$, the midpoint of this chord has parameter:
+\[
+r_C=\frac12+\frac{(\bb-\bc_C)\cdot\bev(\beta_C)-(\frac12-s')\sin\gamma'}{\cos\gamma'}>\frac12,
+\]
+where the inequality follows from the second inequality of (H3). By condition (D$'$) for the pair $(C,B)$ and Lemma~\ref{lem:chords}, the last point of the chord of $C$ has parameter at least $1+\sec\gamma'$. This point belongs to $C\subseteq\{X\geq0\}$ by condition (W$'$), and $X(\bp-s'\,\beperp-r\,\bev)=X(\bp)+s'\sin\beta-r\cos\beta$. We obtain $X(\bp)\geq(1+\sec\gamma')\cos\beta-s'\sin\beta\geq2\cos\beta-s'\sin\beta$. This completes the proof of Lemma~\ref{lem:horiz}.\hfill\Halmos
+\endproof
+
+\subsubsection*{Proof of Theorem~\ref{thm:core}.}
+
+Consider a corner $\kappa$. Adding the inequalities of Lemmas~\ref{lem:vert} and~\ref{lem:horiz} and dividing by $\sqrt{2}$, we obtain, in the frame of $\kappa$:
+\begin{equation}\label{eq:apex}
+\bp\cdot\bwz=\frac{X(\bp)+Y(\bp)}{\sqrt{2}}\geq\frac{(m+2)\cos\beta+(s-s')\sin\beta}{\sqrt{2}}=\frac{m+2+g_\kappa}{\sqrt{2}},
+\end{equation}
+where $g_\kappa=\sin\beta\,(s-s')-(m+2)(1-\cos\beta)\geq0$ by condition (G). Note that Lemmas~\ref{lem:vert} and~\ref{lem:horiz} involve the same parameters $s$ and $s'$ as condition (G). Combining Equation~\eqref{eq:apex} with Lemma~\ref{lem:diag}, we obtain:
+\begin{equation}\label{eq:onecorner}
+\bz_\kappa\cdot\bwz=(\bz_\kappa-\bp_\kappa)\cdot\bwz+\bp_\kappa\cdot\bwz\geq\sec\psi_\kappa+\tfrac12\sec\varphi+\delta_\kappa\tan\varphi_\kappa+\frac{m_\kappa+2+g_\kappa}{\sqrt{2}},
+\end{equation}
+where $\bz_\kappa$ and $\bp_\kappa$ denote the center of $Z$ and the apex of $B_\kappa$ in the frame of $\kappa$.
+
+Let $\kappa$ and $\bar\kappa$ be two opposite corners. The frames of $\kappa$ and $\bar\kappa$ differ by the reflection in both axes, so $\bz_\kappa+\bz_{\bar\kappa}=(L,L)$ and $\varphi_{\bar\kappa}=\varphi_\kappa$. Therefore, $\bz_\kappa\cdot\bwz+\bz_{\bar\kappa}\cdot\bwz=\sqrt{2}\,L$. Moreover, one of the two corners is a west corner and the other one is an east corner, so $(m_\kappa+2)+(m_{\bar\kappa}+2)=7$. Adding Equation~\eqref{eq:onecorner} for $\kappa$ and $\bar\kappa$, we obtain:
+\[
+\sqrt{2}\,L\geq\sec\psi_\kappa+\sec\psi_{\bar\kappa}+\sec\varphi+(\delta_\kappa+\delta_{\bar\kappa})\tan\varphi_\kappa+\frac{7+g_\kappa+g_{\bar\kappa}}{\sqrt{2}}.
+\]
+Dividing by $\sqrt{2}$ yields Equation~\eqref{eq:core-pair}.
+
+We now derive Equation~\eqref{eq:core}. The numbers $\delta_\kappa$ are positive by the first inequality of (H1). Moreover, $\sec\psi_\kappa\geq1$ and $g_\kappa\geq0$. For the pair $\{\sw,\nea\}$, we have $\varphi_\kappa=\varphi$, and Equation~\eqref{eq:core-pair} gives:
+\[
+L\geq\frac72+\frac{\sec\varphi+2+(\delta_{\sw}+\delta_{\nea})\tan\varphi}{\sqrt{2}}.
+\]
+For the pair $\{\se,\nw\}$, we have $\varphi_\kappa=-\varphi$, and Equation~\eqref{eq:core-pair} gives:
+\[
+L\geq\frac72+\frac{\sec\varphi+2-(\delta_{\se}+\delta_{\nw})\tan\varphi}{\sqrt{2}}.
+\]
+One of the two terms $\pm\tan\varphi$ is equal to $|\tan\varphi|$, so $L\geq\frac72+\left(\sec\varphi+2+\delta\,|\tan\varphi|\right)/\sqrt{2}$. Since $\frac72+3/\sqrt{2}=U$, we obtain Equation~\eqref{eq:core}. This completes the proof of Theorem~\ref{thm:core}.
+
+\section{Proofs and extensions from Sections~\ref{subsec:patterns} and~\ref{subsec:trees}}
+\label{app:pieces}
+
+\subsection{Proof of Proposition~\ref{prop:eight}}
+
+Consider a packing of 26 squares on the board of side $L_0$ with unowned set $\calE$, contained in the square $[d,L_0-d]^2$. By Lemma~\ref{lem:adm}, the packing forms an admissible family for $\calE$. By assumption, its role squares satisfy the crossing conditions of Definition~\ref{def:hyp} at the four corners. Since the map $r$ is injective, the role squares are 15 distinct squares of the image of the packing under $\eta$, so they satisfy condition (D$'$). Moreover, the image of the packing under $\eta$ is contained in $[d,L_0-d]^2$, because this square is invariant under the symmetries of the board. We translate all squares by $(-d,-d)$. The crossing conditions are invariant under this translation, and the translated role squares lie in $[0,L_0-2d]^2$, so they satisfy condition (W$'$) with $L=L_0-2d$. Theorem~\ref{thm:core} then yields $L_0-2d\geq U$, which completes the proof.
+
+\subsection{Verification of containment leaves and proof of Proposition~\ref{prop:tree}}
+
+We verify a containment leaf by interval arithmetic. We enclose each set $\calD_i$ in a set defined by the exact ranges of $x$, $y$, $x+y$ and $y-x$ over the vertices of the nonempty polygons $P_{i,a}$, and by the smallest interval that contains the corresponding angle intervals. We evaluate each inequality of the statement over these enclosures with rational bounds, and we accept the inequality if the lower bound of the quantity that needs to be positive is positive. We also require that the deviation of each angle from its value in the best known packing remains in $(-\pi/4,\pi/4)$ over the leaf, consistently with the angle conventions of Section~\ref{subsec:core}.
+
+For a statement $(\kappa,2)$, we use two pairs of parameters that are constant over the leaf: a pair $(s_+,s'_+)$ for the configurations with $\beta\geq0$ and a pair $(s_-,s'_-)$ for the configurations with $\beta\leq0$. For $0<\beta<\pi/4$, condition (G) is equivalent to $s-s'\geq(m_\kappa+2)\tan(\beta/2)$. Since the tangent function is increasing, it suffices to verify that $s_+-s'_+>(m_\kappa+2)\tan(\beta_{\max}/2)$, where $\beta_{\max}$ denotes an upper bound on $\beta$ over the leaf. The case $\beta<0$ is treated symmetrically, and condition (G) holds with equality when $\beta=0$.
+
+\subsubsection*{Proof of Proposition~\ref{prop:tree}.}
+
+Consider an admissible family for $\calE$. Proceeding as in the proof of Theorem~\ref{thm:sound}, Lemmas~\ref{lem:root},~\ref{lem:cut} and~\ref{lem:split} show that the family is admitted by the state of a node that ends with a leaf or with a containment leaf. A valid leaf admits no family, so the node ends with a containment leaf. By Definition~\ref{def:state}, for each mark $i$, there exists an angle interval $a$ such that $(\theta_i,\bc_i)\in[\theta_a,\theta_{a+1}]\times P_{i,a}\subseteq\calD_i$. Since the containment leaf is valid, statement $(\kappa,g)$ holds for this family. This completes the proof.
+
+\subsection{Pieces and closed cases}
+
+We extend Proposition~\ref{prop:eight} to cases in which a statement is proved in several pieces and in which different pieces use different patterns. We first define the restrictions that delimit a piece (Lemma~\ref{lem:restricted}). We then show that a collection of pieces proves a statement when their restrictions cover all combinations of angle intervals (Theorem~\ref{thm:pieces1}). Finally, we define closed cases and extend Proposition~\ref{prop:eight} to them (Theorem~\ref{thm:pieces2}).
+
+\subsubsection*{Restrictions.}
+
+A statement tree can start from a restricted initial state. An \textit{angle restriction} on a mark $i$ specifies a set of angle intervals of the angle grid of the tree; in the restricted initial state, the polygons $P_{i,a}$ of the other angle intervals are empty. A family \textit{satisfies} the angle restriction if the angle of $S_i$ lies in the union of the specified angle intervals. A \textit{restriction} $\calR$ is a collection of angle restrictions on distinct marks, and a family satisfies $\calR$ if it satisfies each of them. Since the angle intervals are closed, a square whose angle is a common end point of a specified interval and of another interval satisfies the angle restriction.
+
+\begin{lemma}[Restricted trees]\label{lem:restricted}
+Suppose that a statement tree for a pattern and a statement $(\kappa,g)$ starts from the initial state restricted by $\calR$, and that all its cuts, leaves and containment leaves are valid. Then, statement $(\kappa,g)$ holds for every admissible family for $\calE$ that satisfies $\calR$. If the tree has no containment leaf, then no admissible family for $\calE$ satisfies $\calR$.
+\end{lemma}
+
+\proof{Proof of Lemma~\ref{lem:restricted}.}
+Consider an admissible family that satisfies $\calR$. For a mark $i$ with an angle restriction, the angle of $S_i$ lies in a specified angle interval $a$, and its center lies in the wall box of that interval by condition (W). For a mark without angle restriction, we proceed as in the proof of Lemma~\ref{lem:root}. Therefore, the restricted initial state admits the family. The remainder of the proof is identical to the proofs of Proposition~\ref{prop:tree} and Theorem~\ref{thm:sound}. This completes the proof of Lemma~\ref{lem:restricted}.\hfill\Halmos
+\endproof
+
+\subsubsection*{Grids and signatures.}
+
+All statement trees of a case rely on a common \textit{base grid} of $K=270$ angle intervals, or on a \textit{refined grid} obtained from the base grid by dividing some of its angle intervals in three. Every angle interval of the base grid is the union of the angle intervals of the refined grid that it contains. We require that an angle restriction on a refined grid specifies all or none of the angle intervals contained in each angle interval of the base grid. Thus, every angle restriction corresponds to a set of angle intervals of the base grid, and we compare the restrictions of different trees through these sets.
+
+Consider a finite collection of restrictions $\calR_1,\cdots,\calR_k$ for the same unowned set, and let $i_1<\cdots<i_q$ be the marks that have an angle restriction in at least one of them. A \textit{signature} assigns one angle interval of the base grid to each of the marks $i_1,\cdots,i_q$. A restriction $\calR_j$ \textit{retains} a signature if, for every mark with an angle restriction in $\calR_j$, the assigned interval belongs to the set of that angle restriction. In particular, a restriction without any angle restriction retains every signature.
+
+\begin{lemma}[Signature of a family]\label{lem:signature}
+For every admissible family, there exists a signature such that the angle of $S_{i_p}$ lies in the angle interval assigned to $i_p$, for all $p=1,\cdots,q$. If a restriction $\calR_j$ retains this signature, then the family satisfies $\calR_j$.
+\end{lemma}
+
+\proof{Proof of Lemma~\ref{lem:signature}.}
+The angle intervals of the base grid cover $[0,\pi/2]$, which yields the signature. Assume that $\calR_j$ retains this signature, and consider a mark $i$ with an angle restriction in $\calR_j$. The angle interval assigned to $i$ belongs to the set of the angle restriction, and it contains the angle of $S_i$. If the tree relies on a refined grid, the assigned interval is the union of specified angle intervals of the refined grid, and the angle of $S_i$ lies in one of them. Therefore, the family satisfies $\calR_j$. This completes the proof of Lemma~\ref{lem:signature}.\hfill\Halmos
+\endproof
+
+\begin{theorem}[Statement in pieces]\label{thm:pieces1}
+Consider $k$ statement trees for the same pattern and the same statement $(\kappa,g)$, with restrictions $\calR_1,\cdots,\calR_k$, each satisfying the conditions of Lemma~\ref{lem:restricted}. If every signature is retained by at least one of the restrictions $\calR_1,\cdots,\calR_k$, then statement $(\kappa,g)$ holds for every admissible family for $\calE$.
+\end{theorem}
+
+\proof{Proof of Theorem~\ref{thm:pieces1}.}
+Consider an admissible family and its signature from Lemma~\ref{lem:signature}. By assumption, a restriction $\calR_j$ retains this signature, so the family satisfies $\calR_j$. Lemma~\ref{lem:restricted}, applied to the $j$-th tree, then yields the statement. This completes the proof of Theorem~\ref{thm:pieces1}.\hfill\Halmos
+\endproof
+
+\subsubsection*{Closed cases.}
+
+\begin{definition}[Closed case]\label{def:closed}
+A \textit{piece} of a case consists of a restriction $\calR$ and of either a pattern or an exclusion. A piece with a pattern is \textit{closed} if each of the eight statements of its pattern holds for every admissible family that satisfies $\calR$; this is established either by a statement tree with restriction $\calR$ per Lemma~\ref{lem:restricted}, or by Proposition~\ref{prop:tree} or Theorem~\ref{thm:pieces1} when $\calR$ comprises no angle restriction. A piece with an exclusion is \textit{closed} if a tree without containment leaves satisfies the conditions of Lemma~\ref{lem:restricted} with restriction $\calR$. A case is \textit{closed} if the mark property holds and if, for one of its two unowned sets, every signature of the restrictions of its closed pieces is retained by the restriction of at least one closed piece.
+\end{definition}
+
+\begin{theorem}[Closed cases]\label{thm:pieces2}
+Consider a closed case, and let $\calE$ be the unowned set of Definition~\ref{def:closed}. Every packing of 26 squares on the board of side $L_0$ that has unowned set $\calE$ and is contained in a square $[d,L_0-d]^2$ with $d\geq0$ satisfies $L_0-2d\geq U$.
+\end{theorem}
+
+\proof{Proof of Theorem~\ref{thm:pieces2}.}
+By Lemma~\ref{lem:adm}, the packing forms an admissible family for $\calE$. Consider the signature of this family from Lemma~\ref{lem:signature}, for the restrictions of the closed pieces of the case. By Definition~\ref{def:closed}, the restriction $\calR$ of a closed piece retains this signature, and the family satisfies $\calR$ by Lemma~\ref{lem:signature}. If this piece had an exclusion, Lemma~\ref{lem:restricted} would imply that no admissible family satisfies $\calR$, which is a contradiction. Hence, the piece has a pattern, and each of the eight statements of this pattern holds for the family. The proof of Proposition~\ref{prop:eight}, applied to this family and this pattern, yields $L_0-2d\geq U$. This completes the proof of Theorem~\ref{thm:pieces2}.\hfill\Halmos
+\endproof
+
+Theorem~\ref{thm:pieces2} allows the pieces of a case to overlap and to use different patterns, since its conclusion does not involve the pattern. However, the eight statements need to hold for a common pattern on the piece that retains the signature of a family. A case that is closed by a single pattern and eight statement trees without restrictions comprises one closed piece, so Theorem~\ref{thm:pieces2} includes Proposition~\ref{prop:eight} as a special case.
+
+One statement of case $(10,12,13,19)$ involves an additional type of restriction, which intersects all polygons of a mark with a closed half-plane. The results of this section extend to these restrictions: a signature also assigns to each such mark one of the two closed half-planes delimited by the corresponding line, the center of a square lies in at least one of them, and Lemma~\ref{lem:signature} and Theorems~\ref{thm:pieces1} and~\ref{thm:pieces2} hold with the same proofs.
+
+\section{Data and correspondence with the formalization}
+\label{app:data}
+
+\subsubsection*{Marks.}
+
+Table~\ref{tab:marks} reports the coordinates of the thirty marks for each of the four boards of Section~\ref{subsec:computation}. The marks are arranged in six rows; row $j\in\{0,\cdots,5\}$ comprises the marks $5j,\cdots,5j+4$ by increasing abscissa. All marks of a row share the same ordinate. Rows 0, 2 and 4 share the same abscissas, and so do rows 1, 3 and 5.
+
+\begin{table}[h!]
+\centering
+\footnotesize\renewcommand{\arraystretch}{1.0}
+\caption{Coordinates of the thirty marks for each board ($\rho=99999/200000$).}
+\label{tab:marks}
+\input{figures/tab_marks.tex}
+\end{table}
+
+\subsubsection*{Cases of the side argument.}
+
+Table~\ref{tab:cases} reports the 51 cases of Proposition~\ref{prop:cases}(ii) with their patterns. We encode the symmetry $\eta$ of a pattern by three binary values $(\eta_1,\eta_2,\eta_3)$, which act on a square with center $(x,y)$ and angle $\theta$ as follows: if $\eta_1=1$, then $(x,y,\theta)$ becomes $(y,x,\pi/2-\theta)$; then, if $\eta_2=1$, $x$ becomes $L_0-x$ and $\theta$ becomes $-\theta$; then, if $\eta_3=1$, $y$ becomes $L_0-y$ and $\theta$ becomes $-\theta$.
+
+{\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\setlength{\LTcapwidth}{\textwidth}
+\input{figures/tab_cases.tex}
+}
+
+\subsubsection*{Lean theorems.}
+
+Table~\ref{tab:lean} reports the Lean theorems that correspond to the results of this paper. Each theorem of the table depends on the three standard axioms of Lean only. The final theorems \lean{s26} and \lean{packs_26_iff} depend, in addition, on the 14,113 facts of Section~\ref{subsec:lean}.
+
+\begin{table}[h!]
+\centering
+\footnotesize\renewcommand{\arraystretch}{1.0}
+\caption{Correspondence between the results of this paper and the Lean formalization.}
+\label{tab:lean}
+\begin{tabular}{p{0.44\textwidth}p{0.50\textwidth}}
+\toprule
+Result & Lean theorems \\
+\hline
+Upper bound of Theorem~\ref{thm:main} & \lean{packs_26_U} \\
+Proposition~\ref{prop:mp} & \lean{cp_master_L0} \\
+Lemmas~\ref{lem:own},~\ref{lem:adm} and~\ref{lem:mono}; count of the cases & \lean{no_packing_of_classes_excluded}, \lean{coverOK_sound}, \lean{packs_mono} \\
+Theorem~\ref{thm:sound} & \lean{checkCert_sound}, \lean{checkCertFast_sound} \\
+Theorem~\ref{thm:core} & \lean{core_lemma} \\
+Proposition~\ref{prop:tree} & \lean{rleafCheck1_sound}, \lean{treeCheck_sound_tileFam} \\
+Theorems~\ref{thm:pieces1} and~\ref{thm:pieces2} & \lean{SideGE.of_pieces}, \lean{classTreesOK2_sound}, \lean{classTreesFastOK_sound} \\
+Theorem~\ref{thm:main} & \lean{s26}, \lean{packs_26_iff} \\
+\bottomrule
+\end{tabular}
+\end{table}
