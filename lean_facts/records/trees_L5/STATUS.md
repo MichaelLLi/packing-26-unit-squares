@@ -1,24 +1,24 @@
 # Tree facts for the board L0 = 28107/5000: status of the cluster production (agent L5)
 
-Written by `<local path>` on 26 November 2026 at 20:19 (clock of this PC). Grid folder: `<cluster work folder>/l5_prod`.
+Written by `<local path>` on 27 November 2026 at 03:18 (clock of this PC). Grid folder: `<cluster work folder>/l5_prod`.
 
 ## Question and answer
 
 The question is how many of the 51 classes closed by lemma trees have their compiled class module on this PC. A class module is `TreeClass\C_a_b_c_d.olean`; it proves `classTreesFastOK masterBoard (a, b, c, d) D = true` from the facts of its group modules `TreeFacts\C_a_b_c_d_g<j>.olean`, each of which proves `treesCheckFast tc0 items = true` by `native_decide` (the checker run as native code) for a group of statement trees with a common beginning. The certificates are regenerated on the cluster with f1's engine, or taken from agent h1's store, and their SHA-256 are compared with the table of agent e2 before a fact is compiled.
 
-42 of 51 classes are delivered, and 0 classes have a failure.
+51 of 51 classes are delivered, and 0 classes have a failure.
 
 ## Numbers
 
 | item | value |
 |---|---|
 | classes in the scope | 51 |
-| classes delivered (class module on this PC, hashes of all .olean files equal to the cluster's) | 42 |
+| classes delivered (class module on this PC, hashes of all .olean files equal to the cluster's) | 51 |
 | classes with a failure (files kept on the cluster in `<cluster work folder>/l5_prod/work`) | 0 |
 | classes copied to this PC in this run | 0 |
-| seconds of wall time per finished class: smallest, largest | 2191, 13546 |
-| processor hours of the finished classes | 34.6 |
-| Grid tasks of this production by state | PEND 116, RUN 127 |
+| seconds of wall time per finished class: smallest, largest | 2191, 1208558 |
+| processor hours of the finished classes | 833.4 |
+| Grid tasks of this production by state | none listed |
 
 ## Classes
 
@@ -29,7 +29,7 @@ The question is how many of the 51 classes closed by lemma trees have their comp
 | C_5_8_17_22 | one group, regenerated | OK | 1 | 8 | 8/8 | 577, 2192, 7.83 | 605 | yes |
 | C_5_11_14_17 | one group, regenerated | OK | 1 | 8 | 8/8 | 785, 3094, 8.53 | 659 | yes |
 | C_5_11_17_19 | one group, regenerated | OK | 1 | 8 | 8/8 | 705, 2704, 7.80 | 648 | yes |
-| C_5_13_14_22 | several groups | no result yet | | | | | | no |
+| C_5_13_14_22 | several groups | OK | 104 | 29 | 29/29 | 0, 872056, 200.12 | 6922 | yes |
 | C_5_14_16_17 | one group, regenerated | OK | 1 | 8 | 8/8 | 713, 2941, 9.12 | 661 | yes |
 | C_5_14_17_22 | one group, regenerated | OK | 1 | 8 | 8/8 | 799, 3439, 7.97 | 660 | yes |
 | C_5_16_17_19 | one group, regenerated | OK | 1 | 8 | 8/8 | 1158, 12372, 12.24 | 851 | yes |
@@ -39,16 +39,16 @@ The question is how many of the 51 classes closed by lemma trees have their comp
 | C_7_10_13_17 | one group, regenerated | OK | 1 | 8 | 8/8 | 563, 2710, 8.16 | 675 | yes |
 | C_7_10_13_18 | one group, regenerated | OK | 1 | 8 | 8/8 | 780, 3282, 8.68 | 669 | yes |
 | C_7_10_14_18 | one group, regenerated | OK | 1 | 8 | 8/8 | 777, 3198, 9.06 | 668 | yes |
-| C_7_10_16_19 | several groups | no result yet | | | | | | no |
-| C_7_12_14_15 | one group, regenerated | no result yet | | | | | | no |
+| C_7_10_16_19 | several groups | OK | 18 | 18 | 18/18 | 0, 158573, 105.55 | 3619 | yes |
+| C_7_12_14_15 | one group, regenerated | OK | 8 | 8 | 8/8 | 0, 53827, 41.56 | 1410 | yes |
 | C_7_12_14_21 | one group, regenerated | OK | 1 | 8 | 8/8 | 433, 1749, 6.19 | 634 | yes |
 | C_7_12_15_19 | one group, regenerated | OK | 1 | 8 | 8/8 | 686, 2877, 8.46 | 644 | yes |
 | C_7_12_19_21 | one group, regenerated | OK | 1 | 8 | 8/8 | 453, 1813, 6.02 | 639 | yes |
 | C_7_13_15_17 | one group, regenerated | OK | 1 | 8 | 8/8 | 554, 2337, 7.70 | 648 | yes |
 | C_7_13_15_18 | one group, regenerated | OK | 1 | 8 | 8/8 | 685, 2869, 7.75 | 653 | yes |
-| C_7_14_15_16 | several groups | no result yet | | | | | | no |
+| C_7_14_15_16 | several groups | OK | 49 | 8 | 8/8 | 0, 280057, 99.92 | 3438 | yes |
 | C_7_14_15_18 | one group, regenerated | OK | 1 | 8 | 8/8 | 700, 2896, 7.94 | 662 | yes |
-| C_7_15_16_19 | several groups | no result yet | | | | | | no |
+| C_7_15_16_19 | several groups | OK | 115 | 50 | 50/50 | 0, 1208216, 342.00 | 11054 | yes |
 | C_8_10_11_17 | one group, regenerated | OK | 1 | 8 | 8/8 | 491, 1939, 6.16 | 638 | yes |
 | C_8_10_13_17 | one group, regenerated | OK | 1 | 8 | 8/8 | 0, 3034, 8.22 | 696 | yes |
 | C_8_10_13_18 | one group, regenerated | OK | 1 | 8 | 8/8 | 677, 3329, 10.19 | 669 | yes |
@@ -62,19 +62,19 @@ The question is how many of the 51 classes closed by lemma trees have their comp
 | C_10_11_17_19 | one group, regenerated | OK | 1 | 8 | 8/8 | 531, 2095, 7.38 | 634 | yes |
 | C_10_12_13_14 | one group, regenerated | OK | 1 | 8 | 8/8 | 718, 3128, 9.41 | 662 | yes |
 | C_10_12_13_18 | one group, regenerated | OK | 1 | 8 | 8/8 | 680, 3190, 9.85 | 634 | yes |
-| C_10_12_13_19 | several groups | no result yet | | | | | | no |
+| C_10_12_13_19 | several groups | OK | 49 | 41 | 41/41 | 0, 259092, 153.15 | 5170 | yes |
 | C_10_12_14_18 | one group, regenerated | OK | 1 | 8 | 8/8 | 633, 2624, 8.71 | 644 | yes |
-| C_10_13_14_16 | several groups | no result yet | | | | | | no |
+| C_10_13_14_16 | several groups | OK | 3 | 17 | 17/17 | 0, 14850, 22.49 | 721 | yes |
 | C_10_13_14_17 | one group, regenerated | OK | 1 | 8 | 8/8 | 687, 2940, 9.63 | 668 | yes |
 | C_10_13_14_18 | one group, regenerated | OK | 1 | 8 | 8/8 | 539, 2115, 7.52 | 641 | yes |
-| C_10_13_16_19 | several groups | no result yet | | | | | | no |
+| C_10_13_16_19 | several groups | OK | 3 | 17 | 17/17 | 0, 10773, 18.54 | 700 | yes |
 | C_10_14_16_17 | one group, regenerated | OK | 1 | 8 | 8/8 | 581, 2309, 7.40 | 642 | yes |
 | C_10_14_16_18 | one group, regenerated | OK | 1 | 8 | 8/8 | 648, 2615, 7.27 | 642 | yes |
 | C_11_13_14_15 | one group, regenerated | OK | 1 | 8 | 8/8 | 1008, 3676, 8.62 | 656 | yes |
 | C_11_14_15_17 | one group, regenerated | OK | 1 | 8 | 8/8 | 628, 2611, 8.61 | 654 | yes |
 | C_11_14_16_17 | one group, regenerated | OK | 1 | 8 | 8/8 | 645, 2556, 7.46 | 636 | yes |
 | C_12_13_14_15 | one group, regenerated | OK | 1 | 8 | 8/8 | 999, 4236, 10.76 | 665 | yes |
-| C_13_14_15_16 | several groups | no result yet | | | | | | no |
+| C_13_14_15_16 | several groups | OK | 3 | 17 | 17/17 | 0, 18599, 18.36 | 750 | yes |
 
 ## Failures
 
@@ -82,7 +82,7 @@ None.
 
 ## The table of facts and how to run one fact again
 
-`fact_records.tsv` has one line per fact of every delivered class (84 lines now): the class, the module, its kind (group, exclusion or class), the certificates of the module with corner, group, file name and SHA-256, the SHA-256 and size of the .olean, the cluster job, the host, wall seconds, CPU seconds, peak memory in KB, the first 16 digits of the SHA-256 of the 14 frozen Lean sources as they were on the cluster, and those of the generator `gen_class_facts.py`.
+`fact_records.tsv` has one line per fact of every delivered class (445 lines now): the class, the module, its kind (group, exclusion or class), the certificates of the module with corner, group, file name and SHA-256, the SHA-256 and size of the .olean, the cluster job, the host, wall seconds, CPU seconds, peak memory in KB, the first 16 digits of the SHA-256 of the 14 frozen Lean sources as they were on the cluster, and those of the generator `gen_class_facts.py`.
 
 A fact is run again in three steps. (1) Obtain the certificates of its line: a certificate named `c<a>_<b>_<c>_<d>_family_ext_n6_sel<k>_<g>[_<piece>].cert` is regenerated with f1's engine by the command of `regen_tasks.txt` in `<cluster work folder>/l5_prod/keep/<class>/` (for a class in one group) or of `<cluster work folder>/l5_prod/regen_tasks_C_10_12_13_19.txt`; every other certificate is a stored file of agent h1 in `<cluster work folder>/h1/certs`. Compare the SHA-256 with the line. (2) Write a class description (`CLASS`, `PATTERN`, `TREE`, `EXCL` lines; the one used is `<cluster work folder>/l5_prod/keep/<class>/class.desc` for a class with several groups, and `mk_desc.py` writes it for a class in one group) and run `python3 gen_class_facts.py DESC OUT`, which writes `OUT/TreeFacts/<module>.lean`, `OUT/TreeClass/<class>.lean` and the texts `OUT/split/`. The same files are kept in `<cluster work folder>/l5_prod/keep/<class>/`. (3) In `OUT`, with the Lean 4.36.0 build of the frozen sources (`<cluster work folder>/l5_tree_pc2`, libraries `L=.lake/build/lib`), run `LEAN_PATH=$L/lean lean -j 1 -s 1048576 --plugin=$L/libl5tree_SqCheck.so --plugin=$L/libl5tree_SqTreeCli.so --plugin=$L/libl5tree_SqClassTree.so -o X.olean TreeFacts/<module>.lean`; for the class module add the folder of the group .olean files to `LEAN_PATH`. Without the three `--plugin` options the fact is the same and is evaluated by the interpreter, which is much slower. The job scripts are `<local path>` (a class in one group) and `job_gen.sh`, `job_mod.sh`, `job_classmod.sh` (a class with several groups).
 

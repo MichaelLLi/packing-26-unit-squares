@@ -33,15 +33,61 @@ import L0Index.L0ex_31
 import L0Index.L0ex_32
 import L0Index.L0ex_33
 import L0Index.L0ex_34
+import L0Index.L0ex_35
+import L0Index.L0ex_36
+import L0Index.L0ex_37
+import L0Index.L0ex_38
+import L0Index.L0ex_39
+import L0Index.L0ex_40
+import L0Index.L0ex_41
+import L0Index.L0ex_42
+import L0Index.L0ex_43
+import L0Index.L0ex_44
+import L0Index.L0ex_45
+import L0Index.L0ex_46
+import L0Index.L0ex_47
+import L0Index.L0ex_48
+import L0Index.L0ex_49
+import L0Index.L0ex_50
+import L0Index.L0ex_51
+import L0Index.L0ex_52
+import L0Index.L0ex_53
+import L0Index.L0ex_54
+import L0Index.L0ex_55
+import L0Index.L0ex_56
+import L0Index.L0ex_57
+import L0Index.L0ex_58
+import L0Index.L0ex_59
+import L0Index.L0ex_60
+import L0Index.L0ex_61
+import L0Index.L0ex_62
+import L0Index.L0ex_63
+import L0Index.L0ex_64
+import L0Index.L0ex_65
+import L0Index.L0ex_66
+import L0Index.L0ex_67
+import L0Index.L0ex_68
+import L0Index.L0ex_69
+import L0Index.L0ex_70
+import L0Index.L0ex_71
+import L0Index.L0ex_72
+import L0Index.L0ex_73
+import L0Index.L0ex_74
+import L0Index.L0ex_75
+import L0Index.L0ex_76
+import L0Index.L0ex_77
+import L0Index.L0ex_78
+import L0Index.L0ex_79
+import L0Index.L0ex_80
 
-/-! Index of the 3500 L0 facts in 35 chunks (written by build_index.py). -/
+/-! Index of the 8100 L0 facts in 81 chunks (written by build_index.py). -/
 
 namespace Sq26.Facts.L0ex
 
 open SqCheck
 
 def all : List Quad :=
-  chunk0 ++ (chunk1 ++ (chunk2 ++ (chunk3 ++ (chunk4 ++ (chunk5 ++ (chunk6 ++ (chunk7 ++ (chunk8 ++ (chunk9 ++ (chunk10 ++ (chunk11 ++ (chunk12 ++ (chunk13 ++ (chunk14 ++ (chunk15 ++ (chunk16 ++ (chunk17 ++ (chunk18 ++ (chunk19 ++ (chunk20 ++ (chunk21 ++ (chunk22 ++ (chunk23 ++ (chunk24 ++ (chunk25 ++ (chunk26 ++ (chunk27 ++ (chunk28 ++ (chunk29 ++ (chunk30 ++ (chunk31 ++ (chunk32 ++ (chunk33 ++ (chunk34))))))))))))))))))))))))))))))))))
+  chunk0 ++ (chunk1 ++ (chunk2 ++ (chunk3 ++ (chunk4 ++ (chunk5 ++ (chunk6 ++ (chunk7 ++ (chunk8 ++ (chunk9 ++ (chunk10 ++ (chunk11 ++ (chunk12 ++ (chunk13 ++ (chunk14 ++ (chunk15 ++ (chunk16 ++ (chunk17 ++ (chunk18 ++ (chunk19 ++ (chunk20 ++ (chunk21 ++ (chunk22 ++ (chunk23 ++ (chunk24 ++ (chunk25 ++ (chunk26 ++ (chunk27 ++ (chunk28 ++ (chunk29 ++ (chunk30 ++ (chunk31 ++ (chunk32 ++ (chunk33 ++ (chunk34 ++ (chunk35 ++ (chunk36 ++ (chunk37 ++ (chunk38 ++ (chunk39 ++ (chunk40 ++ (chunk41 ++ (chunk42 ++ (chunk43 ++ (chunk44 ++ (chunk45 ++ (chunk46 ++ (chunk47 ++ (chunk48 ++ (chunk49 ++ (chunk50 ++ (chunk51 ++ (chunk52 ++ (chunk53 ++ (chunk54 ++ (chunk55 ++ (chunk56 ++ (chunk57 ++ (chunk58 ++ (chunk59 ++ (chunk60 ++ (chunk61 ++ (chunk62 ++ (chunk63 ++ (chunk64 ++ (chunk65 ++ (chunk66 ++ (chunk67 ++ (chunk68 ++ (chunk69 ++ (chunk70 ++ (chunk71 ++ (chunk72 ++ (chunk73 ++ (chunk74 ++ (chunk75 ++ (chunk76 ++ (chunk77 ++ (chunk78 ++ (chunk79 ++ (chunk80))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
 
 /-- The hypothesis `hrun` of `packs_26_iff_of_runs` for `ex := all`. -/
 theorem run : ExternalRun masterBoard all :=
@@ -79,7 +125,53 @@ theorem run : ExternalRun masterBoard all :=
   List.forall_mem_append.2 ⟨chunk31_run,
   List.forall_mem_append.2 ⟨chunk32_run,
   List.forall_mem_append.2 ⟨chunk33_run,
-  chunk34_run⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
+  List.forall_mem_append.2 ⟨chunk34_run,
+  List.forall_mem_append.2 ⟨chunk35_run,
+  List.forall_mem_append.2 ⟨chunk36_run,
+  List.forall_mem_append.2 ⟨chunk37_run,
+  List.forall_mem_append.2 ⟨chunk38_run,
+  List.forall_mem_append.2 ⟨chunk39_run,
+  List.forall_mem_append.2 ⟨chunk40_run,
+  List.forall_mem_append.2 ⟨chunk41_run,
+  List.forall_mem_append.2 ⟨chunk42_run,
+  List.forall_mem_append.2 ⟨chunk43_run,
+  List.forall_mem_append.2 ⟨chunk44_run,
+  List.forall_mem_append.2 ⟨chunk45_run,
+  List.forall_mem_append.2 ⟨chunk46_run,
+  List.forall_mem_append.2 ⟨chunk47_run,
+  List.forall_mem_append.2 ⟨chunk48_run,
+  List.forall_mem_append.2 ⟨chunk49_run,
+  List.forall_mem_append.2 ⟨chunk50_run,
+  List.forall_mem_append.2 ⟨chunk51_run,
+  List.forall_mem_append.2 ⟨chunk52_run,
+  List.forall_mem_append.2 ⟨chunk53_run,
+  List.forall_mem_append.2 ⟨chunk54_run,
+  List.forall_mem_append.2 ⟨chunk55_run,
+  List.forall_mem_append.2 ⟨chunk56_run,
+  List.forall_mem_append.2 ⟨chunk57_run,
+  List.forall_mem_append.2 ⟨chunk58_run,
+  List.forall_mem_append.2 ⟨chunk59_run,
+  List.forall_mem_append.2 ⟨chunk60_run,
+  List.forall_mem_append.2 ⟨chunk61_run,
+  List.forall_mem_append.2 ⟨chunk62_run,
+  List.forall_mem_append.2 ⟨chunk63_run,
+  List.forall_mem_append.2 ⟨chunk64_run,
+  List.forall_mem_append.2 ⟨chunk65_run,
+  List.forall_mem_append.2 ⟨chunk66_run,
+  List.forall_mem_append.2 ⟨chunk67_run,
+  List.forall_mem_append.2 ⟨chunk68_run,
+  List.forall_mem_append.2 ⟨chunk69_run,
+  List.forall_mem_append.2 ⟨chunk70_run,
+  List.forall_mem_append.2 ⟨chunk71_run,
+  List.forall_mem_append.2 ⟨chunk72_run,
+  List.forall_mem_append.2 ⟨chunk73_run,
+  List.forall_mem_append.2 ⟨chunk74_run,
+  List.forall_mem_append.2 ⟨chunk75_run,
+  List.forall_mem_append.2 ⟨chunk76_run,
+  List.forall_mem_append.2 ⟨chunk77_run,
+  List.forall_mem_append.2 ⟨chunk78_run,
+  List.forall_mem_append.2 ⟨chunk79_run,
+  chunk80_run⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
 
 theorem excluded : ∀ q ∈ all, ClassExcluded (28107 / 5000) masterMarks (99999 / 200000) (quadSet q)ᶜ :=
   master_excluded_of_facts run

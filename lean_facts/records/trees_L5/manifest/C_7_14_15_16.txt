@@ -1,0 +1,17 @@
+TREE C_7_14_15_16_g0_p0 t0 k=0 g=1 common 421270 rest 1088341 sha256 c4a253bf2f53da45fe018d70af48353908d4249ebcf74b8e4770a91700d1071c c7_14_15_16_h1A_n6_sel0_1.cert
+GROUP C_7_14_15_16_g0_p0 trees 1 common cuts 421270
+TREE C_7_14_15_16_g0_p1 t0 k=0 g=2 common 421270 rest 659862 sha256 9604a6d9557acd28c016737f111fc0018a8f09a8ff81c1102e19c8bc797ea02c c7_14_15_16_h1A_n6_sel0_2.cert
+GROUP C_7_14_15_16_g0_p1 trees 1 common cuts 421270
+TREE C_7_14_15_16_g0_p2 t0 k=1 g=1 common 421270 rest 1617830 sha256 df8db8652a739f97571bfaafd0b2ad1b6bfdf653342ee5cc8b166aebc82e3aea c7_14_15_16_h1A_n6_sel1_1.cert
+GROUP C_7_14_15_16_g0_p2 trees 1 common cuts 421270
+TREE C_7_14_15_16_g0_p3 t0 k=1 g=2 common 421270 rest 2665522 sha256 b0cdecec642853d64e896f4d70fb54e447c17ede66b3dae706f68258cadabb41 c7_14_15_16_h1A_n6_sel1_2.cert
+GROUP C_7_14_15_16_g0_p3 trees 1 common cuts 421270
+TREE C_7_14_15_16_g0_p4 t0 k=2 g=1 common 421270 rest 1614319 sha256 c09780976e3dfa36e9a4394556928da2e0515d8c77e00da2b0b2501050d557f4 c7_14_15_16_h1A_n6_sel2_1.cert
+GROUP C_7_14_15_16_g0_p4 trees 1 common cuts 421270
+TREE C_7_14_15_16_g0_p5 t0 k=2 g=2 common 421270 rest 4757862 sha256 2ddeaedbc41031997d2458243d5e85f88ce3aaa21edd3483a634b85c8828cc4f c7_14_15_16_h1A_n6_sel2_2.cert
+GROUP C_7_14_15_16_g0_p5 trees 1 common cuts 421270
+TREE C_7_14_15_16_g0_p6 t0 k=3 g=1 common 421270 rest 817187 sha256 1d5c1592ac758f38e4fd4fd821503aa693943925adfe6f2e1dc0ea4132eb67b9 c7_14_15_16_h1A_n6_sel3_1.cert
+GROUP C_7_14_15_16_g0_p6 trees 1 common cuts 421270
+TREE C_7_14_15_16_g0_p7 t0 k=3 g=2 common 421270 rest 917653 sha256 bbf10359500c460d2fbc5ea96dc0aa2ef6da8c5b9d1ee290c763f5a369dfbc9c c7_14_15_16_h1A_n6_sel3_2.cert
+GROUP C_7_14_15_16_g0_p7 trees 1 common cuts 421270
+CLASS C_7_14_15_16 patterns 1 groups 8 exclusion trees 0

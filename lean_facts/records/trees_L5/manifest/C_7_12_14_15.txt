@@ -1,0 +1,17 @@
+TREE C_7_12_14_15_g0_p0 t0 k=0 g=1 common 457821 rest 397478 sha256 0e206a0ccb5eb8ad5cdb59a149f5e0b7b506978b512ed71a97806182cd06e6f2 c7_12_14_15_family_ext_n6_sel0_1.cert
+GROUP C_7_12_14_15_g0_p0 trees 1 common cuts 457821
+TREE C_7_12_14_15_g0_p1 t0 k=0 g=2 common 457821 rest 207765 sha256 55a592b9ed5048a9c9d10f580b77c76ee3865b53b86b13218f9590954a5c98cd c7_12_14_15_family_ext_n6_sel0_2.cert
+GROUP C_7_12_14_15_g0_p1 trees 1 common cuts 457821
+TREE C_7_12_14_15_g0_p2 t0 k=1 g=1 common 457821 rest 208889 sha256 cef378204f3945f7f27799dc0b82563bd623070069c8603175a09d81c7bceaca c7_12_14_15_family_ext_n6_sel1_1.cert
+GROUP C_7_12_14_15_g0_p2 trees 1 common cuts 457821
+TREE C_7_12_14_15_g0_p3 t0 k=1 g=2 common 457821 rest 436938 sha256 5f5496d40b3ca6835e63f8a7f45846ce998552a4bf6a33a63d09765b69199657 c7_12_14_15_family_ext_n6_sel1_2.cert
+GROUP C_7_12_14_15_g0_p3 trees 1 common cuts 457821
+TREE C_7_12_14_15_g0_p4 t0 k=2 g=1 common 457821 rest 543740 sha256 c024d3370be6ae75ba7315439aea82ef2302b870907659b3a8b41dfe639c1b00 c7_12_14_15_family_ext_n6_sel2_1.cert
+GROUP C_7_12_14_15_g0_p4 trees 1 common cuts 457821
+TREE C_7_12_14_15_g0_p5 t0 k=2 g=2 common 457821 rest 284050 sha256 86b9df4e7bc31d8044495ab91186f77f3fa1d1813d21e5924244271cb0f2cd25 c7_12_14_15_family_ext_n6_sel2_2.cert
+GROUP C_7_12_14_15_g0_p5 trees 1 common cuts 457821
+TREE C_7_12_14_15_g0_p6 t0 k=3 g=1 common 457821 rest 469020 sha256 cf5ec8bf0ceb9c4a68fca5ce75fc729c5786137f583bf2e80c3532a4b5a56569 c7_12_14_15_family_ext_n6_sel3_1.cert
+GROUP C_7_12_14_15_g0_p6 trees 1 common cuts 457821
+TREE C_7_12_14_15_g0_p7 t0 k=3 g=2 common 457821 rest 333131 sha256 71896c69e9443512905cead4b025bec2f5a3c5325d627f65fb69b678882bcd8b c7_12_14_15_family_ext_n6_sel3_2.cert
+GROUP C_7_12_14_15_g0_p7 trees 1 common cuts 457821
+CLASS C_7_12_14_15 patterns 1 groups 8 exclusion trees 0
