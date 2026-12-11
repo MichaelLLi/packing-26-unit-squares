@@ -1,0 +1,28 @@
+Output of scripts/rebuild_lean_facts.py on 11 December 2026, on the Windows 10 PC of the project, with --bin holding engine_v1, engine_c5v1 and engine_c5v3 compiled from this repository (g++ 13.2.0, -O2 -std=c++17 -static), --lean-lib the existing Lake build of lean/ on that PC, no --plugin, one thread. The path of lean.exe is shortened. Commands: test 1 and test 3: python scripts/rebuild_lean_facts.py CASE --bin BIN --lean-lib LIB --lean LEAN; test 2: python scripts/rebuild_lean_facts.py 0-13-22-26 2-12-15-19 1-7-22-27 1-11-15-27 --certificates-only --bin BIN --lean-lib LIB.
+
+== test 1: full rebuild of C_8_15_18_20
+rebuild of 1 exclusion facts; lean lean.exe of Lean 4.36.0; no plugins (interpreter)
+OK           C_8_15_18_20     cert_digest_equal=True lean_exit=0 lean_s=242.8 olean_digest_equal_to_record=True (recorded lean_s 57.46)
+SUMMARY: 1 cases, 1 rebuilt (lean exit 0, no output), 1 with the recorded .olean digest, 0 failed
+rc=0
+== test 2: certificates only
+rebuild of 4 exclusion facts; lean.exe of Lean 4.36.0 (not run); no plugins (interpreter)
+CERT_OK      C_0_13_22_26     cert_digest_equal=True lean_exit=None lean_s=None olean_digest_equal_to_record=None (recorded lean_s 613.99)
+CERT_OK      C_2_12_15_19     cert_digest_equal=True lean_exit=None lean_s=None olean_digest_equal_to_record=None (recorded lean_s 620.37)
+CERT_OK      C_1_7_22_27      cert_digest_equal=True lean_exit=None lean_s=None olean_digest_equal_to_record=None (recorded lean_s 551.27)
+CERT_OK      C_1_11_15_27     cert_digest_equal=True lean_exit=None lean_s=None olean_digest_equal_to_record=None (recorded lean_s 1405.05)
+SUMMARY: 4 cases, 4 certificates regenerated with the recorded digest, 0 failed
+rc=0
+== test 3: full rebuild of C_6_8_13_23
+rebuild of 1 exclusion facts; lean lean.exe of Lean 4.36.0; no plugins (interpreter)
+OK           C_6_8_13_23      cert_digest_equal=True lean_exit=0 lean_s=339.9 olean_digest_equal_to_record=True (recorded lean_s 138.47)
+SUMMARY: 1 cases, 1 rebuilt (lean exit 0, no output), 1 with the recorded .olean digest, 0 failed
+rc=0
+
+Digests from the JSON results of the three runs (case, certificate SHA-256 regenerated, .olean SHA-256 built, .olean SHA-256 recorded in facts_master.tsv):
+C_8_15_18_20 170c6a1ac4a97e1e40cd16843e8c00afc9e2b469d352dc4c88e4f9cdf1a27f3d 94f8035f28a65d6775866d95f44aa473e30b3aa1fbc9252d95dd0dd2239837aa 94f8035f28a65d6775866d95f44aa473e30b3aa1fbc9252d95dd0dd2239837aa
+C_0_13_22_26 7815e01c3e4bb5b9701869427e52f36aa762f1769de81c8d6aca33f6bc087b4d - 0bcd5a6ca7e4fbc748a031b4ffbfd025ebad2ccc9e3a41616a347b621182cf31
+C_2_12_15_19 446d8ecb4ad8788bbfd5a666e93208eb2a644a2623dc70fc340a375f1ec35ca2 - 4c7119a2fb8a2a7311161179dfd8fdb99ff3061c473c6167c5f45de275bd3f32
+C_1_7_22_27 bdba8068265d3d7264b71642c6142f88a62b7d7b91d3655821b59d567f247951 - 79854c577b62f733a85362737e743706cdb0e75744b589755435e780b60a7e3b
+C_1_11_15_27 efe0c6db79596c7eac6344d196dc574787c0d4c5c246906690ae81293d467f7a - b5faf077d27b9c0fea1eefe6ad39673a4fa0c1b39aeb659c1b56697a8632bab2
+C_6_8_13_23 6aff5a27acffcaad66033f70afa21cd8fe2a6fa39eda4c0c4421e9c1b186c68f b0fc9a4d50256e5eb03ace7e2f3d36bd0a1929a1f32fff00c9594ebda36ad1ce b0fc9a4d50256e5eb03ace7e2f3d36bd0a1929a1f32fff00c9594ebda36ad1ce

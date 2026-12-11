@@ -1,10 +1,12 @@
 # Replay of each claim and its cost
 
-This note gives one replay command per claim, the cost of a complete replay, and the policy for certificates.
+This note gives one replay command per claim, the cost of a complete replay, and the policy for certificates. The sections marked 11 December 2026 were added in answer to the review of the Squares Project tracker of 2 December 2026 (`docs/RESPONSE_TRACKER_REVIEW_2026-12-02.md`).
 
-## Certificates are regenerated, not shipped
+## Certificates are regenerated, not shipped, except the stored trees of agent h1
 
-The certificates are not stored in this repository. The engine is deterministic: running it at the recorded level regenerates the certificate of a case, and the replay compares the SHA-256 of the regenerated file (with Unix line endings) with the hash in the records before a checker reads it. Soundness does not depend on this comparison, because any accepted certificate proves its case; reproducibility does. Shipping the certificates would take about 50 GB per board (`README.md` of 26 November 09:46 and `REVIEW_GUIDE.md`; I did not measure this for the present release). The hashes are in `data/cases_<board>.csv` and in the packed records under `records/`.
+The exclusion certificates and the trees of agents f1 and f2 are not stored in this repository. The engine is deterministic: running it at the recorded level regenerates the certificate of a case, and the replay compares the SHA-256 of the regenerated file (with Unix line endings) with the hash in the records before a checker reads it. Soundness does not depend on this comparison, because any accepted certificate proves its case; reproducibility does. Shipping the certificates would take about 50 GB per board (`README.md` of 26 November 09:46 and `REVIEW_GUIDE.md`; I did not measure this for the present release). The hashes are in `data/cases_<board>.csv` and in the packed records under `records/`.
+
+The trees of agent h1 are the exception, because no record shows that one was ever regenerated: every check of them read the stored files. The 177 stored files that eight cases of the side argument use are published as assets of the release `h1-trees-2026-12-11` of this repository (section "The stored trees of agent h1" below).
 
 ## Commands and cost
 
@@ -12,16 +14,33 @@ The certificates are not stored in this repository. The engine is deterministic:
 |---|---|---|
 | s(26) > 1113/200 | `scripts/reproduce_board.sh s565 --threads 8` | 37.1 CPU-hours for the first pipeline; 28.0 CPU-hours in the independent records |
 | s(26) > 279/50 | `scripts/reproduce_board.sh s558 --threads 8` | 45.6 and 29.7 CPU-hours |
-| s(26) > 28/5 | `scripts/reproduce_board.sh s560 --threads 8` | 111.8 and 69.6 CPU-hours |
-| s(26) = (7 + 3 sqrt(2))/2 | `python scripts/reproduce_exact_value.py --all --bin DIR --jobs 8 --f1-dir F1 --f2-dir F2 --h1-dir H1 --certs CERTS` | about 82 CPU-hours for the board of side 28107/5000, summed from the re-check's records (section below); about 1,500 CPU-hours for the Lean facts (`lean/FACTS_STATUS.md`) |
+| s(26) > 28/5 | `scripts/reproduce_board.sh s560 --threads 8` | 111.8 and 69.1 CPU-hours |
+| s(26) = (7 + 3 sqrt(2))/2 | `python scripts/reproduce_exact_value.py --all --bin DIR --jobs 8 --f1-dir "$PWD/endgame" --f2-dir "$PWD/trees_f2" --h1-dir "$PWD/open_case" --certs "$PWD/h1_certs"` | about 82 CPU-hours for the board of side 28107/5000, summed from the re-check's records (section below); about 1,500 CPU-hours for the Lean facts (`lean/FACTS_STATUS.md`) |
 
-The CPU-hours of the three lower boards are sums of the engine and checker times in the record zips (`records/first_checker_<board>.zip` and `records/independent_checker_<board>.zip`), which I computed on 26 November at 15:22. The independent records repeat some cases that ran on two machines, so their sums overstate a single replay. On Windows the same scripts are `scripts\reproduce_board.ps1`. The scripts were tested on five cases of board 1113/200 only (`STATUS.md`).
+The CPU-hours of the three lower boards are sums of the engine and checker times in the record zips (`records/first_checker_<board>.zip` and `records/independent_checker_<board>.zip`), which I computed on 26 November at 15:22. The independent records repeat some cases that ran on two machines, so their sums overstate a single replay; the section "Cost of one replay of a lower board" gives the cost of one record per case. On Windows the same scripts are `scripts\reproduce_board.ps1`. The scripts were tested on five cases of board 1113/200 on 26 November (`STATUS.md`) and on a sample of 20 cases of the same board on 11 December (below).
+
+### Cost of one replay of a lower board (11 December 2026)
+
+`scripts/reproduce_board.sh` runs two pipelines on every case, and only the first of them climbs a ladder of attempts. The first pipeline (`exclusion/prove.py` with `checker_fast`) tries the levels of the board's configuration in increasing order until one closes the case, as the production did, and then runs the further configurations of the board on the cases still open. The independent pipeline (`independent_check/mklist.py` and `e1_run.py` with `e1check`) runs the engine once per case, at the level at which the case closed in the records, and checks that one certificate. On board 1113/200 the records of the first pipeline close 13,709 of the 13,755 cases at level 0 on the first attempt, 40 at level 1 and 6 at level 2, so the ladder adds little there.
+
+The cost of one replay of each lower board, from the records with one accepted record per case, is the following. The independent records hold more than one accepted record for many cases, because some cases ran on two machines; the table takes the first accepted record of each case, and taking another changes the sum by at most 0.6 CPU-hours. The sum of all independent records of board 28/5 is 69.1 CPU-hours when recomputed on 11 December from `records/independent_checker_s560.zip`; the figure of 69.6 given here before was computed on 26 November, and I did not find which records made the difference.
+
+| board | independent pipeline, one accepted record per case (engine + checker) | first pipeline, all recorded attempts | sum of all independent records |
+|---|---|---|---|
+| 1113/200 | 15.1 CPU-hours (3.3 + 11.8) | 37.1 CPU-hours | 28.0 CPU-hours |
+| 279/50 | 14.9 CPU-hours (3.4 + 11.4) | 45.6 CPU-hours | 29.7 CPU-hours |
+| 28/5 | 39.1 CPU-hours (13.7 + 25.4) | 111.8 CPU-hours | 69.1 CPU-hours |
+
+A complete run of `scripts/reproduce_board.sh` on one board therefore costs the sum of the first two columns by the records, for example 52 CPU-hours for board 1113/200. A reader who wants only the independent check can run `scripts/reproduce_board.sh s565 --only-independent`, which costs the first column.
+
+I measured both pipelines on a seeded sample of 20 of the 13,755 cases of board 1113/200 (`random.Random(1114)`), with 3 processes, on 11 December 2026, on the Windows PC of the project, from a fresh clone of commit 23f8aac with `engine`, `checker_fast` and `e1check` compiled from this repository by g++ 13.2.0 (`-O2 -std=c++17 -static`). All 20 cases closed in the first pipeline at their recorded level, and in the independent pipeline all 20 certificates were regenerated with the recorded SHA-256 and accepted by `e1check`. The first pipeline took 336 CPU-seconds against 194 in the records of these cases, and the independent pipeline took 137 CPU-seconds against 73. The sample thus ran 1.7 and 1.9 times slower than the records. The load of the PC was between 65 and 85 percent during the run, most of it from other work, which may explain part of the difference; the test of five cases on 26 November measured 12.7 and 7.0 CPU-seconds per case, against 16.8 and 6.9 now. The sampled cases all closed at level 0, so the sample does not test the ladder. By these ratios one replay of board 1113/200 on this PC would take about 28 CPU-hours for the independent pipeline and about 64 for the first.
 
 The commands that are cheap and need no build of the Lean project are the following.
 
 - `python data/recount.py` recounts the sets, the cases and the cover from the plain data in seconds.
 - `python tests/negative_control.py --sqcheck <built sqcheck>` runs the checkers of record on one accepted certificate, one accepted variant and six false certificates (four single-change mutants and two false certificates with a split); its measured output is `tests/negative_control_output.txt`.
 - `python tests/private_strings.py` counts private strings in the tree and the history.
+- `python tests/board_marks_distinct.py` checks that the four board files that `e1check` reads have 30 pairwise distinct marks equal to `data/boards.json`; its output is `tests/board_marks_distinct_output.txt`.
 
 ## The replay of the board of side 28107/5000
 
@@ -29,11 +48,76 @@ The command `scripts/reproduce_exact_value.py` replays the cases of the board of
 
 For an excluded case (13,704 cases), the script regenerates the certificate with the engine, level and grid of the record whose digest is the one in `data/cases_28107_5000.csv`, compares the SHA-256 of the file with Unix line endings with that digest, runs `e1check` with the board file `independent_check/cfg/n26master_56214_10000.txt` and the unowned set, and requires ACCEPT and marks used that are disjoint from the unowned set. The record of each case is in `recheck/exact_value_tasks.csv`, which `--make-tables WORKSPACE` builds from the re-check's job lists (`mL0_full.json`, `c4_full.json`, `c5_full.json`), the c5 manifest `exclusion_L0/c5/recheck_manifest.csv` and the accepted re-check records, which also give the recorded engine and checker seconds of each case. Streams c1, c4 and c5list run the engine through `exclusion/sqlib.py` exactly as `independent_check/e1_run.py` does; stream c5manifest writes the engine input from the manifest row exactly as the re-check's `e2c5_run.py` does.
 
-For a case of the side argument (51 classes), the script replays every tree of the class listed in `recheck/trees_e1check2.csv`, with the options in `recheck/exact_value_tree_tasks.csv`. Trees of agents f1 and f2 are regenerated with `independent_check/gen_f1.py`, which calls the producer's engine and header code from the producer's folder (`--f1-dir`, `--f2-dir`; these folders are not in this repository) and then `e1check2 --leaf`. The options are those of the re-check's task list: for f1 the list that ran on the cluster (122 trees) and the list that the re-check's own `independent_check/mk_f1_tasks.py` writes from f1's command files (373 trees); for f2 the arguments recorded in f2's run records. Trees of agent h1 exist only as stored files of several GB; the script reads them from `--certs`, compares the whole-file SHA-256, and runs `e1check2 --leaf`. For every tree the leaf verifier must verify every containment leaf of the leaf-domain file that `e1check2` wrote. The cover of the class is then computed from the headers of the accepted certificates. Angle ranges (lines `RBINS`) follow the rule of the re-check's `cover_bins.py`. Half-plane restrictions (lines `RHALF i A B C`) follow the model of `independent_check/cover_split.py`: a line and the line with the opposite signs are the two closed sides of one line in the plane, and a region of the cover test has one side for every such line. A class with a tree whose stored file is absent is reported as not replayed, by name.
+For a case of the side argument (51 classes), the script replays every tree of the class listed in `recheck/trees_e1check2.csv`, with the options in `recheck/exact_value_tree_tasks.csv`. Trees of agents f1 and f2 are regenerated with `independent_check/gen_f1.py`, which calls the producer's engine and header code from the producer's folder (`--f1-dir`, `--f2-dir`; the folders `endgame/` and `trees_f2/` of this repository, section "Folders and problem files of the trees" below) and then `e1check2 --leaf`. The options are those of the re-check's task list: for f1 the list that ran on the cluster (122 trees) and the list that the re-check's own `independent_check/mk_f1_tasks.py` writes from f1's command files (373 trees); for f2 the arguments recorded in f2's run records. Trees of agent h1 exist only as stored files of several GB (published as release assets, section "The stored trees of agent h1" below); the script reads them from `--certs`, compares the whole-file SHA-256, and runs `e1check2 --leaf`. For every tree the leaf verifier must verify every containment leaf of the leaf-domain file that `e1check2` wrote. The cover of the class is then computed from the headers of the accepted certificates. Angle ranges (lines `RBINS`) follow the rule of the re-check's `cover_bins.py`. Half-plane restrictions (lines `RHALF i A B C`) follow the model of `independent_check/cover_split.py`: a line and the line with the opposite signs are the two closed sides of one line in the plane, and a region of the cover test has one side for every such line. A class with a tree whose stored file is absent is reported as not replayed, by name.
 
-The folder given as `--h1-dir` must hold, in its subfolder `specs/`, the problem files of agent h1 from both of h1's folders, `forced/specs` and `specs`. h1's folder `forced` alone lacks the four problem files `c10_12_13_19_r1`, `_r2`, `_x3` and `_z3`, which 25 trees of class (10,12,13,19) need.
+The folder given as `--h1-dir` must hold, in its subfolder `specs/`, the problem files of agent h1 from both of h1's folders, `forced/specs` and `specs`. h1's folder `forced` alone lacks the four problem files `c10_12_13_19_r1`, `_r2`, `_x3` and `_z3`, which 25 trees of class (10,12,13,19) need. Since 11 December 2026 the folder `open_case/specs/` of this repository holds all 19 problem files of h1, so `open_case/` serves as `--h1-dir`.
 
 For 550 of the 807 trees the task table carries the option `--maxtime 3000`, a limit of 3,000 seconds of wall-clock time for the tree engine. A tree that exceeds the limit is reported as FAILED with the note "engine did not close". This happened once in the replay of 27 November: tree `c10_12_13_19_family_ext_n6_sel0_2_w02_a0_r03_3` reached the limit on the checking PC while the PC ran more processes than it has cores, and the same tree was regenerated with the recorded digest on the cluster. A tree that reaches the limit is to be rerun on a machine with free cores.
+
+### Folders and problem files of the trees (11 December 2026)
+
+The trees of agents f1 and f2 regenerate from this repository. A tree needs the producer's driver scripts, its engine and its problem file (`specs/<name>.json`: the board, the marks, the angle grid and the pattern of the case), and since 11 December 2026 all of them are in the folders below, which serve as the three folder options of `scripts/reproduce_exact_value.py`.
+
+| option | folder | contents used by the replay |
+|---|---|---|
+| `--f1-dir` | `endgame/` | f1's `run_rounds.py`, `run_hyp.py`, `certify.py`, `f1lib.py`, `make_spec.py`, `run_all_hyp.py`, the engine source `engine_f1.cpp`, and `specs/` with f1's 39 problem files |
+| `--f2-dir` | `trees_f2/` | f2's `run_rounds.py`, `run_hyp.py`, `certify.py`, `f1lib.py`, `make_spec.py`, and `specs/` with f2's 25 problem files |
+| `--h1-dir` | `open_case/` | `specs/` with h1's 19 problem files, for the leaf verifier of h1's trees |
+
+The script runs the drivers of f1 and f2 with their folder as the working folder, so the folders are given as absolute paths, as in the command at the top of this note (run from the repository's root folder). The drivers call the engine binary `engine_f1` (`engine_f1.exe` on Windows) in their own folder, so it is compiled into both folders before a replay, from the one source that f1 and f2 used:
+
+```
+g++ -O2 -std=c++17 -o endgame/engine_f1 endgame/engine_f1.cpp
+g++ -O2 -std=c++17 -o trees_f2/engine_f1 endgame/engine_f1.cpp
+```
+
+f2 ran f1's engine, and `endgame/engine_f1.cpp` and `open_case/engine_f1.cpp` are byte for byte equal to the source in f1's folder (apart from its Windows line endings). f1's `run_rounds.py` and `run_hyp.py` are byte for byte equal to f2's in `trees_f2/` and were added to `endgame/` so that it serves as `--f1-dir`; `certify.py` differs between f1 and f2, and each folder keeps its producer's. The 83 problem files take 3,286,869 bytes, and each is byte for byte the copy on the checking PC that the replays of 26 and 27 November read.
+
+**The base grid.** Every problem file with 270 angle bins (76 of the 83) has the grid `build_grid(0.035, 6, 0.10, 0.005833)` of `endgame/make_spec.py`. f1's driver `endgame/run_all_hyp.py` writes the problem file of a case with the call
+
+```
+python make_spec.py <u1,u2,u3,u4> family_ext specs/c<u1>_<u2>_<u3>_<u4>_family_ext_n6.json --nwin 6 --band 0.10 --coarse 0.005833
+```
+
+where the last value is `'%.6f' % (0.035 / 6)`; the call `build_grid(0.035, 6, 0.10, (0.035 - 1e-6) / 6)` gives the same grid. The problem files of h1 for the patterns of a case (`c<case>_h1<letter>_n6.json`) were written by `open_case/forced/mk_forced_spec.py`, which copies the grid of f1's problem file of case (10,12,13,19).
+
+**The refined grids.** Seven problem files of h1 refine the base grid by cutting bins into parts of equal width in t = tan(theta/2), with exact fractions, so that the parts of a bin cover it exactly. Each records its rule in its field `refined`, and on 11 December 2026 I checked that the rule applied to the base grid gives the grid of the file exactly, for all seven. A rule `lo-hi:f` cuts each of the bins lo to hi of the base grid into f bins; M = m with bins lo to hi cuts each of those bins into m.
+
+| problem file (`open_case/specs/`) | bins | rule recorded in the field `refined` | script |
+|---|---|---|---|
+| `c10_12_13_19_r1.json` | 270 | M = 1, bins 92 to 107 (no bin is cut) | `open_case/mk_spec_refined.py` |
+| `c10_12_13_19_r2.json` | 286 | M = 2, bins 92 to 107 | `open_case/mk_spec_refined.py` |
+| `c10_12_13_19_z3.json` | 346 | `91-114:3,0-6:3,263-269:3` | `open_case/mk_spec_bands.py` |
+| `c10_12_13_19_x3.json` | 482 | `91-108:3,0-6:3,263-269:3,201-236:3,154-191:3` | `open_case/mk_spec_bands.py` |
+| `c10_12_13_19_x4.json` | 542 | the rule of x3 and `120-149:3` | `open_case/mk_spec_bands.py` |
+| `c5_13_14_22_h1A_bw.json` | 522 | `0-20:3,64-105:3,164-205:3,249-269:3` | `open_case/forced/mk_banded.py` |
+| `c7_15_16_19_h1A_by.json` | 526 | `0-20:3,140-225:3,249-269:3` | `open_case/forced/mk_banded.py` |
+
+`mk_spec_refined.py` and `mk_spec_bands.py` read f1's problem file `specs/c10_12_13_19_family_ext_n6.json` from the folder they run in, which is `endgame/specs/` in this repository; `mk_forced_spec.py` reads the same file from `open_case/specs/` and h1's pattern files `patterns_<case>.json`, which are not in this repository. The replay needs none of these scripts, because it reads the problem files themselves.
+
+### The stored trees of agent h1 (11 December 2026)
+
+The 177 stored tree certificates of agent h1 (8,494,243,939 bytes) are published as assets of the release `h1-trees-2026-12-11` of this repository. They hold the 210 trees of h1 that eight cases of the side argument use: all trees of (5,13,14,22), (7,10,16,19), (7,14,15,16), (7,15,16,19), (10,13,14,16), (10,13,16,19) and (13,14,15,16), which rest on h1's trees alone, and 32 of the 109 trees of (10,12,13,19). The assets are two tar archives compressed with xz, each of which unpacks to the folder `h1_certs/`, and the digest list:
+
+| asset | bytes | files | SHA-256 |
+|---|---|---|---|
+| `h1_tree_certificates_part1.tar.xz` | 692,791,500 | 89 | `a593f7692f4571f2870807cebf1629b5df0b67889fa2aff85e782dcd34f7e329` |
+| `h1_tree_certificates_part2.tar.xz` | 676,213,392 | 88 | `f376b9f503fde6c5ae78f76a0a059aa827c549c5c27213816fdd1f643ebc78ab` |
+| `h1_tree_certificates_SHA256SUMS.txt` | 17,440 | list of the 177 files | `a955129a09015cdfd1aacbb07ed1ccbf3ef0453ca0d8d4c7485afe9054ae488e` |
+
+The digest list is also `records/h1_tree_certificates_SHA256SUMS.txt`, and its 177 digests equal those of `recheck/trees_e1check2.csv` and `recheck/exact_value_tree_tasks.csv`. To download the files, unpack them, check them and replay one case from the repository's root folder:
+
+```
+R=https://github.com/MichaelLLi/packing-26-unit-squares/releases/download/h1-trees-2026-12-11
+curl -LO $R/h1_tree_certificates_part1.tar.xz
+curl -LO $R/h1_tree_certificates_part2.tar.xz
+xz -dc h1_tree_certificates_part1.tar.xz | tar -xf -
+xz -dc h1_tree_certificates_part2.tar.xz | tar -xf -
+(cd h1_certs && sha256sum -c ../records/h1_tree_certificates_SHA256SUMS.txt)
+python scripts/reproduce_exact_value.py 10-13-16-19 --bin DIR --h1-dir "$PWD/open_case" --certs "$PWD/h1_certs"
+```
+
+The archives do not include the 11 stored files of h1 for the cases (7,14,16,21) and (8,13,15,16) (252,576,835 bytes by the records). Those two cases are excluded by certificates of agent c5 and are not among the 51 cases of the side argument, so no claim rests on these files.
 
 ### Engine and level families
 
@@ -83,4 +167,4 @@ The cost of a complete replay, summed from the re-check's records, is about 82 C
 
 ### What the script does not do
 
-A complete replay needs the folders of agents f1, f2 and h1, which are not in this repository: the producer's tree engine and problem files for f1 and f2, the problem files of h1, and the stored certificates of the 226 h1 trees, of which the 177 files of the nine cases above take 8.49 GB. The binaries of the replay were the existing Windows builds on the checking PC and Linux builds on the cluster; I did not compile the engines from the sources of this repository for it.
+The replays of 26 and 27 November used the folders of agents f1, f2 and h1 on the checking PC and on the cluster, with the existing Windows builds on the PC and Linux builds on the cluster; I did not compile the engines from the sources of this repository for them. Since 11 December 2026 the folders, problem files and scripts that a replay of the trees needs are in this repository, and the stored trees of h1 that the side argument uses are release assets (the two sections marked 11 December above). The script does not regenerate the trees of h1: it checks the stored files. The programs that wrote them are `open_case/engine_h1.cpp`, `open_case/h1_certify.py` and, for case (10,12,13,19), `engine_f1.cpp`, but no record shows that a tree of h1 was produced a second time.

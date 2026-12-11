@@ -22,7 +22,7 @@ claims:
     mark_property: "proved by independent_check/cp/ (independent verifier) and exclusion/coverage.py"
     records: [records/first_checker_s565.zip, records/independent_checker_s565.zip]
     replay: "scripts/reproduce_board.sh s565 --threads 8"
-    replay_cost_cpu_hours: {first_pipeline: 37.1, independent_pipeline_records: 28.0, source: "sum of engine and checker times in the two record zips; the independent records repeat some cases"}
+    replay_cost_cpu_hours: {first_pipeline: 37.1, independent_pipeline_records: 28.0, independent_pipeline_one_record_per_case: 15.1, source: "sum of engine and checker times in the two record zips; the independent records repeat some cases, and the last figure takes the first accepted record of each case (docs/REPLAY.md)"}
 
   - id: lower-279-50
     statement: "s(26) >= 279/50"
@@ -39,7 +39,7 @@ claims:
       - {name: sqcheck (Lean), counts_for: "6 of the 19 certificates with a split at 16:02 on 26 November (recheck/RESULTS.md); 13 rest on e1check alone at that time"}
     records: [records/first_checker_s558.zip, records/independent_checker_s558.zip]
     replay: "scripts/reproduce_board.sh s558 --threads 8"
-    replay_cost_cpu_hours: {first_pipeline: 45.6, independent_pipeline_records: 29.7, source: "record zips, as above"}
+    replay_cost_cpu_hours: {first_pipeline: 45.6, independent_pipeline_records: 29.7, independent_pipeline_one_record_per_case: 14.9, source: "record zips, as above"}
 
   - id: lower-28-5
     statement: "s(26) >= 28/5"
@@ -56,16 +56,16 @@ claims:
       - {name: sqcheck (Lean), counts_for: "417 of the 857 certificates with a split at 16:02 on 26 November (recheck/RESULTS.md); 440 rest on e1check alone at that time"}
     records: [records/first_checker_s560.zip, records/independent_checker_s560.zip]
     replay: "scripts/reproduce_board.sh s560 --threads 8"
-    replay_cost_cpu_hours: {first_pipeline: 111.8, independent_pipeline_records: 69.6, source: "record zips, as above"}
+    replay_cost_cpu_hours: {first_pipeline: 111.8, independent_pipeline_records: 69.1, independent_pipeline_one_record_per_case: 39.1, source: "record zips, as above; 69.6 before 11 December 2026, recomputed from records/independent_checker_s560.zip (docs/REPLAY.md)"}
 
   - id: exact-value
     statement: "s(26) = (7 + 3 sqrt(2))/2"
     status: "complete at the level of the exact checkers and in Lean: all 13,755 per-case facts compiled on 27 November 2026 (native_decide); read in outline by the owner, no detailed and no independent human review"
     upper_half: "Friedman's packing of side (7 + 3 sqrt(2))/2; Lean theorem packs_26_U in lean/Sq26Lean/Known/Packs26.lean; exact coordinates in search/a1_local/"
     lower_half: "all 13,755 cases of the board of side 28107/5000 are closed: 13,704 are excluded and 51 admit only packings of side at least (7 + 3 sqrt(2))/2; the independent re-check of the whole board finished on 26 November 2026 at 15:58 (docs/REPORT_2026-11-26.md; recheck/L0_tally.json; recheck/count_L0_final_output.txt)"
-    lean: "theorems s26 and packs_26_iff in lean/Final/S26.lean hold with no hypothesis since 27 November 2026: each of the 13,704 excluded cases and each of the 51 cases of the side argument has a compiled fact, and the file contains the cover test over all 13,755 cases (STATUS.md; lean_facts/records). The per-case facts are proved by native_decide; the compiled fact files are not in the repository"
+    lean: "theorems s26 and packs_26_iff in lean/Final/S26.lean hold with no hypothesis since 27 November 2026: each of the 13,704 excluded cases and each of the 51 cases of the side argument has a compiled fact, and the file contains the cover test over all 13,755 cases (STATUS.md; lean_facts/records). The per-case facts are proved by native_decide; the compiled fact files are not in the repository. The build log of Final/S26.lean with the output of #print axioms s26 (3 standard axioms and 14,113 native_decide axioms, no sorryAx) and a build receipt are in lean/verification/"
     not_done:
-      - "the per-case Lean facts are proved by native_decide, which trusts the Lean compiler and the compiled checker code in addition to the kernel; they were built once, on the project's machines, and no third party has rebuilt them"
+      - "the per-case Lean facts are proved by native_decide, which trusts the Lean compiler and the compiled checker code in addition to the kernel; they were built once, on the project's Linux cluster, and the final file on the owner's Windows PC (lean/verification/build-receipt.json); on 11 December 2026 two exclusion facts were rebuilt on that PC with scripts/rebuild_lean_facts.py and the tracker's reviewer rebuilt two others, all four with the recorded .olean digest, and no one has rebuilt all of them"
       - "the replay of all 13,755 cases is not one run: the complete run of 26 to 27 November passed the 13,704 excluded cases and 42 cases of the side argument (records/replay_summary_2026-11-27.json), and the other 9 cases passed on 27 November in separate runs, four on the checking PC and five on the cluster (records/replay_side_cases_2026-11-27.json); case (10,12,13,19) passes with the cover test corrected on 27 November, and no single run of --all has been made with the corrected script"
       - "six cases are proved in pieces under the piece-and-pattern rule of docs/PIECES_SPEC.md; the outside review tested the rule and found it sound, and no one else has read it"
       - "the last two cases were closed and re-checked within about three hours of the re-check's end (closed at 14:56 and 15:43; re-check finished at 15:58)"
@@ -75,8 +75,15 @@ claims:
       - {name: e1check2, source: independent_check/e1check2.cpp, for: "trees of the side argument, together with a leaf verifier"}
       - {name: "leafcheck.py and the leaf reviewer's d2_chk.py", for: "containment leaves (endgame/leafcheck.py, endgame/review/)"}
       - {name: sqcheck and the Lean tree checker, for: "facts compiled in Lean (native_decide)"}
-    replay: "python scripts/reproduce_exact_value.py --all --bin DIR --jobs 8 --f1-dir F1 --f2-dir F2 --h1-dir H1 --certs CERTS (docs/REPLAY.md); the folders of agents f1, f2 and h1 and the stored h1 certificates are not in this repository"
+    replay: "python scripts/reproduce_exact_value.py --all --bin DIR --jobs 8 --f1-dir $PWD/endgame --f2-dir $PWD/trees_f2 --h1-dir $PWD/open_case --certs $PWD/h1_certs, run from the root folder with absolute paths (docs/REPLAY.md); the folders endgame/, trees_f2/ and open_case/ hold the drivers and the 83 problem files of the trees, engine_f1 is compiled into endgame/ and trees_f2/, and h1_certs/ is unpacked from the assets of the release h1-trees-2026-12-11 (177 files, digests in records/h1_tree_certificates_SHA256SUMS.txt)"
     replay_tables: [recheck/exact_value_tasks.csv, recheck/exact_value_tree_tasks.csv]
+    counts:
+      exclusion_certificates_with_split: "408 of the 13,704 certificates of record, with 893 splits; the figure 404 of earlier documents is the column exclusion_splits of data/cases_28107_5000_status.csv, which describes another certificate for 16 cases (docs/RESPONSE_TRACKER_REVIEW_2026-12-02.md)"
+      side_argument_trees: "631 trees of the 51 cases with 3,102 containment leaves (f1: 381 trees, 1,902 leaves; f2: 40 and 146; h1: 210 and 1,054); the 3,666 leaves of recheck/trees_e1check2.csv include 564 of 176 trees of 22 cases that certificates of agent c5 exclude"
+    lean_certificates: "data/lean_certificates_28107_5000.csv: the certificate of the Lean fact of each excluded case; it differs from the certificate of the case table in 92 cases, each of which has both certificates accepted by e1check"
+    lean_build_record: lean/verification/build-receipt.json
+    lean_fact_rebuild: "python scripts/rebuild_lean_facts.py CASES --bin DIR --lean-lib DIR (docs/LEAN_FACTS.md, addendum of 11 December 2026)"
+    tree_inputs: "problem files in endgame/specs, trees_f2/specs and open_case/specs; stored trees of agent h1 as assets of the release h1-trees-2026-12-11; leaf-domain files of agent f1 in records/f1_leaf_domains.zip"
     replay_test:
       output: tests/replay_sample_output.txt
       summaries: [tests/replay_sample_summary.json, tests/replay_sample_summary_2.json]
@@ -92,5 +99,6 @@ shared_facts:
   negative_control: "python tests/negative_control.py --sqcheck <built sqcheck binary>"
   test_certificates: tests/certificates/TABLE.md
   record_digests: records/STATE_AT_REFRESH.json
-  certificates_shipped: false
-  certificates_note: "certificates are regenerated deterministically by the engine and compared by SHA-256 (Unix line endings) with the records; shipping them would take about 50 GB per board (README of 26 November 09:46 and REVIEW_GUIDE.md; not measured for this release)"
+  certificates_shipped: "exclusion certificates and the trees of f1 and f2: no; the 177 stored trees of agent h1 that the side argument uses: yes, as assets of the release h1-trees-2026-12-11"
+  certificates_note: "certificates are regenerated deterministically by the engine and compared by SHA-256 (Unix line endings) with the records; shipping them would take about 50 GB per board (README of 26 November 09:46 and REVIEW_GUIDE.md; not measured for this release). The trees of agent h1 exist only as stored files and are published (docs/REPLAY.md)"
+  board_marks_test: "python tests/board_marks_distinct.py"

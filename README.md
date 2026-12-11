@@ -2,9 +2,9 @@
 
 The claims of this repository were filed with the tracker of the Squares Project on 26 November 2026 as [jlevy/squares#1114](https://github.com/jlevy/squares/issues/1114), pinned at commit `62c2534d67872d16757482f12a92a4a87c42ed75` (tag `claim-2026-11-26`). The text as filed is [`docs/ISSUE_FINAL.md`](docs/ISSUE_FINAL.md). Later commits add evidence, mainly compiled Lean facts.
 
-A reviewer should start with [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md), which states what is claimed, what each claim rests on, where to attack first and what each check costs. A reader's account of the proof is [`docs/PROOF_OVERVIEW.md`](docs/PROOF_OVERVIEW.md).
+A reviewer should start with [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md), which states what is claimed, what each claim rests on, where to attack first and what each check costs. A reader's account of the proof is [`docs/PROOF_OVERVIEW.md`](docs/PROOF_OVERVIEW.md). The tracker registered the claims as T-384 and published a review on 2 December 2026; the answer to each of its findings and questions, with the files added on 11 December 2026, is [`docs/RESPONSE_TRACKER_REVIEW_2026-12-02.md`](docs/RESPONSE_TRACKER_REVIEW_2026-12-02.md).
 
-This repository contains computer-assisted proofs that 26 unit squares with disjoint interiors do not fit in a square of side 1113/200, 279/50 or 28/5, together with the programs, specifications, per-case records, reviews and Lean sources behind them, and a determination of s(26) = (7 + 3 sqrt 2)/2 that is complete at the level of the exact checkers and whose Lean facts are still compiling. Here s(26) is the smallest side of a square that contains 26 unit squares with disjoint interiors. The best known packing has side U = (7 + 3 sqrt 2)/2 = 5.62132 (Friedman, 1997). The lower bound recorded by the tracker of the Squares Project is 1111/200 = 5.555.
+This repository contains computer-assisted proofs that 26 unit squares with disjoint interiors do not fit in a square of side 1113/200, 279/50 or 28/5, together with the programs, specifications, per-case records, reviews and Lean sources behind them, and a determination of s(26) = (7 + 3 sqrt 2)/2 that is complete at the level of the exact checkers and in Lean, where the per-case facts are proved by `native_decide`. Here s(26) is the smallest side of a square that contains 26 unit squares with disjoint interiors. The best known packing has side U = (7 + 3 sqrt 2)/2 = 5.62132 (Friedman, 1997). The lower bound recorded by the tracker of the Squares Project is 1111/200 = 5.555.
 
 ## Claims and status
 
@@ -27,15 +27,16 @@ A board is the square [0, L]^2. Thirty marks are placed on the board so that eve
 
 The checker of record for exclusion certificates is the independent checker `independent_check/e1check.cpp`, written from the specification without reading the first checker's source; for trees of the side argument it is `independent_check/e1check2.cpp` together with the leaf verifiers. The Lean checker (`lean/SqCheck/`) has a proof of soundness in Lean and is the second checker of record where it has run.
 
-The first checker `exclusion/checker_fast.cpp` has a known defect: after a split step a cache lets it accept a false certificate (`tests/certificates/splitset/memo_split.cert` is one). It is sound on certificates without a split and is not counted as a checker of record for any certificate with a split. The reference checker `exclusion/checker.py` has no such cache but is too slow for production. `docs/INDEPENDENCE.md` records who wrote each checker, what its author read and what the checkers share.
+The first checker `exclusion/checker_fast.cpp` has a known defect: after a split step a cache lets it accept a false certificate (`tests/certificates/splitset/memo_split.cert` is one). It is sound on certificates without a split and is not counted as a checker of record for any certificate with a split. On the board of side 28107/5000, 408 of the 13,704 exclusion certificates of record contain a split, with 893 splits in all, and the 631 trees of the 51 cases of the side argument have 3,102 containment leaves. The reference checker `exclusion/checker.py` has no such cache but is too slow for production. `docs/INDEPENDENCE.md` records who wrote each checker, what its author read and what the checkers share.
 
 ## How to reproduce
 
-Certificates are not stored, because one board takes about 50 GB; the engine is deterministic, and the records hold the SHA-256 of every certificate (Unix line endings). `docs/REPLAY.md` gives one command per claim and its cost. Quick checks without a build:
+Exclusion certificates are not stored, because one board takes about 50 GB; the engine is deterministic, and the records hold the SHA-256 of every certificate (Unix line endings). The trees of the side argument regenerate from the folders `endgame/` and `trees_f2/`, except the trees of agent h1, which exist only as stored files: the 177 files that the side argument uses are assets of the release [`h1-trees-2026-12-11`](https://github.com/MichaelLLi/packing-26-unit-squares/releases/tag/h1-trees-2026-12-11), with their digests in `records/h1_tree_certificates_SHA256SUMS.txt`. `docs/REPLAY.md` gives one command per claim and its cost. The record of the build of the final Lean file, with the output of `#print axioms s26`, is in `lean/verification/`. Quick checks without a build:
 
     python data/recount.py                     # recount sets, cases and the cover from plain data
     python tests/negative_control.py --e1check <e1check binary> --sqcheck <built sqcheck binary>   # checkers of record refuse mutants
     python tests/private_strings.py            # no private strings in the tree or history
+    python tests/board_marks_distinct.py       # the 30 marks of each board file are distinct and equal data/boards.json
 
 The measured output of the negative-control test is `tests/negative_control_output.txt`.
 
@@ -44,16 +45,17 @@ The measured output of the negative-control test is `tests/negative_control_outp
 - `REVIEW_GUIDE.md`, `claims.yaml`, `RELEASE_CHECKLIST.md`, `STATUS.md`, `SUBMISSION_NOTES.md`, `LICENSE` (MIT, for everything in the repository except the manuscript in `paper/`).
 - `paper/`: the manuscript "The smallest square containing 26 unit squares" (`s26.pdf`) and its LaTeX sources.
 - `docs/`: specifications (`SPEC.md`, `LEAF_SPEC.md`, `LEMMA.md`), `REPORT_2026-11-26.md`, `PROOF_OVERVIEW.md`, `EXACT_VALUE.md`, `PREMISES.md`, `INDEPENDENCE.md`, `REPLAY.md`, `ISSUE_FINAL.md`, `FILING_CHECKLIST.md`.
-- `data/`: mark coordinates of the four boards, one table of cases per board, `recount.py`.
+- `data/`: mark coordinates of the four boards, one table of cases per board, `recount.py`, and `lean_certificates_28107_5000.csv`, the certificate of the Lean fact of every excluded case.
 - `exclusion/`: engine, first and reference checkers, pipeline, mark-property verifier, configurations, results (agent c1).
 - `exclusion_L0/`: producers of exclusion certificates on the board of side 28107/5000 (agents c4 and c5).
 - `independent_check/`: independent checkers `e1check` and `e1check2`, mark-property verifier, cover check, controls, audit notes (agent e1).
 - `recheck/`: independent re-check of all boards after the defect of the first checker, with the count tables (agent e2).
-- `endgame/`, `trees_f2/`, `open_case/`: trees of the side argument (agents f1, f2, h1), with the review of the leaves in `endgame/review/`.
+- `endgame/`, `trees_f2/`, `open_case/`: trees of the side argument (agents f1, f2, h1), with their drivers and problem files (`specs/`), and the review of the leaves in `endgame/review/`.
 - `lemma/`: the lemma on 15 squares and its review in `lemma/review/`.
-- `lean/`: Lean sources, lakefile, toolchain file and manifest (no `.lake`, no compiled facts), with the notes of the Lean checker's author and the status of the fact production.
-- `records/`: packed per-case records of every checker on the four boards and the tree records, with their digests in `STATE_AT_REFRESH.json`.
-- `tests/`: test certificates with expected verdicts (`tests/certificates/TABLE.md`), negative-control test and its output, private-string test.
+- `lean/`: Lean sources, lakefile, toolchain file and manifest (no `.lake`, no compiled facts), with the notes of the Lean checker's author and the status of the fact production; `lean/verification/` holds the build log of the final file and its build receipt.
+- `lean_facts/`: records, generators, job scripts and the sources of the tree facts of the Lean fact production.
+- `records/`: packed per-case records of every checker on the four boards and the tree records, with their digests in `STATE_AT_REFRESH.json`; the leaf-domain files of agent f1 (`f1_leaf_domains.zip`); the digests of the stored trees of agent h1.
+- `tests/`: test certificates with expected verdicts (`tests/certificates/TABLE.md`), negative-control test and its output, private-string test, test of the marks of the board files.
 - `search/`: exact coordinates of the known packings and the searches for better ones.
 - `scripts/`: reproduction scripts and `refresh_from_workspace.py`, which repeats the copy and scrub in one command.
 
