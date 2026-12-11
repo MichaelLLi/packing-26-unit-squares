@@ -95,9 +95,15 @@ where the last value is `'%.6f' % (0.035 / 6)`; the call `build_grid(0.035, 6, 0
 
 `mk_spec_refined.py` and `mk_spec_bands.py` read f1's problem file `specs/c10_12_13_19_family_ext_n6.json` from the folder they run in, which is `endgame/specs/` in this repository; `mk_forced_spec.py` reads the same file from `open_case/specs/` and h1's pattern files `patterns_<case>.json`, which are not in this repository. The replay needs none of these scripts, because it reads the problem files themselves.
 
+### Replay of three cases from a fresh clone (11 December 2026)
+
+I replayed one case of the side argument of each producer of trees from a fresh clone of commit `3a926a9`, which adds the folders above, with the repository's folders only: case (5,8,11,17) of agent f1, case (10,14,16,18) of agent f2 and case (10,13,16,19) of agent h1. The run was on the Windows 10 PC of the project with 3 processes. The binaries of `--bin` were compiled from the clone into a scratch folder, and `engine_f1` into the clone's `endgame/` and `trees_f2/`, by g++ 13.2.0 with `-O2 -std=c++17 -static`; on Windows the option `-static` keeps the binaries from needing the MinGW runtime libraries on the path. The folders `endgame/`, `trees_f2/` and `open_case/` of the clone were `--f1-dir`, `--f2-dir` and `--h1-dir`, and `--certs` was the folder of the 177 stored files of h1 from which the release assets were packed, whose digests are those of `records/h1_tree_certificates_SHA256SUMS.txt`.
+
+All three cases passed. The 8 trees of f1 and the 8 trees of f2 were regenerated with the recorded SHA-256, the 18 trees of h1 had the recorded SHA-256, `e1check2` accepted all 34, the leaf verifier verified all 82 containment leaves (39, 12 and 31), and the cover holds for each case (1, 1 and 9 regions). The run took 1,121 seconds of wall-clock time, and the sum over the trees was 531 seconds of engine time and 2,597 seconds of checker time. After the run the clone had no changed file apart from the two compiled engines. The summary is `tests/replay_fresh_clone_2026-12-11.json`.
+
 ### The stored trees of agent h1 (11 December 2026)
 
-The 177 stored tree certificates of agent h1 (8,494,243,939 bytes) are published as assets of the release `h1-trees-2026-12-11` of this repository. They hold the 210 trees of h1 that eight cases of the side argument use: all trees of (5,13,14,22), (7,10,16,19), (7,14,15,16), (7,15,16,19), (10,13,14,16), (10,13,16,19) and (13,14,15,16), which rest on h1's trees alone, and 32 of the 109 trees of (10,12,13,19). The assets are two tar archives compressed with xz, each of which unpacks to the folder `h1_certs/`, and the digest list:
+The 177 stored tree certificates of agent h1 (8,494,243,939 bytes) are published as assets of the release `h1-trees-2026-12-11` of this repository. They hold the 210 trees of h1 that eight cases of the side argument use: all trees of (5,13,14,22), (7,10,16,19), (7,14,15,16), (7,15,16,19), (10,13,14,16), (10,13,16,19) and (13,14,15,16), which rest on h1's trees alone, and 32 of the 109 trees of (10,12,13,19). The assets are two tar archives compressed with xz (1,369,004,892 bytes together), each of which unpacks to the folder `h1_certs/`, and the digest list, whose lines read `<SHA-256> *<name>.cert`:
 
 | asset | bytes | files | SHA-256 |
 |---|---|---|---|
@@ -105,14 +111,14 @@ The 177 stored tree certificates of agent h1 (8,494,243,939 bytes) are published
 | `h1_tree_certificates_part2.tar.xz` | 676,213,392 | 88 | `f376b9f503fde6c5ae78f76a0a059aa827c549c5c27213816fdd1f643ebc78ab` |
 | `h1_tree_certificates_SHA256SUMS.txt` | 17,440 | list of the 177 files | `a955129a09015cdfd1aacbb07ed1ccbf3ef0453ca0d8d4c7485afe9054ae488e` |
 
-The digest list is also `records/h1_tree_certificates_SHA256SUMS.txt`, and its 177 digests equal those of `recheck/trees_e1check2.csv` and `recheck/exact_value_tree_tasks.csv`. To download the files, unpack them, check them and replay one case from the repository's root folder:
+The digest list is also `records/h1_tree_certificates_SHA256SUMS.txt`, and its 177 digests equal those of `recheck/trees_e1check2.csv` and `recheck/exact_value_tree_tasks.csv`. On 11 December 2026 the two archives were unpacked into an empty folder, and the 177 files had the digests of the list. To download the files, unpack them, check them and replay one case from the repository's root folder:
 
 ```
 R=https://github.com/MichaelLLi/packing-26-unit-squares/releases/download/h1-trees-2026-12-11
 curl -LO $R/h1_tree_certificates_part1.tar.xz
 curl -LO $R/h1_tree_certificates_part2.tar.xz
-xz -dc h1_tree_certificates_part1.tar.xz | tar -xf -
-xz -dc h1_tree_certificates_part2.tar.xz | tar -xf -
+tar -xJf h1_tree_certificates_part1.tar.xz
+tar -xJf h1_tree_certificates_part2.tar.xz
 (cd h1_certs && sha256sum -c ../records/h1_tree_certificates_SHA256SUMS.txt)
 python scripts/reproduce_exact_value.py 10-13-16-19 --bin DIR --h1-dir "$PWD/open_case" --certs "$PWD/h1_certs"
 ```
