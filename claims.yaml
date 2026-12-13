@@ -22,7 +22,8 @@ claims:
     mark_property: "proved by independent_check/cp/ (independent verifier) and exclusion/coverage.py"
     records: [records/first_checker_s565.zip, records/independent_checker_s565.zip]
     replay: "scripts/reproduce_board.sh s565 --threads 8"
-    replay_cost_cpu_hours: {first_pipeline: 37.1, independent_pipeline_records: 28.0, independent_pipeline_one_record_per_case: 15.1, source: "sum of engine and checker times in the two record zips; the independent records repeat some cases, and the last figure takes the first accepted record of each case (docs/REPLAY.md)"}
+    replay_cost_summed_wall_hours: {first_pipeline: 37.1, independent_pipeline_records: 28.0, independent_pipeline_one_record_per_case: 15.1, source: "sum of engine and checker times in the two record zips; the independent records repeat some cases, and the last figure takes the first accepted record of each case (docs/REPLAY.md)", measure: "wall-clock times of single-threaded processes (fields etime and ctime of exclusion/prove.py and independent_check/e1_run.py), summed; not CPU time; key replay_cost_cpu_hours before 12 December 2026"}
+    replay_cost_cpu_hours_measured_by_tracker: {independent_pipeline: 8.7, engine: 1.94, e1check: 6.74, source: "re-review of the Squares Project tracker of 11 December 2026, reviews/review-2026-12-11-li-1114-response.md of jlevy/squares: all 13,755 cases, user plus system seconds of the child processes"}
 
   - id: lower-279-50
     statement: "s(26) >= 279/50"
@@ -39,7 +40,7 @@ claims:
       - {name: sqcheck (Lean), counts_for: "6 of the 19 certificates with a split at 16:02 on 26 November (recheck/RESULTS.md); 13 rest on e1check alone at that time"}
     records: [records/first_checker_s558.zip, records/independent_checker_s558.zip]
     replay: "scripts/reproduce_board.sh s558 --threads 8"
-    replay_cost_cpu_hours: {first_pipeline: 45.6, independent_pipeline_records: 29.7, independent_pipeline_one_record_per_case: 14.9, source: "record zips, as above"}
+    replay_cost_summed_wall_hours: {first_pipeline: 45.6, independent_pipeline_records: 29.7, independent_pipeline_one_record_per_case: 14.9, source: "record zips, as above", measure: "as above"}
 
   - id: lower-28-5
     statement: "s(26) >= 28/5"
@@ -56,7 +57,7 @@ claims:
       - {name: sqcheck (Lean), counts_for: "417 of the 857 certificates with a split at 16:02 on 26 November (recheck/RESULTS.md); 440 rest on e1check alone at that time"}
     records: [records/first_checker_s560.zip, records/independent_checker_s560.zip]
     replay: "scripts/reproduce_board.sh s560 --threads 8"
-    replay_cost_cpu_hours: {first_pipeline: 111.8, independent_pipeline_records: 69.1, independent_pipeline_one_record_per_case: 39.1, source: "record zips, as above; 69.6 before 11 December 2026, recomputed from records/independent_checker_s560.zip (docs/REPLAY.md)"}
+    replay_cost_summed_wall_hours: {first_pipeline: 111.8, independent_pipeline_records: 69.1, independent_pipeline_one_record_per_case: 39.1, source: "record zips, as above; 69.6 before 11 December 2026, recomputed from records/independent_checker_s560.zip (docs/REPLAY.md)", measure: "as above"}
 
   - id: exact-value
     statement: "s(26) = (7 + 3 sqrt(2))/2"
@@ -90,7 +91,7 @@ claims:
       excluded_cases: "43 replayed (36 by seed 26, 29 of the c1 sweep, 4 of c4, 3 of the c5 manifest; 7 chosen to cover every engine and grid family): 43 accepted, 43 with equal digest"
       side_argument: "class (5,8,11,17) of f1 complete (8 trees, 39 leaves, cover holds); class (10,13,16,19) of h1: 17 of 18 trees accepted with equal digest and verified leaves, not replayed as a class because one stored file is absent on the PC"
       measured_cost: {wall_seconds: 570, sum_of_case_seconds: 2596, processes: 5, source: "the two JSON summaries; Windows PC of the project, 26 November 18:28 to 18:38"}
-    replay_cost_cpu_hours: {excluded_cases: 52.8, trees: 29.4, total: 82, source: "sum of recorded engine and checker seconds in the re-check records (recheck/exact_value_tasks.csv for the excluded cases; e2_recheck and e1_checker tree records for the trees, docs/REPLAY.md); leaf verifier time for f1 and f2 not recorded and not included"}
+    replay_cost_summed_wall_hours: {excluded_cases: 52.8, trees: 29.4, total: 82, source: "sum of recorded engine and checker seconds in the re-check records (recheck/exact_value_tasks.csv for the excluded cases; e2_recheck and e1_checker tree records for the trees, docs/REPLAY.md); leaf verifier time for f1 and f2 not recorded and not included", measure: "wall-clock times of single-threaded processes measured with time.time(), summed; not CPU time; key replay_cost_cpu_hours before 12 December 2026"}
 
 shared_facts:
   marks_and_boards: data/boards.json
@@ -100,5 +101,5 @@ shared_facts:
   test_certificates: tests/certificates/TABLE.md
   record_digests: records/STATE_AT_REFRESH.json
   certificates_shipped: "exclusion certificates and the trees of f1 and f2: no; the 177 stored trees of agent h1 that the side argument uses: yes, as assets of the release h1-trees-2026-12-11"
-  certificates_note: "certificates are regenerated deterministically by the engine and compared by SHA-256 (Unix line endings) with the records; shipping them would take about 50 GB per board (README of 26 November 09:46 and REVIEW_GUIDE.md; not measured for this release). The trees of agent h1 exist only as stored files and are published (docs/REPLAY.md)"
+  certificates_note: "certificates are regenerated deterministically by the engine and compared by SHA-256 (Unix line endings) with the records; shipping them would take about 50 GB per board (README of 26 November 09:46 and REVIEW_GUIDE.md); the tracker's re-review of 11 December 2026 counts 50,043,756,363 bytes for the regenerated certificates of board 1113/200. The trees of agent h1 are checked as stored files and are published (docs/REPLAY.md); 13 of the 177 were regenerated with their stored SHA-256 on 11 and 12 December 2026, and open_case/h1_options.csv gives the options of all 177 (open_case/REGENERATE_H1.md)"
   board_marks_test: "python tests/board_marks_distinct.py"

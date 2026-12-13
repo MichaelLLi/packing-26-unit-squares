@@ -10,13 +10,18 @@ lean_facts/records/exclusion_L3/facts_master.tsv (13,704); --first N the first N
 Options:
   --bin DIR        the engines engine_v1, engine_c5v1 and engine_c5v3 (with .exe on Windows), built as the header of
                    scripts/reproduce_exact_value.py says.
-  --lean-lib DIR   the folder .lake/build/lib/lean of a Lake build of lean/ of this repository with Lean 4.36.0
-                   (lean-toolchain); a fact imports only SqClass, so `lake build SqClass` in lean/ is enough. It is put
-                   first in LEAN_PATH.
+  --lean-lib DIR   the folder .lake/build/lib/lean of a Lake build of the frozen sources with Lean 4.36.0
+                   (lean-toolchain); it is put first in LEAN_PATH. Without --plugin, a build of lean/ of this repository
+                   serves: a fact imports only SqClass, so `lake build SqClass` in lean/ is enough. With --plugin, give
+                   the folder .lake/build/lib/lean of the project in which the plugins were built, as the production
+                   did (LEAN_PATH=$PC/lean in lean_facts/tools/exclusion_L3/job_prod_v4.sh).
   --lean FILE      the lean executable of Lean 4.36.0 (default: lean on the PATH).
-  --plugin FILE    (repeatable) a shared library of SqCheck, SqCli or SqClass built with precompileModules, as the
-                   production loaded them (libl3facts_SqCheck.so, libl3facts_SqCli.so, libl3facts_SqClass.so). Without
-                   them Lean evaluates the checker in its interpreter, which gives the same verdict more slowly.
+  --plugin FILE    (repeatable) a shared library of SqCheck, SqCli or SqClass built with precompileModules = true, as
+                   the production loaded them (libl3facts_SqCheck.so, libl3facts_SqCli.so, libl3facts_SqClass.so).
+                   They are built in a Lake project of their own (docs/LEAN_FACTS.md, addendum of 12 December 2026) by
+                   `lake build SqCheck:shared SqCli:shared SqClass:shared`; `lake build SqClass` does not build
+                   libl3facts_SqClass.so. Lake needs git 1.8.5 or later. Without the plugins Lean evaluates the checker
+                   in its interpreter, which gives the same verdict more slowly.
   --work DIR       working folder (default: a new temporary folder); certificates and modules are deleted after
                    each case unless --keep is given.
   --json FILE      machine-readable result (default: rebuild_lean_facts.json in the working folder).

@@ -124,3 +124,61 @@ The digests are a separate table, keyed by case, and not new columns of the case
 I tested it on 11 December 2026 on the checking PC (Windows 10, Lean 4.36.0, the existing Lake build of `lean/` on that PC, no plugins, so that Lean evaluated the checker in its interpreter, one thread). Two facts were rebuilt completely: `C_8_15_18_20`, the fact of the c1 sweep with the shortest recorded compilation, and `C_6_8_13_23`, one of the 6 cases above whose fact used the certificate of `mL0_full.json`. Both certificates were regenerated with the recorded digest, `lean` exited with 0 and printed nothing, and both `.olean` files had the SHA-256 recorded for the build on the cluster. Lean took 243 and 340 seconds, against 57 and 138 seconds recorded with the plugins. With the option `--certificates-only` the script regenerated four more certificates with their recorded digests: two of the c5 manifest for cases among the 86 above, (0,13,22,26) and (2,12,15,19), one of the c5 manifest that the case table also lists, (1,7,22,27), and one of c4, (1,11,15,27). The `.olean` of the checker module `SqClass` differs between the cluster's build and the Windows build (`lean_facts/FinalInterface.md`, reply of agent L3 of 13:05, point 1), and the records hold five cases with the same certificate and two different `.olean` digests, so the remark above that `.olean` digests compare only within one system remains the safe reading; for the two facts of this test the digests were equal across the two systems. The tracker's reviewer rebuilt two other exclusion facts, also with the recorded digests.
 
 **Sources of the tree facts.** `lean_facts/sources/trees_L5/` holds the 445 modules of the tree facts as they were compiled: 394 modules in `TreeFacts/` (the group modules, and the data, piece and assembly modules of the trees checked in pieces) and 51 case modules in `TreeClass/` (994,140 bytes). A group module includes the texts `../split/<group>_prefix.cert` and `../split/<group>_t<i>.rest`, which `gen_class_facts.py` writes from the certificates of the group; these texts are the certificates cut at their common steps, and they are not stored. A tree fact is rebuilt by the steps of "How one tree fact is produced", with the trees of f1 and f2 regenerated from `endgame/` and `trees_f2/` and the trees of h1 taken from the assets of the release `h1-trees-2026-12-11` (`docs/REPLAY.md`); the modules that the generator writes can then be compared byte for byte with these sources. `scripts/rebuild_lean_facts.py` covers the exclusion facts only.
+
+## Addendum of 12 December 2026
+
+This section answers the question of the Squares Project tracker's re-review of 11 December 2026 (file `reviews/review-2026-12-11-li-1114-response.md` of the repository jlevy/squares) on the commit of the sources, gives the measure of the recorded cost of the facts, and adds three steps that a build of the facts from a fresh clone needs and that the sections above do not give. The three steps are those of a clean build on the cluster from a fresh clone at the tag `h1-trees-2026-12-11` (commit `249c2d9`), on 12 December 2026.
+
+**The commit of the sources.** The facts and `Final/S26.lean` were built from working folders of the project, not from a checkout of this repository. The sources they were built from are those of commit `24beace` (27 November 2026, 09:22:20 -0500) and of every later commit. The seven source digests of `lean/verification/build-receipt.json` hold first at `24beace` and at every later commit, and the digests of `lean/Final/S26.lean` and `lean/L0Index/L0ex.lean` fail at every earlier commit. After `24beace` the folder `lean/` changed only by six files added under `lean/verification/`. The 17 sources that `fact_records.tsv` records for the 445 tree-fact modules, and the six sources of the exclusion facts whose digests `lean_facts/FinalInterface.md` gives (reply of agent L3 of 13:05, point 2), have their recorded digests at `24beace` and at `249c2d9`. `lean/verification/SOURCE_COMMIT.md` gives the four checks and the commands that repeat them. The table of frozen sources above lists 18 files; the records of the tree facts name a nineteenth, `SqCheck/TreeSplitMany.lean` (6f8a966733e14651), which holds `piecesCheckFast_imp` for the bundle modules of the trees checked in pieces.
+
+**The measure of the recorded cost.** `lean/FACTS_STATUS.md` and `lean_facts/records/exclusion_L3/STATUS.md` give 1,470.5 "CPU-hours" for the compiled exclusion facts. The figure is a sum of wall-clock times. `job_prod_v4.sh` times the regeneration of each certificate with `date +%s` (field `gen_s`) and each compilation with `/usr/bin/time -f "%e %M"`, whose `%e` is the elapsed time (field `lean_s`); the column of `lean` seconds of `facts_master.tsv`, last line per case, sums to 1,451.0 hours. I call such a sum hours of summed wall time. The records of the tree facts hold both measures: for the 445 modules, the columns `wall_seconds` and `cpu_seconds` of `fact_records.tsv` sum to 833.8 hours of wall time and 833.4 CPU-hours.
+
+**The shared libraries of the checker.** The facts load the checker as native code from shared libraries (`--plugin`, step 4 of "How one exclusion fact is produced" and step 4 of "How one tree fact is produced"). They are built by Lake with `precompileModules = true` in a project of their own, which `lean/lakefile.toml` is not, and the production's lakefile of that project is not in this repository. The clean build made the two projects from the sources of `lean/`. The project `l3facts` holds `SqCheck/`, `SqCheck.lean`, `SqCli.lean`, `SqClass.lean` and `lean-toolchain`, with the `lakefile.toml`
+
+```
+name = "l3facts"
+version = "0.1.0"
+defaultTargets = ["SqClass"]
+
+[[lean_lib]]
+name = "SqCheck"
+globs = ["SqCheck.*"]
+precompileModules = true
+
+[[lean_lib]]
+name = "SqCli"
+precompileModules = true
+
+[[lean_lib]]
+name = "SqClass"
+precompileModules = true
+```
+
+and the project `l5tree` is the same with `SqTreeCli.lean` and `SqClassTree.lean` in place of `SqCli.lean` and `SqClass.lean` (`name = "l5tree"`, `defaultTargets = ["SqClassTree"]`, libraries `SqCheck`, `SqTreeCli` and `SqClassTree`). In such a project `lake build SqCheck SqCli SqClass` builds all `.olean` files and the libraries `libl3facts_SqCheck.so` and `libl3facts_SqCli.so`, but not `libl3facts_SqClass.so`, which the facts also load. The facet `:shared` builds all three libraries of each project:
+
+```
+lake build SqCheck:shared SqCli:shared SqClass:shared            # in l3facts, for the exclusion facts
+lake build SqCheck:shared SqTreeCli:shared SqClassTree:shared    # in l5tree, for the tree facts
+```
+
+In the clean build these two commands added `libl3facts_SqClass.so` and `libl5tree_SqClassTree.so` and changed nothing else: the SHA-256 of every `.olean` of both projects and of the four libraries built before were the same before and after. A fact is then compiled with `LEAN_PATH` set to the folder `.lake/build/lib/lean` of the project whose libraries it loads, as the job scripts do (`LEAN_PATH=$PC/lean` in `job_prod_v4.sh`, `LEAN_PATH=$L/lean` in `job_class.sh`, where `$PC` and `$L` are the folders `.lake/build/lib` of the two projects).
+
+**Git for Lake.** Lake 4.36.0 runs git with the option `-C`, which git accepts from version 1.8.5 on. With git 1.8.3, the default git of the cluster's nodes, Lake stops; the clean build put git 2.38.1 first on the `PATH`.
+
+**The modules of the trees checked in pieces.** Eighteen trees are checked in pieces, and their modules are written in two more steps after `gen_class_facts.py` (or `gen_class_facts_split.py`, which writes one module per tree). `lean/tools/split_tree.py SRC MODULE OUT MAXSTEPS` cuts the tree of `MODULE` into pieces of at most `MAXSTEPS` steps and writes the data module, one module per piece and the assembly module. `lean/tools/bundle_tree.py OUT MODULE SMALL BUNDLE KEEP TreeFacts CAP` then groups small pieces into bundle modules, keeps the pieces listed in `KEEP` in their own modules, and writes the assembly module again. These arguments are not recorded with the modules. The clean build read them from the stored modules of `lean_facts/sources/trees_L5/TreeFacts/`: `MAXSTEPS` from the text "pieces of at most M steps" of the data module `MODULE_d`, `KEEP` from the piece modules that the assembly module imports, and `CAP` as the value among 0, 220000, 330000, 250000, 300000 and 200000 for which the bundle modules equal the stored ones. `SMALL` is 300000 and `BUNDLE` 450000 for every tree.
+
+| module of the tree | `MAXSTEPS` | `KEEP` | `CAP` |
+|---|---|---|---|
+| `C_10_12_13_19_g1` | 250000 | 0,1 | 330000 |
+| `C_5_13_14_22_g1`, `_g2`, `_g3`, `_g4` | 180000 | `-` (none) | 220000 |
+| `C_5_13_14_22_g5` | 1000000 | 3,5,8,9 | 0 |
+| `C_5_13_14_22_g15` | 1000000 | 4,5,17,23,24,25,29,32 | 0 |
+| `C_5_13_14_22_g17` | 1000000 | 2,17,18,20,24 | 0 |
+| `C_7_14_15_16_g0_p2`, `_g0_p4` | 180000 | `-` (none) | 220000 |
+| `C_7_14_15_16_g0_p3` | 1000000 | 0,1,2,3 | 0 |
+| `C_7_14_15_16_g0_p5` | 1000000 | 0,1,2,3,6,7,8 | 0 |
+| `C_7_15_16_19_g16`, `_g19`, `_g32`, `_g33`, `_g37`, `_g40` | 180000 | `-` (none) | 220000 |
+
+One rule is not visible from the bundle modules. The tree `C_7_14_15_16_g0_p3` has 4 pieces, each in its own module, and no bundle module, but its stored assembly module was written by `bundle_tree.py` (its text names `split_tree.py and bundle_tree.py`). The assembly module that `split_tree.py` writes differs from it; `bundle_tree.py` run after it with every piece in `KEEP` (0,1,2,3, `CAP` 0) gives the stored text. The rule is therefore: if the stored assembly module names `bundle_tree.py`, run `bundle_tree.py` after `split_tree.py`, with all pieces in `KEEP` when the tree has no bundle module. Of the 18 trees, `C_7_14_15_16_g0_p3` is the only one with no bundle module.
+
+With these arguments the generators wrote, in the clean build, all 445 modules of `lean_facts/sources/trees_L5/` byte for byte, from certificates with the recorded SHA-256. This includes the 15 bundle modules for which `fact_records.tsv` records the generator digest ee9d8a798bd0b61e, the earlier version of `bundle_tree.py` without the argument `CAP` (`lean_facts/FinalInterface.md`, line 422); the version of `lean/tools/` (be8ff1b7c771f0b3) writes them unchanged with `CAP` 0.
