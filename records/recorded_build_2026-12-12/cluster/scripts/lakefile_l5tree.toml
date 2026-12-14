@@ -1,0 +1,16 @@
+name = "l5tree"
+version = "0.1.0"
+defaultTargets = ["SqClassTree"]
+
+[[lean_lib]]
+name = "SqCheck"
+globs = ["SqCheck.*"]
+precompileModules = true
+
+[[lean_lib]]
+name = "SqTreeCli"
+precompileModules = true
+
+[[lean_lib]]
+name = "SqClassTree"
+precompileModules = true

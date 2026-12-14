@@ -1,0 +1,28 @@
+{
+ "time": "2026-12-14T07:18:29Z",
+ "head": "249c2d997b7611b0a71c18b5749911c8e713a864",
+ "head_is_tag_commit": true,
+ "porcelain": "",
+ "receipt_sources_equal": {
+  "lean/Final/S26.lean": true,
+  "lean/L0Index/L0ex.lean": true,
+  "lean/lake-manifest.json": true,
+  "lean/lean-toolchain": true,
+  "lean/tools/gen_fact.py": true,
+  "lean/tools/gen_s26.py": true,
+  "lean/tools/mk_ext.sh": true
+ },
+ "packages_at_manifest_revision": {
+  "mathlib": true,
+  "plausible": true,
+  "LeanSearchClient": true,
+  "importGraph": true,
+  "proofwidgets": true,
+  "aesop": true,
+  "Qq": true,
+  "batteries": true,
+  "Cli": true
+ },
+ "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "lean_exe_sha256": "f567cc855e5f8006f65076bc813711d581edbae54f1d1d138462e7114351b532"
+}

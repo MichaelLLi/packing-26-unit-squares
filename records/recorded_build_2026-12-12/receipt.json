@@ -1,0 +1,322 @@
+{
+ "receipt": "Record of the build of the import closure of Final/S26.lean of 12 to 14 December 2026",
+ "written": "2026-12-14",
+ "status": "BUILD_RECORDED_ON_TWO_MACHINES",
+ "build_kind": "producer build from a fresh clone at a named tag. One compute node of a Linux cluster regenerated every exclusion certificate and every tree of agents f1 and f2 and compiled every fact module and every index piece, reading nothing of the earlier build. The index L0Index.L0ex and Final/S26.lean were compiled on a Windows 10 PC. It is not a single-machine build.",
+ "repository": "https://github.com/MichaelLLi/packing-26-unit-squares",
+ "tag": "h1-trees-2026-12-11",
+ "tag_object": "a7b431f64c58c56aa4285c216638490b99cb64c8",
+ "commit": "249c2d997b7611b0a71c18b5749911c8e713a864",
+ "git_status_porcelain_after_checkout": "empty",
+ "untracked_after_setup": [
+  "?? endgame/engine_f1",
+  "?? trees_f2/engine_f1",
+  ""
+ ],
+ "source_sha256_of_build_receipt": {
+  "lean/Final/S26.lean": {
+   "sha256": "92923e314ce3fe547f89d3f3f5cd03e924d6627c91dfc9d064bdc39fcc5096f0",
+   "equal_to_receipt": true
+  },
+  "lean/L0Index/L0ex.lean": {
+   "sha256": "5ae3be2e14e27771f466dd45ffed2285d1448102964c30b100495c3bfe1d4381",
+   "equal_to_receipt": true
+  },
+  "lean/lake-manifest.json": {
+   "sha256": "5b2d7383e054ecadf4f0339a8fdb0abfee0fda1b61b026cbe618ef258ec137e6",
+   "equal_to_receipt": true
+  },
+  "lean/lean-toolchain": {
+   "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+   "equal_to_receipt": true
+  },
+  "lean/tools/gen_fact.py": {
+   "sha256": "730948ab5e525223a1b18165aaf84d345fe6c0b032cb3ed96d8a7fea1152e240",
+   "equal_to_receipt": true
+  },
+  "lean/tools/gen_s26.py": {
+   "sha256": "8b1c7fa437feefabe7a58c3bebaf6ab754959f490e7fdbea89b125259dcde29b",
+   "equal_to_receipt": true
+  },
+  "lean/tools/mk_ext.sh": {
+   "sha256": "b68a71fa6b1ef822ac694bff9f64e3247ce9afdc0f0e0f86c365c12536f2d98d",
+   "equal_to_receipt": true
+  }
+ },
+ "checker_sources_sha256": {
+  "lean/SqCheck.lean": "c0aafa93d0c8ece9ef18c09b3b5aac25b4bc9c1741ac9468f0f10693db15a3a5",
+  "lean/SqCli.lean": "10c9d18d24b9c2aaf6d0308f1ad12986cf6aa3df6724c90f8431f0646ab7f7f5",
+  "lean/SqClass.lean": "f348b6ea31991d49986018c018cbe8d0e44f884962b1d0453a7ffe28b10c3ebb",
+  "lean/SqTreeCli.lean": "e0554a8d326c243e33ab979b5e8d2482e5f0a17c36fab4f347e1a4582e23e25a",
+  "lean/SqClassTree.lean": "431db78241b1851f5f15280df9c71708c35f9c6c97b2caac0aa9567047200a8a",
+  "lean/SqCheck/Boards.lean": "d2397b9f9acb8d9358c9fdf7353cb22cac561219fe36e03ce0d7765e32b2d759",
+  "lean/SqCheck/ClassFacts.lean": "b3d87697da69859b46fae33852a14c8c91eb0ab1423948792976c07581cb0aea",
+  "lean/SqCheck/ClassTrees.lean": "31394b81102fd705410533cf12320bd1641f461e12a65176d57df0241175e324",
+  "lean/SqCheck/Core.lean": "f20cd9a6d8057453495b422d856e922f861cbdb7410bfd2435bc28c4239b1dac",
+  "lean/SqCheck/Fast.lean": "ba6127ad629b2e6a29e3f0883add72fb9ac7a55057db9f16f4c720b98352859b",
+  "lean/SqCheck/LeafCore.lean": "040c82b4cf2ee1bebb5a3d9fbed2a8f91d48428104b3dcfde72642b67d30b1d8",
+  "lean/SqCheck/Ref.lean": "bebf409bca1a47a9182e275924c27757101deaeb5644735bf5e1fe02ae96c55a",
+  "lean/SqCheck/Tree.lean": "bce0fbefa5d1ffca8e571853e15a1e327f5b20a081dbeba586a210949e1c5b26",
+  "lean/SqCheck/TreeCheck.lean": "2039b92dc04dc23c049306667251da89b384ac7bd9f91fda6b37423807e9fcdc",
+  "lean/SqCheck/TreeFast.lean": "4aabc040429441561b7770fb8b25f0acc774d3094fb6c8534ccaf6e3208a892e",
+  "lean/SqCheck/TreeShare.lean": "9081065da318a422739c7b29523c46f7ea20d72193a753e08598450c9a6aaae7",
+  "lean/SqCheck/TreeShareSound.lean": "0f3bb2f9f4075cd9a5b9b2dea825e4fd88054e52706c3731c39a52234cf87f6f",
+  "lean/SqCheck/TreeSplit.lean": "5a33bab23680a174581a58d6f93d4ac71852b6a02c5ddd4daf6699219a7bf33c",
+  "lean/SqCheck/TreeSplitMany.lean": "6f8a966733e146510e74051d1eabf4b73148b8f0641b8472066356b5c5fc6f14",
+  "lean/SqCheck/TreeSplitSound.lean": "df406f0fcf61f24ea5a8a3d4d67f8ff106e3719c1e8f8103efcdfe6c52ddd049"
+ },
+ "checker_sources_equal_to_frozen_table": "18 of 18 with an entry",
+ "toolchain": {
+  "lean": [
+   "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+   "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+   "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  <HOME>/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+   "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2  <HOME>/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lake",
+   "e2c403b411497bbc325d0a26bf57ba0132271750bf6d84e32cd61a9db4777252  <HOME>/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean/libleanshared.so",
+   "7e86569c110846e9ddc18459865ca2a2a0491a815c6ad40f8136bb2767edda3e  <HOME>/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanc",
+   "lean-toolchain of clone: leanprover/lean4:v4.36.0"
+  ],
+  "compiler": "x86_64-conda-linux-gnu-g++ (conda-forge gcc 13.3.0-1) 13.3.0",
+  "engines_sha256": [
+   "9f6544c9275cdb83ec96cfb55cbe7579b321c281c06811a6ead3f51b618e9e9b  bin/e1check2",
+   "6cfc815c12f73634745552f7c1d1646bc82785cdc23e9e876b64ee9d9af14abf  bin/engine_c5v1",
+   "2ffb67abff32650df7f8766c7dee2e31c441d732255d21a1ee409ca8856493be  bin/engine_c5v3",
+   "88a9100e8ab5eebc983395df7a5f39a46eabc9f89398bcab3580b0107d717d82  bin/engine_v1",
+   "cc40784cd557aedcec2638ec068cb523a143781fd7044e3bdff4fb440c162fdf  endgame/engine_f1",
+   "cc40784cd557aedcec2638ec068cb523a143781fd7044e3bdff4fb440c162fdf  trees_f2/engine_f1"
+  ],
+  "plugins_sha256": {
+   "l3facts/libl3facts_SqCheck.so": "42c498ffe0e168331e1bcffa624604cea217e31ea451d80a093ea24534f5e6ea",
+   "l3facts/libl3facts_SqClass.so": "d3f00cb44ea9069ef4ce64bf1941ddb1b8c89d013bd9314724c441ebede214b0",
+   "l3facts/libl3facts_SqCli.so": "284e8a1b9edf2d966d03b8d8239eebf14b055c6340a00ffd2988bb9e5bc1fc38",
+   "l3facts/libl5tree_SqCheck.so": "9276d63fd52d5d6948ce4a8ebdb458e06f36129553182f5f47efdc1fb35adaee",
+   "l3facts/libl5tree_SqTreeCli.so": "e06a354de5c6beb9cf35073c15a06a9b795b49cc24a6d1d4abb3307ba58b0d72",
+   "l3facts/libl5tree_SqClassTree.so": "71a098c3d80fb228c6d4af4408abe7eb47c608f0176e3a5d63d055ff0cd29d39",
+   "l5tree/libl5tree_SqCheck.so": "9276d63fd52d5d6948ce4a8ebdb458e06f36129553182f5f47efdc1fb35adaee",
+   "l5tree/libl5tree_SqClassTree.so": "71a098c3d80fb228c6d4af4408abe7eb47c608f0176e3a5d63d055ff0cd29d39",
+   "l5tree/libl5tree_SqTreeCli.so": "e06a354de5c6beb9cf35073c15a06a9b795b49cc24a6d1d4abb3307ba58b0d72"
+  },
+  "lake": {
+   "cache_get_exit": 0,
+   "lake_build_exit": 0,
+   "mathlib_oleans": 8731,
+   "project_oleans": 137,
+   "packages": {
+    "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+    "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+    "Cli": "50810f72af7618bee62fe9800dc26e806c188703",
+    "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+    "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+    "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+    "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+   },
+   "packages_equal_to_manifest": {
+    "mathlib": true,
+    "plausible": true,
+    "LeanSearchClient": true,
+    "importGraph": true,
+    "proofwidgets": true,
+    "aesop": true,
+    "Qq": true,
+    "batteries": true,
+    "Cli": true
+   }
+  }
+ },
+ "times_utc": {
+  "setup_start": "2026-12-12T02:06:40Z",
+  "first_attempt": "2026-12-12T02:12:41Z",
+  "last_attempt_end": "2026-12-14T02:53:49Z"
+ },
+ "nodes_used": 1,
+ "node_hashes": [
+  "host-42e2cd26"
+ ],
+ "worker_jobs": 89,
+ "modules": {
+  "exclusion facts (Classes_master)": {
+   "tasks": 13704,
+   "compiled": 13704
+  },
+  "tree fact modules (TreeFacts)": {
+   "tasks": 394,
+   "compiled": 394
+  },
+  "tree class modules (TreeClass)": {
+   "tasks": 51,
+   "compiled": 51
+  },
+  "index chunks (L0Index.L0ex_k)": {
+   "tasks": 138,
+   "compiled": 138
+  },
+  "index (L0Index.L0ex)": {
+   "tasks": 1,
+   "compiled_on_the_node": 0,
+   "compiled_on_the_pc": 1
+  },
+  "final (Final.S26)": {
+   "tasks": 1,
+   "compiled_on_the_node": 0,
+   "compiled_on_the_pc": 1
+  }
+ },
+ "attempts": {
+  "total": 14729,
+  "tasks_with_more_than_one_attempt": 3,
+  "list": [
+   "exc:C_5_7_9_17",
+   "lake:final",
+   "tgen:C_7_14_15_16"
+  ]
+ },
+ "processor_hours_all_attempts": 2204.34,
+ "processor_hours_by_kind": {
+  "exc": 1376.61,
+  "h1": 0.05,
+  "idx": 0.43,
+  "idxall": 0.0,
+  "lake": 0.55,
+  "tcls": 0.29,
+  "tgen": 0.1,
+  "tmod": 815.59,
+  "treg": 10.72,
+  "tstage": 0.0
+ },
+ "digests": {
+  "exclusion certificates regenerated": {
+   "equal": 13704,
+   "different": 0,
+   "of": 13704
+  },
+  "f1/f2 trees regenerated": {
+   "equal": 384,
+   "different": 0,
+   "of": 384
+  },
+  "tree class sources byte for byte equal to lean_facts/sources/trees_L5": {
+   "classes": 51,
+   "of": 51
+  },
+  "exclusion .olean": {
+   "equal": 13704,
+   "different": 0,
+   "missing": 0
+  },
+  "TreeFacts .olean": {
+   "equal": 393,
+   "different": 1,
+   "missing": 0
+  },
+  "TreeClass .olean": {
+   "equal": 51,
+   "different": 0,
+   "missing": 0
+  },
+  "different": "TreeFacts.C_8_10_13_17_g0: the earlier build compiled it under another module name, from which Lean derives the base address of the file. The 34,575 differing bytes are its 11,525 stored addresses; the same source compiled on the node under the earlier name gave the recorded digest",
+  "index pieces": "138 of 138 equal to the files of the earlier build on the PC (the records of the earlier build hold no digests of them)"
+ },
+ "why_two_machines": "the import closure of the last two files needs about 70,000 memory mappings in one process; the node allows 65,530 (vm.max_map_count, the Linux default), and the one attempt of L0Index.L0ex there failed for this reason (MAP_COUNT_NOTE.md)",
+ "last_stage_on_the_pc": {
+  "rules": "PC_STAGE_RULES.md",
+  "sources": {
+   "commit": "249c2d997b7611b0a71c18b5749911c8e713a864",
+   "checkout_clean": true,
+   "receipt_sources_equal": {
+    "lean/Final/S26.lean": true,
+    "lean/L0Index/L0ex.lean": true,
+    "lean/lake-manifest.json": true,
+    "lean/lean-toolchain": true,
+    "lean/tools/gen_fact.py": true,
+    "lean/tools/gen_s26.py": true,
+    "lean/tools/mk_ext.sh": true
+   },
+   "packages_at_manifest_revision": {
+    "mathlib": true,
+    "plausible": true,
+    "LeanSearchClient": true,
+    "importGraph": true,
+    "proofwidgets": true,
+    "aesop": true,
+    "Qq": true,
+    "batteries": true,
+    "Cli": true
+   }
+  },
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_exe_sha256": "f567cc855e5f8006f65076bc813711d581edbae54f1d1d138462e7114351b532",
+  "project_modules": {
+   "exit": 0,
+   "compiled": 137,
+   "mathlib": "copied from an existing folder of the PC at the manifest revisions, not rebuilt; its compiled files were not compared with those of the node"
+  },
+  "inputs": {
+   "files": 14287,
+   "equal_to_the_files_of_the_node": 14286,
+   "converted_and_then_equal": 1,
+   "converted": "TreeFacts.C_8_10_13_17_g0 (pc/relocate.py)",
+   "table": "pc/inputs.tsv.gz",
+   "note": "the files were on the PC from the earlier build and were admitted by SHA-256 against the records of the node; they were not copied from the node"
+  },
+  "attempts": {
+   "project": {
+    "attempt": 1,
+    "start": "2026-12-14T07:18:35Z",
+    "end": "2026-12-14T07:30:48Z",
+    "exit": 0,
+    "wall_s": 733.2,
+    "output_bytes": 64409,
+    "olean_sha256": null,
+    "equal_to_olean_of_27_November_2026": null
+   },
+   "index": {
+    "attempt": 1,
+    "start": "2026-12-14T07:30:50Z",
+    "end": "2026-12-14T07:32:03Z",
+    "exit": 0,
+    "wall_s": 72.8,
+    "output_bytes": 0,
+    "olean_sha256": "9f2944bd60675f0b2b1ddeae28ad1c770613ec75dd242e060a0c6c15478ad144",
+    "equal_to_olean_of_27_November_2026": true
+   },
+   "final": {
+    "attempt": 1,
+    "start": "2026-12-14T07:32:03Z",
+    "end": "2026-12-14T07:33:01Z",
+    "exit": 0,
+    "wall_s": 58.1,
+    "output_bytes": 823705,
+    "olean_sha256": "ff7a1e8396c6fbea3a4d617cb9a7ae83f23e735ef9a47c63b8467172a514f06c",
+    "equal_to_olean_of_27_November_2026": true
+   }
+  }
+ },
+ "final_log": {
+  "file": "pc/final_s26.log.gz",
+  "lines": 14119,
+  "sha256_raw": "d6eda6d43f4f358635b46d3c18d5b32909b81fbf5bf38117424f45b94c2fd0e4",
+  "line_ends": "LF",
+  "error": false,
+  "warning": false,
+  "sorry": false,
+  "same_text_as_log_of_27_November_2026": true
+ },
+ "axioms_of_s26": {
+  "total": 14116,
+  "families": {
+   "standard": 3,
+   "Classes_master native_decide": 13704,
+   "TreeClass native_decide": 51,
+   "TreeFacts native_decide": 358
+  },
+  "sorryAx": 0,
+  "same_names_in_same_order_as_log_of_27_November_2026": true,
+  "every_native_decide_axiom_belongs_to_a_module_of_inputs_tsv": true,
+  "eval": [
+   "(13704, 51, 0, 0)"
+  ]
+ },
+ "trust_boundary": "Lean's kernel, Mathlib, the Lean compiler and its native code, the C toolchain and the plugins that ran the checker as native code are trusted. Every certificate, fact and index piece was produced again by the programs of this repository, so the build tests that the records can be reproduced, not that the programs are right. The receipt is the producer's account of its own build."
+}

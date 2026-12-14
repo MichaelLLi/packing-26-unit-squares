@@ -1,0 +1,16 @@
+name = "l3facts"
+version = "0.1.0"
+defaultTargets = ["SqClass"]
+
+[[lean_lib]]
+name = "SqCheck"
+globs = ["SqCheck.*"]
+precompileModules = true
+
+[[lean_lib]]
+name = "SqCli"
+precompileModules = true
+
+[[lean_lib]]
+name = "SqClass"
+precompileModules = true

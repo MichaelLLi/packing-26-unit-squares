@@ -1,0 +1,6 @@
+Comparison of the 137 project modules (.olean) of this stage with those of the PC build of November 2026, 14 December 2026.
+Sources: 137 of 137 byte for byte equal.
+.olean: 49 equal, 88 different.
+The 85 different files that hold a path: each file of this stage holds the path of its own source in the new folder. Of the November files, 81 hold a path of another folder of the PC (38 + 17 + 14 + 11 + 1, five folders) and 4 hold none.
+The 3 others (SqCheck/TreeSplit, SqCheck/TreeSplitMany, SqCheck/TreeSplitSound) hold no path; the file of this stage holds the package name sq26_lean, which the November file does not.
+Not tested: whether these strings are the only difference in each file.

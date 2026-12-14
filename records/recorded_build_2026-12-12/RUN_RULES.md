@@ -1,0 +1,39 @@
+# Rules of the recorded clean build of Final/S26.lean
+
+Written on 11 December 2026 at 21:06 EST (12 December 2026, 02:06 UTC), before any step of the run was started. The rules below are fixed for the whole run; a change after this time is recorded at the end of this file with its time and reason, and the report lists it as a deviation.
+
+## What the run is
+
+The run compiles the whole import closure of `Final/S26.lean` of the public repository https://github.com/MichaelLLi/packing-26-unit-squares at the tag `h1-trees-2026-12-11` (commit `249c2d997b7611b0a71c18b5749911c8e713a864`). It runs on one compute node of the cluster (called the build host below), in a new folder on the node's local disk, from a fresh `git clone` of the repository. Every exclusion fact module, every tree fact module, every index module and the final file are compiled on the build host, by single-slot jobs that take their tasks from one task database on that host. The records of every attempt are copied to the home folder as each attempt ends, so that a loss of the node loses compiled files but not the records.
+
+The run has five stages. Stage 0 clones the repository, records the digests of its sources, builds the engines and the checker plugins from the clone, writes the plan and the task database. Stage 1 is the pilot: about 50 exclusion facts (among them cases whose fact used another certificate than the case table, and cases of the c4 and c5 streams), the regeneration of every tree of agents f1 and f2, the download and digest check of the stored trees of agent h1, the writing of the sources of all 51 tree classes, and the compilation of all modules of one small tree class. Stage 2 is the main run of all other modules. Stage 3 compiles the index modules `L0Index.L0ex_<k>` and `L0Index.L0ex` and then `Final/S26.lean` on the build host with all compiled modules in place. Stage 4 compares the digests with the records and writes the receipt draft.
+
+## Inputs
+
+All programs, generators and Lean sources come from the clone. The stored trees of agent h1 come from the assets of the release `h1-trees-2026-12-11`, downloaded in the run, and are used only after their digests equal those of `docs/REPLAY.md` and `records/h1_tree_certificates_SHA256SUMS.txt`. Lean is the toolchain `leanprover--lean4---v4.36.0` already installed by elan in the home folder; its binary digests are recorded. The C++ engines are compiled from the clone with the compiler of the cluster's `rcs` environment (GCC 13.3.0) by the commands of `scripts/reproduce_exact_value.py` and `docs/REPLAY.md`. Mathlib and its packages are fetched at the revisions of `lean/lake-manifest.json` with `lake exe cache get` into a copy of the clone's `lean/` folder. No compiled file, certificate, `.olean` or other output of the earlier build in the home folder is read by any step of the run.
+
+## When a module counts as compiled
+
+A fact module (an exclusion fact `Classes_master.C_a_b_c_d`, a tree module `TreeFacts.*` or `TreeClass.*`) or an index chunk `L0Index.L0ex_<k>` counts as compiled when its last attempt ran `lean`, `lean` exited with code 0, printed nothing on standard output and standard error, and the `.olean` file exists. Before an exclusion fact is written, its certificate must have been regenerated with the SHA-256 recorded for the fact (column 2 of the last line of the case in `facts_master.tsv`); otherwise the module is not written and does not count. A tree module is compiled only from the source that the clone's generators wrote in this run, after every certificate of its class has the recorded SHA-256 and the generated sources of the class have been compared byte for byte with `lean_facts/sources/trees_L5`; a class whose generated sources differ is reported and its modules are not compiled.
+
+The index module `L0Index.L0ex` counts by the same rule. `Final/S26.lean` prints by design (`#check`, `#print axioms s26`, `#eval`), so it counts when `lean` exits with code 0, the `.olean` exists and its output contains no error, no warning and no `sorry`; its output is kept whole and compared with the earlier log `lean/verification/final_s26.log.gz`.
+
+## Attempts
+
+Every attempt of every task is recorded with its exact commands, working folder, environment variables set, exit codes, standard output and error (compressed on the build host; non-empty outputs also copied to the home folder), wall seconds, processor seconds, peak memory, the digest and size of the `.olean`, and the node (replaced by a hash in the public tables). A later attempt never overwrites or deletes the folder or the record of an earlier attempt. An attempt that fails for an infrastructure reason (the worker process ended without a result, a signal ended the process, or the disk was full) is retried automatically, up to three attempts per task. Any other failure (a digest that differs, `lean` exiting with an error or printing output, a generator failing) is not retried automatically; if I retry it after a fix, the fix and its reason are recorded. The tally lists all attempts and reports the modules with more than one attempt.
+
+## The pilot and the decision to continue
+
+The main run starts only if, in the pilot, every regenerated certificate (exclusion and tree) has the recorded digest, every stored tree of agent h1 has its recorded digest, every pilot module compiles with exit code 0 and empty output, every pilot `.olean` has the SHA-256 recorded in `facts_master.tsv` or `tree_facts.tsv`, and the generated sources of the tree classes are byte for byte those of `lean_facts/sources/trees_L5`. If any `.olean` digest differs while the certificates are equal and `lean` succeeds, I stop and report to the coordinating session before the main run.
+
+## Known departures from the repository's procedure, fixed in advance
+
+The Lake configurations of the two plugin builds (`l3facts` for the exclusion facts, `l5tree` for the tree facts) are not in the repository. I write them with the package names, libraries and `precompileModules = true` of the earlier build's configurations, and fill them with the clone's checker sources; the plugin file names are those of the documented commands. `lean_facts/tools/trees_L5/mk_stage.py` has the paths of the producer's PC and cluster written in; I replace these four paths by the clone's files and the run's folders and cut its last section, which writes only a plan table from a task list that is not in the repository. The arguments of `split_tree.py` and `bundle_tree.py` are read from the stored sources and the piece manifests of the records; the byte comparison of the generated sources tests them. The 24 certificate names of agent h1 that are not stored files are links to the stored file with the same digest. The build host is one node of the cluster, not the machine of the earlier final build, and the run uses several processes on it at once.
+
+## Public records
+
+Host names and the user name do not appear in the public tables: the node is given as `host-<first 8 hex digits of the SHA-256 of its name>`. A private note keeps the host's name, core count, memory and free disk space at the start.
+
+## Changes after the time above
+
+**14 December 2026, 02:18 EST (07:18 UTC): the last two files are compiled on a second machine.** The index `L0Index.L0ex` was attempted once on the build host (02:53 UTC on 14 December) and failed, because the import closure needs about 69,500 memory mappings and the host allows a process 65,530 (`vm.max_map_count`). Only an administrator of the cluster can raise the limit. `L0Index/L0ex.lean` and `Final/S26.lean` are therefore compiled on a Windows PC, under the rules of `PC_STAGE_RULES.md`, which were written before either file was compiled there. All other modules were compiled on the build host as stated above. The run is thus not a build on one machine, and the report lists this as a deviation.

@@ -52,7 +52,7 @@ The measured output of the negative-control test is `tests/negative_control_outp
 - `recheck/`: independent re-check of all boards after the defect of the first checker, with the count tables (agent e2).
 - `endgame/`, `trees_f2/`, `open_case/`: trees of the side argument (agents f1, f2, h1), with their drivers and problem files (`specs/`), and the review of the leaves in `endgame/review/`.
 - `lemma/`: the lemma on 15 squares and its review in `lemma/review/`.
-- `lean/`: Lean sources, lakefile, toolchain file and manifest (no `.lake`, no compiled facts), with the notes of the Lean checker's author and the status of the fact production; `lean/verification/` holds the build log of the final file and its build receipt.
+- `lean/`: Lean sources, lakefile, toolchain file and manifest (no `.lake`, no compiled facts), with the notes of the Lean checker's author and the status of the fact production; `lean/verification/` holds the build log of the final file of 27 November 2026 and its build receipt, and `records/recorded_build_2026-12-12/` the record of a second build of all facts and of the final file from a fresh clone.
 - `lean_facts/`: records, generators, job scripts and the sources of the tree facts of the Lean fact production.
 - `records/`: packed per-case records of every checker on the four boards and the tree records, with their digests in `STATE_AT_REFRESH.json`; the leaf-domain files of agent f1 (`f1_leaf_domains.zip`); the digests of the stored trees of agent h1.
 - `tests/`: test certificates with expected verdicts (`tests/certificates/TABLE.md`), negative-control test and its output, private-string test, test of the marks of the board files.

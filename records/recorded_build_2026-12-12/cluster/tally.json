@@ -1,0 +1,138 @@
+{
+ "attempts": 14729,
+ "attempts_without_record_line": 0,
+ "tasks_with_attempts": 14726,
+ "tasks_with_more_than_one_attempt": [
+  "exc:C_5_7_9_17",
+  "lake:final",
+  "tgen:C_7_14_15_16"
+ ],
+ "by_kind": {
+  "exc": {
+   "tasks": 13704,
+   "status": {
+    "OK": 13704
+   },
+   "compiled": 13704,
+   "olean_equal": 13704,
+   "olean_different": 0,
+   "lean_cpu_h": 1358.36,
+   "different_list": [],
+   "cert_equal": 13704,
+   "cert_different": [],
+   "cpu_h_all_attempts": 1376.61
+  },
+  "h1": {
+   "tasks": 1,
+   "status": {
+    "OK": 1
+   },
+   "cpu_h_all_attempts": 0.05
+  },
+  "idx": {
+   "tasks": 138,
+   "status": {
+    "OK": 138
+   },
+   "compiled": 138,
+   "olean_equal": 0,
+   "olean_different": 0,
+   "lean_cpu_h": 0.43,
+   "different_list": [],
+   "cpu_h_all_attempts": 0.43
+  },
+  "idxall": {
+   "tasks": 1,
+   "status": {
+    "LEAN_FAILED": 1
+   },
+   "compiled": 0,
+   "olean_equal": 0,
+   "olean_different": 0,
+   "lean_cpu_h": 0.0,
+   "different_list": [],
+   "cpu_h_all_attempts": 0.0
+  },
+  "lake": {
+   "tasks": 1,
+   "status": {
+    "OK": 1
+   },
+   "cpu_h_all_attempts": 0.55
+  },
+  "tcls": {
+   "tasks": 51,
+   "status": {
+    "OK": 51
+   },
+   "compiled": 51,
+   "olean_equal": 51,
+   "olean_different": 0,
+   "lean_cpu_h": 0.29,
+   "different_list": [],
+   "cpu_h_all_attempts": 0.29
+  },
+  "tgen": {
+   "tasks": 51,
+   "status": {
+    "OK": 51
+   },
+   "sources_equal_classes": 51,
+   "cpu_h_all_attempts": 0.1
+  },
+  "tmod": {
+   "tasks": 394,
+   "status": {
+    "OK": 394
+   },
+   "compiled": 394,
+   "olean_equal": 393,
+   "olean_different": 1,
+   "lean_cpu_h": 815.59,
+   "different_list": [
+    "tmod:C_8_10_13_17_g0"
+   ],
+   "cpu_h_all_attempts": 815.59
+  },
+  "treg": {
+   "tasks": 384,
+   "status": {
+    "OK": 384
+   },
+   "cert_equal": 384,
+   "cert_different": [],
+   "cpu_h_all_attempts": 10.72
+  },
+  "tstage": {
+   "tasks": 1,
+   "status": {
+    "OK": 1
+   },
+   "cpu_h_all_attempts": 0.0
+  }
+ },
+ "cpu_h_all_attempts": 2204.34,
+ "hosts": [
+  "host-42e2cd26"
+ ],
+ "workers": 89,
+ "first_start": "2026-12-12T02:12:41Z",
+ "last_end": "2026-12-14T02:53:49Z",
+ "exc_lean_cpu_over_recorded": 0.936,
+ "exc_n_ratio": 13703,
+ "database": {
+  "exc ok": 13704,
+  "tmod ok": 394,
+  "treg ok": 384,
+  "idx ok": 138,
+  "tgen ok": 51,
+  "tcls ok": 51,
+  "h1 ok": 1,
+  "tstage ok": 1,
+  "lake ok": 1,
+  "idxall failed": 1,
+  "final pending": 1
+ },
+ "remaining_recorded_cpu_h": 0.0,
+ "lost_attempts": []
+}
